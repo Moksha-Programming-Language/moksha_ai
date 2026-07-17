@@ -1,0 +1,9 @@
+void test_underflow() {
+    float x = 1e-38;
+    float y = x * x;
+
+    println("x = " + x);
+    println("x*x = " + y);
+}
+
+test_underflow();

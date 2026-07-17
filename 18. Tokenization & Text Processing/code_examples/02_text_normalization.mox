@@ -1,0 +1,20 @@
+// Converts all uppercase ASCII characters to lowercase
+public void normalize_lowercase(char[] text, int len) {
+    for (int i = 0; i < len; i = i + 1) {
+        if (text[i] >= 'A' && text[i] <= 'Z') {
+            // Convert to lowercase by adding 32
+            text[i] = cast<char>(cast<int>(text[i]) + 32);
+        }
+    }
+}
+
+void main() {
+    // "HeLLo" is 5 chars + 1 = 6
+    char[6] text = "HeLLo";
+
+    normalize_lowercase(text, 5);
+
+    println("Normalized Lowercase:");
+    println(`Result: ${text}`);
+    // Expected: hello
+}

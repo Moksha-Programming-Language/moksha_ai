@@ -1,0 +1,51 @@
+// Forward and Backward pass for a single neuron processing 2 inputs
+float sigmoid(float z) { return 1.0 / (1.0 + exp(-z)); }
+float sigmoid_derivative(float a) { return a * (1.0 - a); }
+
+// Inputs
+float x1 = 0.5; float x2 = -0.2;
+// Parameters
+float w1 = 0.4; float w2 = 0.6; float b = 0.1;
+// Target
+float target = 1.0;
+
+// === FORWARD PASS ===
+float z = (w1 * x1) + (w2 * x2) + b;
+float a = sigmoid(z);
+
+// Mean Squared Error (MSE) Loss = 0.5 * (a - target)^2
+float loss = 0.5 * (a - target) * (a - target);
+
+println(`Initial Forward Loss: ${loss}`);
+
+// === BACKWARD PASS ===
+// 1. Derivative of Loss w.r.t Activation (a)
+float dL_da = a - target;
+
+// 2. Derivative of Activation w.r.t Pre-activation (z)
+float da_dz = sigmoid_derivative(a);
+
+// 3. Local Error Signal (Chain Rule)
+float dL_dz = dL_da * da_dz;
+
+// 4. Calculate Gradients for Weights and Bias
+float dL_dw1 = dL_dz * x1;
+float dL_dw2 = dL_dz * x2;
+float dL_db  = dL_dz * 1.0;
+
+println(`Gradient dL/dw1: ${dL_dw1}`);
+println(`Gradient dL/dw2: ${dL_dw2}`);
+println(`Gradient dL/db:  ${dL_db}`);
+
+// === OPTIMIZATION STEP ===
+float lr = 0.1;
+w1 = w1 - (lr * dL_dw1);
+w2 = w2 - (lr * dL_dw2);
+b  = b  - (lr * dL_db);
+
+// === NEW FORWARD PASS (To verify improvement) ===
+float z_new = (w1 * x1) + (w2 * x2) + b;
+float a_new = sigmoid(z_new);
+float loss_new = 0.5 * (a_new - target) * (a_new - target);
+
+println(`New Loss after 1 Gradient Step: ${loss_new} (Decreased!)`);

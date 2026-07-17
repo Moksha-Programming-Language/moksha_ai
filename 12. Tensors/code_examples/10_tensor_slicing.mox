@@ -1,0 +1,28 @@
+import { Tensor } from "./Tensor"
+
+// Slices the first dimension. Returns a View, not a Copy!
+public Tensor slice_first_dim(Tensor orig, int start_idx) {
+    Tensor slice = orig.create_view();
+    // Reduce rank
+    slice.rank = orig.rank - 1;
+    for (int i = 0; i < slice.rank; i = i + 1) {
+        slice.shape[i] = orig.shape[i + 1];
+        slice.strides[i] = orig.strides[i + 1];
+    }
+    // Shift the memory offset pointer to the start of the slice
+    slice.offset = orig.offset + (start_idx * orig.strides[0]);
+    return slice;
+}
+
+void main() {
+    int[] shape = [3, 2]; // 3 rows, 2 columns
+    Tensor t = new Tensor(2, shape);
+    t.set([1, 0], 55.0); // Set Row 1, Col 0
+    t.set([1, 1], 66.0); // Set Row 1, Col 1
+
+    // Extract Row 1
+    Tensor row_1_slice = slice_first_dim(t, 1);
+
+    println(`Sliced Row 1, Col 0: ${row_1_slice.get([0])}`);
+    println(`Sliced Row 1, Col 1: ${row_1_slice.get([1])}`);
+}

@@ -1,0 +1,29 @@
+float surrogate_backprop_gradient(float v_mem, float threshold) {
+    float delta_v = v_mem - threshold;
+    float scale = 0.5;
+
+    // Pseudo-derivative: Fast sigmoid surrogate derivative function
+    float absolute_val = delta_v;
+    if (absolute_val < 0.0) {
+        absolute_val = -absolute_val;
+    }
+
+    float denominator = 1.0 + (scale * absolute_val);
+    return 1.0 / (denominator * denominator);
+}
+
+void main() {
+    println("--- Surrogate Gradient Estimation ---");
+
+    float threshold = -50.0;
+
+    // Testing backward pass gradients across continuous proxy windows
+    float v_far_below = -65.0;
+    float v_near_thresh = -50.2;
+
+    float grad_far = surrogate_backprop_gradient(v_far_below, threshold);
+    float grad_near = surrogate_backprop_gradient(v_near_thresh, threshold);
+
+    println("Gradient far from threshold: " + string(grad_far) + " (Stops backprop dead zones)");
+    println("Gradient near threshold:     " + string(grad_near) + " (Allows parameter tuning)");
+}

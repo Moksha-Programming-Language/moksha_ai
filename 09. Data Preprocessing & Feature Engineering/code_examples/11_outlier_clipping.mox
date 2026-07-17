@@ -1,0 +1,15 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void clip_outliers(Vector arr, float min_val, float max_val) {
+    for (int i = 0; i < arr.size; i = i + 1) {
+        if (arr.data[i] < min_val) arr.data[i] = min_val;
+        if (arr.data[i] > max_val) arr.data[i] = max_val;
+    }
+}
+
+void main() {
+    Vector data = new Vector(3);
+    data.data = [-50.0, 10.0, 500.0];
+    clip_outliers(data, 0.0, 100.0);
+    println(`Clipped: [${data.data[0]}, ${data.data[1]}, ${data.data[2]}]`);
+}

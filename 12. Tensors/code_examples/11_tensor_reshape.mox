@@ -1,0 +1,32 @@
+import { Tensor } from "./Tensor"
+
+// Reshapes a tensor in O(1) time without moving data
+public void reshape(Tensor t, int r, int[] new_shape) {
+    int new_size = 1;
+    for (int i = 0; i < r; i = i + 1) new_size = new_size * new_shape[i];
+
+    if (new_size != t.size) {
+        println("Error: Total elements must remain constant during reshape.");
+        return;
+    }
+
+    t.rank = r;
+    for (int i = 0; i < r; i = i + 1) t.shape[i] = new_shape[i];
+
+    int current_stride = 1;
+    for (int i = r - 1; i >= 0; i = i - 1) {
+        t.strides[i] = current_stride;
+        current_stride = current_stride * t.shape[i];
+    }
+}
+
+void main() {
+    int[] old_shape = [2, 6];
+    Tensor t = new Tensor(2, old_shape);
+
+    int[] new_shape = [3, 4];
+    reshape(t, 2, new_shape);
+
+    println(`Reshaped from (2, 6) to (${t.shape[0]}, ${t.shape[1]}).`);
+    println(`New Strides: (${t.strides[0]}, ${t.strides[1]})`);
+}

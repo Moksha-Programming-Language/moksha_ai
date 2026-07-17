@@ -1,0 +1,15 @@
+import { Vector } from "Vector"
+
+println("Initializing 4096-dimensional embedding vector...");
+
+// Using the Vector class to manage the high-dimensional data
+Vector embedding = new Vector(4096);
+
+// Initialize with default zero values
+for (int i = 0; i < 4096; i = i + 1) {
+    embedding.data[i] = 0.0;
+}
+
+println(`Successfully initialized embedding vector of size: ${embedding.size}`);
+println(`First element: ${embedding.data[0]}`);
+println(`Last element: ${embedding.data[4095]}`);

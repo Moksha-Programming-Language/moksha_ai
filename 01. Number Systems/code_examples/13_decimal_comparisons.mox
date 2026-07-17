@@ -1,0 +1,12 @@
+// Tests equality across different structural scales
+void test_decimal_cmp() {
+    decimal<4, 1> a = 12.3d;
+    decimal<6, 3> b = 12.300d;
+    decimal<5, 2> c = 15.00d;
+
+    println("Cross-scale Equality: " + (a == b)); // true
+    println("Greater than: " + (c > a));          // true
+    println("Not equal: " + (a != c));            // true
+}
+
+test_decimal_cmp();

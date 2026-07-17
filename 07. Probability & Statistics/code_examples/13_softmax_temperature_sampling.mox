@@ -1,0 +1,50 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Softmax converts a vector of raw scores (logits) into a probability distribution.
+// Temperature (T) scales the logits before the exponentiation:
+// T = 1.0: Standard Softmax
+// T > 1.0: Flattens the distribution (more uniform/creative)
+// T < 1.0: Sharpens the distribution (more confident/deterministic)
+
+public Vector softmax_with_temperature(Vector logits, float temperature) {
+    Vector probs = new Vector(logits.size);
+    float sum_exp = 0.0;
+
+    if (temperature <= 0.0) {
+        println("Temperature must be positive.");
+        return probs;
+    }
+
+    // To prevent numerical overflow, we subtract the maximum logit
+    float max_logit = logits.data[0];
+    for (int i = 1; i < logits.size; i = i + 1) {
+        if (logits.data[i] > max_logit) {
+            max_logit = logits.data[i];
+        }
+    }
+
+    for (int i = 0; i < logits.size; i = i + 1) {
+        float scaled = (logits.data[i] - max_logit) / temperature;
+        probs.data[i] = exp(scaled);
+        sum_exp = sum_exp + probs.data[i];
+    }
+
+    for (int i = 0; i < logits.size; i = i + 1) {
+        probs.data[i] = probs.data[i] / sum_exp;
+    }
+
+    return probs;
+}
+
+void main() {
+    Vector logits = new Vector(3);
+    logits.data[0] = 2.0; logits.data[1] = 1.0; logits.data[2] = 0.1;
+
+    Vector standard_probs = softmax_with_temperature(logits, 1.0);
+    Vector sharp_probs = softmax_with_temperature(logits, 0.5); // T < 1 (Confident)
+    Vector flat_probs = softmax_with_temperature(logits, 2.0);  // T > 1 (Creative)
+
+    println(`Standard Softmax (T=1.0): [${standard_probs.data[0]}, ${standard_probs.data[1]}, ${standard_probs.data[2]}]`);
+    println(`Sharp Softmax (T=0.5):    [${sharp_probs.data[0]}, ${sharp_probs.data[1]}, ${sharp_probs.data[2]}]`);
+    println(`Flat Softmax (T=2.0):     [${flat_probs.data[0]}, ${flat_probs.data[1]}, ${flat_probs.data[2]}]`);
+}

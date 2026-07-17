@@ -1,0 +1,6 @@
+import { Vector } from "Vector"
+
+Vector v1 = new Vector(2); v1.data = [1.0, 0.0];
+Vector v2 = new Vector(2); v2.data = [0.0, 1.0];
+bool orthogonal = is_close(v1.dot(v2), 0.0, 1e-6);
+println(`Are Orthogonal: ${orthogonal}`);

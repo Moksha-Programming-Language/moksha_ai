@@ -1,0 +1,27 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void standardize(Vector arr) {
+    float sum = 0.0;
+    for (int i = 0; i < arr.size; i = i + 1) sum = sum + arr.data[i];
+    float mean = sum / cast<float>(arr.size);
+
+    float var_sum = 0.0;
+    for (int i = 0; i < arr.size; i = i + 1) {
+        float diff = arr.data[i] - mean;
+        var_sum = var_sum + (diff * diff);
+    }
+    float std_dev = sqrt(var_sum / cast<float>(arr.size));
+
+    if (std_dev == 0.0) return;
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        arr.data[i] = (arr.data[i] - mean) / std_dev; // Maps to N(0, 1)
+    }
+}
+
+void main() {
+    Vector data = new Vector(3);
+    data.data = [10.0, 20.0, 30.0];
+    standardize(data);
+    println(`Standardized [1]: ${data.data[1]}`); // Center becomes 0
+}

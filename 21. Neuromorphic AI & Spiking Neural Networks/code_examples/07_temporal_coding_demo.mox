@@ -1,0 +1,16 @@
+void main() {
+    println("--- Temporal Coding: Time-to-First-Spike ---");
+
+    // SNN interpretation: Strong inputs trigger instant early spikes
+    float[] signal_intensities = [0.9, 0.2, 0.5];
+    int max_time_window = 100;
+
+    for (int i = 0; i < 3; i = i + 1) {
+        float intensity = signal_intensities[i];
+
+        // Spike latency is inversely proportional to stimulus strength
+        int spike_time = cast<int>(cast<float>(max_time_window) * (1.0 - intensity));
+
+        println("Input " + string(i) + " | Strength: " + string(intensity) + " -> Emit Spike at precisely: " + string(spike_time) + " ms");
+    }
+}

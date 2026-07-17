@@ -1,0 +1,29 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public Vector clean_pipeline(Vector arr) {
+    Vector unique = new Vector(arr.size);
+    int count = 0;
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        // Drop invalid bounds instantly
+        if (arr.data[i] < 0.0 || arr.data[i] > 1000.0) continue;
+
+        bool is_dup = false;
+        for (int j = 0; j < count; j = j + 1) {
+            if (arr.data[i] == unique.data[j]) is_dup = true;
+        }
+
+        if (!is_dup) {
+            unique.data[count] = arr.data[i];
+            count = count + 1;
+        }
+    }
+    return unique; // Note: trailing zeros represent dropped size in this fixed buffer
+}
+
+void main() {
+    Vector data = new Vector(5);
+    data.data = [10.0, 10.0, -50.0, 20.0, 10000.0];
+    Vector ot = clean_pipeline(data);
+    println(`First two clean valid items: ${ot.data[0]}, ${ot.data[1]}`);
+}

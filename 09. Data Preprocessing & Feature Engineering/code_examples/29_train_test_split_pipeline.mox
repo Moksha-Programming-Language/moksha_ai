@@ -1,0 +1,19 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Reserves the first 80% for training and the last 20% for testing.
+public void split_data(Vector data, Vector train, Vector test) {
+    int train_size = cast<int>(cast<float>(data.size) * 0.8);
+    for (int i = 0; i < train_size; i = i + 1) {
+        train.data[i] = data.data[i];
+    }
+    for (int i = train_size; i < data.size; i = i + 1) {
+        test.data[i - train_size] = data.data[i];
+    }
+}
+
+void main() {
+    Vector data = new Vector(5); data.data = [1.0, 2.0, 3.0, 4.0, 5.0];
+    Vector train = new Vector(4); Vector test = new Vector(1);
+    split_data(data, train, test);
+    println(`Test set value: ${test.data[0]}`);
+}

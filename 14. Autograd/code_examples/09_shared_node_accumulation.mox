@@ -1,0 +1,18 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// x is used in multiple branches!
+// f = (x * 2) + (x * 3) -> f = 5x
+
+int x = g.add_input(2.0, true);
+int c2 = g.add_const(2.0);
+int c3 = g.add_const(3.0);
+
+int b1 = g.add_op(4, x, c2); // branch 1
+int b2 = g.add_op(4, x, c3); // branch 2
+int f = g.add_op(2, b1, b2); // sum
+
+g.backward(f);
+
+println(`Shared Node Gradient df/dx: ${g.grads[x]}`); // Expected 5.0

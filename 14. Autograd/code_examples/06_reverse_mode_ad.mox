@@ -1,0 +1,17 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// f(x, y) = (x + y) / (x * y)
+int x = g.add_input(2.0, true);
+int y = g.add_input(4.0, true);
+
+int num = g.add_op(2, x, y); // x + y
+int den = g.add_op(4, x, y); // x * y
+int f = g.add_op(5, num, den); // num / den
+
+g.backward(f);
+
+println(`Reverse Mode f(x,y): ${g.values[f]}`);
+println(`Reverse Mode df/dx: ${g.grads[x]}`);
+println(`Reverse Mode df/dy: ${g.grads[y]}`);

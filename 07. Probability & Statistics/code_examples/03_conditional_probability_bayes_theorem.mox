@@ -1,0 +1,19 @@
+// Example: Medical Diagnosis
+// A rare disease affects 1% of the population: P(Disease) = 0.01
+// A test is 99% accurate if you have the disease: P(Positive | Disease) = 0.99
+// The test has a 5% false positive rate: P(Positive | No Disease) = 0.05
+
+float p_disease = 0.01;
+float p_no_disease = 1.0 - p_disease;
+
+float p_pos_given_disease = 0.99;
+float p_pos_given_no_disease = 0.05;
+
+// Law of Total Probability to find P(Positive)
+float p_positive = (p_pos_given_disease * p_disease) + (p_pos_given_no_disease * p_no_disease);
+
+// Bayes Theorem: P(Disease | Positive) = P(Positive | Disease) * P(Disease) / P(Positive)
+float p_disease_given_pos = (p_pos_given_disease * p_disease) / p_positive;
+
+println(`Probability of testing positive: ${p_positive}`);
+println(`If you test positive, actual probability you have the disease: ${p_disease_given_pos}`);

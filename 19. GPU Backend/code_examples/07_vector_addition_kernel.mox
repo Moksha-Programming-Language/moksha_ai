@@ -1,0 +1,33 @@
+// The Device Kernel for a single Block
+async void vector_add_block(float[] A, float[] B, float[] C, int N, int block_size, int blockIdx, Channel<int> sync) {
+    for (int t = 0; t < block_size; t = t + 1) {
+        int tid = (blockIdx * block_size) + t;
+        // Boundary check to prevent segfaults if N isn't a multiple of BlockSize
+        if (tid < N) {
+            C[tid] = A[tid] + B[tid];
+        }
+    }
+    await sync.send(1);
+}
+
+int N = 5;
+float[] A = []; resize(A, N); A[0]=1.0; A[1]=2.0; A[2]=3.0; A[3]=4.0; A[4]=5.0;
+float[] B = []; resize(B, N); B[0]=1.0; B[1]=1.0; B[2]=1.0; B[3]=1.0; B[4]=1.0;
+float[] C = []; resize(C, N);
+
+int block_size = 2; // N is not perfectly divisible by 2!
+int grid_size = (N + block_size - 1) / block_size; // = 3 blocks
+
+shared Channel<int> sync = new Channel<int>(grid_size);
+
+// Simulated GPU Scheduler Launch: Spawn concurrent blocks
+for (int b = 0; b < grid_size; b = b + 1) {
+    spawn(async () => { await vector_add_block(A, B, C, N, block_size, b, sync); });
+}
+
+// Wait for all blocks (Device Synchronize)
+for (int b = 0; b < grid_size; b = b + 1) {
+    await sync.recv();
+}
+
+println("GPU Vector Add Result: [" + C[0] + ", " + C[1] + ", " + C[2] + ", " + C[3] + ", " + C[4] + "]");

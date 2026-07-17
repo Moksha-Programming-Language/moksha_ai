@@ -1,0 +1,15 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// A constant tensor essentially has `requires_grad = false`.
+// It acts as a permanent stop-gradient.
+
+int w = g.add_input(5.0, true); // Learnable weight
+int x = g.add_input(2.0, false); // Fixed input feature (requires_grad = false)
+
+int ot = g.add_op(4, w, x); // Mul
+g.backward(ot);
+
+println(`Weight Gradient dL/dw: ${g.grads[w]} (Tracked)`);
+println(`Input Gradient dL/dx:  ${g.grads[x]} (Stopped/Ignored)`); // Expected 0.0

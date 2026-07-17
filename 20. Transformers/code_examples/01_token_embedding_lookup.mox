@@ -1,0 +1,28 @@
+void main() {
+    println("--- Token Embedding Lookup ---");
+    int VOCAB_SIZE = 4;
+    int EMBED_DIM = 3;
+
+    // Embedding Matrix (Vocab x Dim)
+    float[] W_e = [
+        0.1,  0.2,  0.3,   // Token 0 [PAD]
+        -0.5, 0.9,  0.1,   // Token 1 "The"
+        0.8,  -0.2, 0.4,   // Token 2 "Cat"
+        0.0,  1.0,  -1.0   // Token 3 "Sat"
+    ];
+
+    int[] sequence = [1, 2]; // "The Cat"
+    int seq_len = 2;
+
+    float[] output = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; // seq_len * EMBED_DIM
+
+    for (int i = 0; i < seq_len; i = i + 1) {
+        int token_id = sequence[i];
+        for (int d = 0; d < EMBED_DIM; d = d + 1) {
+            output[(i * EMBED_DIM) + d] = W_e[(token_id * EMBED_DIM) + d];
+        }
+    }
+
+    println("Embedded 'The': [" + string(output[0]) + ", " + string(output[1]) + ", " + string(output[2]) + "]");
+    println("Embedded 'Cat': [" + string(output[3]) + ", " + string(output[4]) + ", " + string(output[5]) + "]");
+}

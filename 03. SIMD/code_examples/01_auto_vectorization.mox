@@ -1,0 +1,18 @@
+int len = 1024;
+float[] a = []; resize(a, len);
+float[] b = []; resize(b, len);
+float[] result = []; resize(result, len);
+
+// Initialize arrays
+for (int i = 0; i < len; i = i + 1) {
+    a[i] = 1.0;
+    b[i] = 2.0;
+}
+
+// This loop is perfectly contiguous and non-overlapping.
+// The LLVM backend will auto-vectorize this into SIMD operations.
+for (int i = 0; i < len; i = i + 1) {
+    result[i] = a[i] + b[i];
+}
+
+println(`Auto-vectorization eligible loop complete. Result[0]: ${result[0]}`);

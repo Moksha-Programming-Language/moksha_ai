@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Initial messy basis vectors
+Vector v1 = new Vector(2); v1.data[0] = 3.0; v1.data[1] = 1.0;
+Vector v2 = new Vector(2); v2.data[0] = 2.0; v2.data[1] = 2.0;
+
+// 1. First orthogonal basis vector is just v1 normalized
+Vector u1 = v1.normalize();
+
+// 2. Second vector removes its projection onto u1
+float proj_scalar = v2.dot(u1);
+Vector proj_v2_u1 = u1.multiply(proj_scalar);
+
+Vector v2_orthogonal = new Vector(2);
+v2_orthogonal.data[0] = v2.data[0] - proj_v2_u1.data[0];
+v2_orthogonal.data[1] = v2.data[1] - proj_v2_u1.data[1];
+
+Vector u2 = v2_orthogonal.normalize();
+
+println(`Orthogonal Basis 1: [${u1.data[0]}, ${u1.data[1]}]`);
+println(`Orthogonal Basis 2: [${u2.data[0]}, ${u2.data[1]}]`);
+println(`Verification (Dot product should be ~0): ${u1.dot(u2)}`);

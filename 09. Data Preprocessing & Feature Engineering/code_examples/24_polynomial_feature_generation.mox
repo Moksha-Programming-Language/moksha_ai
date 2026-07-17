@@ -1,0 +1,16 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Maps [x, y] to [x, y, x^2, xy, y^2] to allow linear models to learn curves.
+public void generate_polynomial_2d(float x, float y, Vector ot) {
+    ot.data[0] = x;
+    ot.data[1] = y;
+    ot.data[2] = x * x;
+    ot.data[3] = x * y;
+    ot.data[4] = y * y;
+}
+
+void main() {
+    Vector poly = new Vector(5);
+    generate_polynomial_2d(2.0, 3.0, poly);
+    println(`Polynomial features: [${poly.data[2]}, ${poly.data[3]}, ${poly.data[4]}]`);
+}

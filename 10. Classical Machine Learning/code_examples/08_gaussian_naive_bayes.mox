@@ -1,0 +1,27 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float calculate_gaussian_prob(float x, float mean, float variance) {
+    float eps = 1e-6;
+    if (variance < eps) variance = eps;
+    float exponent = exp(-((x - mean) * (x - mean)) / (2.0 * variance));
+    return (1.0 / sqrt(2.0 * PI * variance)) * exponent;
+}
+
+void main() {
+    // Pre-calculated statistics for Class 0 and Class 1 for a single feature
+    float mean_c0 = 5.0; float var_c0 = 1.5; float prior_c0 = 0.5;
+    float mean_c1 = 10.0; float var_c1 = 2.0; float prior_c1 = 0.5;
+
+    float new_x = 6.0;
+
+    // Likelihoods
+    float p_x_given_c0 = calculate_gaussian_prob(new_x, mean_c0, var_c0);
+    float p_x_given_c1 = calculate_gaussian_prob(new_x, mean_c1, var_c1);
+
+    // Posteriors (Proportional)
+    float post_c0 = p_x_given_c0 * prior_c0;
+    float post_c1 = p_x_given_c1 * prior_c1;
+
+    println(`P(Class 0 | x): ${post_c0}`);
+    println(`P(Class 1 | x): ${post_c1}`);
+}

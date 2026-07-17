@@ -1,0 +1,24 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+void trace_dependencies(CompGraph g, int node_id, Vector visited) {
+    if (node_id == -1 || visited.data[node_id] == 1.0) return;
+
+    visited.data[node_id] = 1.0;
+    println(`Node ${node_id} is a dependency.`);
+
+    trace_dependencies(g, g.in1[node_id], visited);
+    trace_dependencies(g, g.in2[node_id], visited);
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(1.0);
+    int y = g.add_input(2.0);
+    int add1 = g.add_op(2, x, y);
+    int mul1 = g.add_op(4, add1, x);
+
+    Vector visited = new Vector(g.size);
+    println(`Tracing dependencies for Output Node ${mul1}:`);
+    trace_dependencies(g, mul1, visited);
+}

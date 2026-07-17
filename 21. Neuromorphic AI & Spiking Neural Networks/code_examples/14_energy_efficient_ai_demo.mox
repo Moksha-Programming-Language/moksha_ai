@@ -1,0 +1,44 @@
+// Simulates Event-Driven Sparse SNN Energy Consumption vs Dense ANN Baseline
+void evaluate_energy_profiles(int[] incoming_spike_stream, float[] dense_activations, int sze) {
+    float ANN_MAC_OP_JOULES = 0.0000000025;   // 2.5 nJ per standard MAC multiply operation
+    float SNN_EVENT_OP_JOULES = 0.0000000001; // 0.1 nJ per sparse Accumulate event
+
+    float ann_energy_accumulated = 0.0;
+    float snn_energy_accumulated = 0.0;
+
+    int ann_ops_count = 0;
+    int snn_ops_count = 0;
+
+    for (int i = 0; i < sze; i = i + 1) {
+        // ANN Baseline: Computes dense floating-point operations regardless of data state
+        ann_ops_count = ann_ops_count + 1;
+        ann_energy_accumulated = ann_energy_accumulated + ANN_MAC_OP_JOULES;
+
+        // SNN Neuromorphic: Spends dynamic energy ONLY when a discrete spike event (1) is registered
+        if (incoming_spike_stream[i] == 1) {
+            snn_ops_count = snn_ops_count + 1;
+            snn_energy_accumulated = snn_energy_accumulated + SNN_EVENT_OP_JOULES;
+        }
+    }
+
+    println("Simulation Results over " + string(sze) + " feature dimensions:");
+    println("  ANN Compute Ops: " + string(ann_ops_count) + " | Energy Expended: " + string(ann_energy_accumulated * 1000000.0) + " uJ");
+    println("  SNN Compute Ops: " + string(snn_ops_count) + " | Energy Expended: " + string(snn_energy_accumulated * 1000000.0) + " uJ");
+
+    if (snn_energy_accumulated > 0.0) {
+        float efficiency_gain = ann_energy_accumulated / snn_energy_accumulated;
+        println("Event-driven neuromorphic execution architecture is " + string(efficiency_gain) + "x more power-efficient here!");
+    } else {
+        println("No spike events occurred.");
+    }
+}
+
+void main() {
+    println("--- Neuromorphic Event-Driven Energy Efficiency Profile ---");
+
+    int SIZE = 10;
+    int[] spike_stream = [0, 0, 1, 0, 0, 0, 0, 1, 0, 0]; // 20% spike activity density
+    float[] ann_stream = [0.1, -0.4, 1.2, 0.0, 0.5, 0.9, -0.2, 0.3, 0.0, 0.7];
+
+    evaluate_energy_profiles(spike_stream, ann_stream, SIZE);
+}

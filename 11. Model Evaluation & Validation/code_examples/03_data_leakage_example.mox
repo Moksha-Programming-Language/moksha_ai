@@ -1,0 +1,36 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Proper Scaling: Fit scaler ONLY on Training data, then apply to Test data
+public void proper_scaling(Vector train_data, Vector test_data) {
+    float min_tr = train_data.data[0];
+    float max_tr = train_data.data[0];
+
+    // Fit strictly on TRAIN
+    for (int i = 1; i < train_data.size; i = i + 1) {
+        if (train_data.data[i] < min_tr) min_tr = train_data.data[i];
+        if (train_data.data[i] > max_tr) max_tr = train_data.data[i];
+    }
+
+    float range = max_tr - min_tr;
+    if (range == 0.0) range = 1e-9;
+
+    // Apply to TRAIN
+    for (int i = 0; i < train_data.size; i = i + 1) {
+        train_data.data[i] = (train_data.data[i] - min_tr) / range;
+    }
+    // Apply to TEST (Leakage prevented!)
+    for (int i = 0; i < test_data.size; i = i + 1) {
+        test_data.data[i] = (test_data.data[i] - min_tr) / range;
+    }
+}
+
+void main() {
+    Vector train = new Vector(3); train.data = [10.0, 20.0, 30.0];
+    Vector test = new Vector(2); test.data = [5.0, 40.0]; // Extends beyond train bounds
+
+    proper_scaling(train, test);
+
+    println(`Scaled Test [0] (Expected < 0): ${test.data[0]}`);
+    println(`Scaled Test [1] (Expected > 1): ${test.data[1]}`);
+    println("Data leakage successfully prevented.");
+}

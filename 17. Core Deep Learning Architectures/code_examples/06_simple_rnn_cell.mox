@@ -1,0 +1,30 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// h_t = tanh(W_x*x_t + W_h*h_{t-1} + b)
+public Vector rnn_step(Vector x_t, Vector h_prev, Matrix Wx, Matrix Wh, Vector b) {
+    Vector wx_x = Wx.multiply_vector(x_t);
+    Vector wh_h = Wh.multiply_vector(h_prev);
+
+    Vector sum_vec = wx_x.add(wh_h).add(b);
+    Vector h_t = new Vector(sum_vec.size);
+
+    for (int i = 0; i < sum_vec.size; i = i + 1) {
+        float val = sum_vec.data[i];
+        float e2x = exp(2.0 * val);
+        h_t.data[i] = (e2x - 1.0) / (e2x + 1.0); // tanh
+    }
+    return h_t;
+}
+
+void main() {
+    Vector x_t = new Vector(2); x_t.data = [1.0, 0.5];
+    Vector h_prev = new Vector(2); h_prev.data = [0.0, 0.0];
+
+    Matrix Wx = new Matrix(2, 2); Wx.set(0,0, 0.1); Wx.set(1,1, 0.2);
+    Matrix Wh = new Matrix(2, 2); Wh.set(0,0, 0.8); Wh.set(1,1, 0.8);
+    Vector b = new Vector(2); b.data = [0.0, 0.0];
+
+    Vector h_new = rnn_step(x_t, h_prev, Wx, Wh, b);
+    println(`New Hidden State: [${h_new.data[0]}, ${h_new.data[1]}]`);
+}

@@ -1,0 +1,15 @@
+// Tests single-cycle ALU bitwise instructions
+void test_bitwise() {
+    int a = 0b1100; // 12
+    int b = 0b1010; // 10
+
+    println("AND: " + (a & b));  // 0b1000 (8)
+    println("OR:  " + (a | b));  // 0b1110 (14)
+    println("XOR: " + (a ^ b));  // 0b0110 (6)
+    println("NOT: " + (~a));     // Flips bits
+
+    println("LSH: " + (a << 1)); // 24 (Multiply by 2)
+    println("RSH: " + (a >> 1)); // 6  (Divide by 2)
+}
+
+test_bitwise();

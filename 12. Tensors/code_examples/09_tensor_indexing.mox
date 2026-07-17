@@ -1,0 +1,10 @@
+import { Tensor } from "./Tensor"
+
+int[] shape = [2, 3, 2];
+Tensor t = new Tensor(3, shape);
+
+int[] target_idx = [1, 2, 1]; // Batch 1, Row 2, Col 1
+t.set(target_idx, 77.7);
+
+println(`Value retrieved via N-D Indexing [1, 2, 1]: ${t.get(target_idx)}`);
+println(`Underlying flat memory index resolved to: ${t.get_flat_index(target_idx)}`);

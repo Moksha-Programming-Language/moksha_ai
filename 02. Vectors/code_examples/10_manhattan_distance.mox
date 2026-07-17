@@ -1,0 +1,6 @@
+import { Vector } from "Vector"
+
+Vector v1 = new Vector(2); v1.data = [1.0, 2.0];
+Vector v2 = new Vector(2); v2.data = [4.0, 6.0];
+float dist = abs(v1.data[0] - v2.data[0]) + abs(v1.data[1] - v2.data[1]);
+println(`Manhattan Distance: ${dist}`);

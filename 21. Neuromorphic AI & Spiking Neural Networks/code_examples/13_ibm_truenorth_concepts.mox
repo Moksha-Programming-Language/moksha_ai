@@ -1,0 +1,47 @@
+// Simulating an IBM TrueNorth Corelet (Scaled down to 4 Axons x 4 Neurons for demonstration)
+void simulate_truenorth_corelet(int[] input_axons, int[] crossbar_weights, int[] neuron_potentials, int[] thresholds) {
+    int AXONS = 4;
+    int NEURONS = 4;
+
+    println("TrueNorth Corelet Evaluation Step:");
+
+    // Crossbar Phase: Parallel connectivity accumulation
+    for (int n = 0; n < NEURONS; n = n + 1) {
+        int synaptic_input = 0;
+        for (int a = 0; a < AXONS; a = a + 1) {
+            // If the axon is active (1) and the crossbar switch is closed/connected (1)
+            if (input_axons[a] == 1) {
+                synaptic_input = synaptic_input + crossbar_weights[(a * NEURONS) + n];
+            }
+        }
+
+        // Integrate synaptic inputs directly into mapped hardware neuron potentials
+        neuron_potentials[n] = neuron_potentials[n] + synaptic_input;
+        println("  Neuron " + string(n) + " Integrated Input: " + string(synaptic_input) + " | Potential: " + string(neuron_potentials[n]) + " mV");
+
+        // Deterministic Firing verification
+        if (neuron_potentials[n] >= thresholds[n]) {
+            println("    >>> Neuron " + string(n) + " Crossed Threshold! Dispatched Hardware Spike Interrupt.");
+            neuron_potentials[n] = 0; // Instant hardware reset state
+        }
+    }
+}
+
+void main() {
+    println("--- IBM TrueNorth Corelet Constraints Simulation ---");
+
+    int[] active_axons = [1, 0, 1, 1]; // Axons 0, 2, and 3 are spiking
+
+    // 4x4 Binary Crossbar Synaptic Connections (1 = connected, 0 = disconnected)
+    int[] crossbar = [
+        1, 0, 1, 0,  // Axon 0 connections to Neurons 0, 1, 2, 3
+        0, 1, 1, 1,  // Axon 1 connections to Neurons 0, 1, 2, 3
+        1, 1, 0, 0,  // Axon 2 connections to Neurons 0, 1, 2, 3
+        0, 0, 1, 1   // Axon 3 connections to Neurons 0, 1, 2, 3
+    ];
+
+    int[] potentials = [2, 1, 0, 3];
+    int[] thresholds = [4, 4, 4, 4];
+
+    simulate_truenorth_corelet(active_axons, crossbar, potentials, thresholds);
+}

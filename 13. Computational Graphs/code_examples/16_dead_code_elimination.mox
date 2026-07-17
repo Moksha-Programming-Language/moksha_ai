@@ -1,0 +1,40 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+void mark_reachable(CompGraph g, int u, Vector marked) {
+    if (u == -1 || marked.data[u] == 1.0) return;
+    marked.data[u] = 1.0;
+    mark_reachable(g, g.in1[u], marked);
+    mark_reachable(g, g.in2[u], marked);
+}
+
+// Disables any node that is not an ancestor of the target_otput
+public void eliminate_dead_code(CompGraph g, int target_otput) {
+    Vector marked = new Vector(g.size);
+    mark_reachable(g, target_otput, marked);
+
+    int pruned = 0;
+    for (int i = 0; i < g.size; i = i + 1) {
+        if (marked.data[i] == 0.0) {
+            g.op_types[i] = -1; // Disable node
+            pruned = pruned + 1;
+        }
+    }
+    println(`DCE completed. Pruned ${pruned} dead nodes.`);
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(5.0);
+
+    // Dead branch
+    int dead_const = g.add_const(2.0);
+    int dead_mul = g.add_op(4, x, dead_const);
+
+    // Live branch
+    int live_const = g.add_const(3.0);
+    int ot = g.add_op(2, x, live_const);
+
+    eliminate_dead_code(g, ot);
+    println(`Dead Mul Node status: ${g.op_types[dead_mul]} (Disabled)`);
+}

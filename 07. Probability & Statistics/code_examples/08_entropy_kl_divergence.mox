@@ -1,0 +1,38 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Both p and q must be valid probability distributions (their elements sum to 1.0)
+float compute_entropy(Vector p) {
+    float h = 0.0;
+    float eps = 1e-9; // Prevent log(0) for extremely small probabilities
+    for (int i = 0; i < p.size; i = i + 1) {
+        if (p.data[i] > 0.0) {
+            h = h - (p.data[i] * log(p.data[i] + eps));
+        }
+    }
+    return h;
+}
+
+float compute_kl_divergence(Vector p, Vector q) {
+    float d_kl = 0.0;
+    float eps = 1e-9;
+    for (int i = 0; i < p.size; i = i + 1) {
+        if (p.data[i] > 0.0) {
+            // KL Divergence is mathematically undefined if q[i] == 0 while p[i] > 0
+            if (q.data[i] <= 0.0) {
+                println("Invalid distribution: q[i] must be > 0 wherever p[i] > 0.");
+                return -1.0;
+            }
+            d_kl = d_kl + (p.data[i] * log((p.data[i] + eps) / (q.data[i] + eps)));
+        }
+    }
+    return d_kl;
+}
+
+Vector true_dist = new Vector(3);
+true_dist.data[0] = 0.8; true_dist.data[1] = 0.15; true_dist.data[2] = 0.05;
+
+Vector pred_dist = new Vector(3);
+pred_dist.data[0] = 0.5; pred_dist.data[1] = 0.3; pred_dist.data[2] = 0.2;
+
+println(`Entropy of True Distribution: ${compute_entropy(true_dist)}`);
+println(`KL Divergence (True || Predicted): ${compute_kl_divergence(true_dist, pred_dist)}`);

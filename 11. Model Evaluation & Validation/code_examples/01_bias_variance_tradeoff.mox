@@ -1,0 +1,36 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Estimates Bias^2 and Variance given a model's predictions across multiple training sets
+public void calculate_bias_variance(Vector predictions, float true_value, Vector result) {
+    float sum_preds = 0.0;
+    for (int i = 0; i < predictions.size; i = i + 1) {
+        sum_preds = sum_preds + predictions.data[i];
+    }
+    float mean_pred = sum_preds / cast<float>(predictions.size);
+
+    // Bias = E[Prediction] - True Value
+    float bias = mean_pred - true_value;
+    float bias_sq = bias * bias;
+
+    // Variance = E[(Prediction - E[Prediction])^2]
+    float var_sum = 0.0;
+    for (int i = 0; i < predictions.size; i = i + 1) {
+        float diff = predictions.data[i] - mean_pred;
+        var_sum = var_sum + (diff * diff);
+    }
+    float variance = var_sum / cast<float>(predictions.size);
+
+    result.data[0] = bias_sq;
+    result.data[1] = variance;
+}
+
+void main() {
+    Vector preds = new Vector(4);
+    preds.data = [4.8, 5.1, 4.9, 5.2]; // Predictions across different data samples
+    float true_val = 5.0;
+
+    Vector res = new Vector(2);
+    calculate_bias_variance(preds, true_val, res);
+
+    println(`Bias^2: ${res.data[0]}, Variance: ${res.data[1]}`);
+}

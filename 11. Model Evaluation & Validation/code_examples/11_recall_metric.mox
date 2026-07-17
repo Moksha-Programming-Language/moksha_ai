@@ -1,0 +1,6 @@
+public float compute_recall(float tp, float fn) {
+    if (tp + fn == 0.0) return 0.0;
+    return tp / (tp + fn);
+}
+
+println(`Recall: ${compute_recall(2.0, 1.0)}`); // 2 found out of 3 actual pos

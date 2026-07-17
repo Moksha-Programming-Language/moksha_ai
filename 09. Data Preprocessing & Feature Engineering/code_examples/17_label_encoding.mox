@@ -1,0 +1,31 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Assigns a unique integer (as float) to each unique category.
+public void label_encode(Vector categories, Vector encoded) {
+    Vector unique = new Vector(categories.size);
+    int unique_count = 0;
+
+    for (int i = 0; i < categories.size; i = i + 1) {
+        int assigned_label = -1;
+        for (int j = 0; j < unique_count; j = j + 1) {
+            if (categories.data[i] == unique.data[j]) {
+                assigned_label = j;
+                break;
+            }
+        }
+        if (assigned_label == -1) {
+            unique.data[unique_count] = categories.data[i];
+            assigned_label = unique_count;
+            unique_count = unique_count + 1;
+        }
+        encoded.data[i] = cast<float>(assigned_label);
+    }
+}
+
+void main() {
+    Vector cats = new Vector(4);
+    cats.data = [100.0, 200.0, 100.0, 300.0]; // Mapped arbitrarily
+    Vector encoded = new Vector(4);
+    label_encode(cats, encoded);
+    println(`Label Encoded: [${encoded.data[0]}, ${encoded.data[1]}, ${encoded.data[2]}, ${encoded.data[3]}]`);
+}

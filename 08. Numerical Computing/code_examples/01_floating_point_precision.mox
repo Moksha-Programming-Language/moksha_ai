@@ -1,0 +1,11 @@
+// Calculates the machine epsilon (the upper bound on relative approximation error).
+public float calculate_machine_epsilon() {
+    float eps = 1.0;
+    while ((1.0 + (eps / 2.0)) > 1.0) {
+        eps = eps / 2.0;
+    }
+    return eps;
+}
+
+float eps = calculate_machine_epsilon();
+println(`Machine Epsilon: ${eps}`);

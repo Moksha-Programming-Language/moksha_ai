@@ -1,0 +1,27 @@
+void main() {
+    println("--- Biological Neuron Hodgkin-Huxley Simulation Concept ---");
+
+    // Simulating ion channel states over time steps
+    float v_rest = -65.0; // resting potential in mV
+    float v_thresh = -50.0;
+    float current_v = v_rest;
+
+    // Simulated input current steps
+    float[] injection_current = [0.0, 15.0, 20.0, 5.0, 0.0];
+
+    for (int t = 0; t < 5; t = t + 1) {
+        float I = injection_current[t];
+        // Ion channels open based on current stimulus
+        float g_Na = I * 0.5; // Sodium influx channels
+        float g_K = 2.0;      // Potassium efflux leakage
+
+        current_v = current_v + (g_Na - g_K);
+
+        println("Time " + string(t) + "ms | Input Current: " + string(I) + " | Membrane Voltage: " + string(current_v) + " mV");
+
+        if (current_v >= v_thresh) {
+            println("  -> Action Potential Generated (Spike triggered!)");
+            current_v = v_rest; // Refractory reset
+        }
+    }
+}

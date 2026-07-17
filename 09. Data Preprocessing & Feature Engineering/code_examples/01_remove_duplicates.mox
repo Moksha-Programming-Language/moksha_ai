@@ -1,0 +1,35 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Returns a new Vector containing only unique elements
+public Vector remove_duplicates(Vector arr) {
+    Vector unique = new Vector(arr.size);
+    int count = 0;
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        bool is_dup = false;
+        for (int j = 0; j < count; j = j + 1) {
+            if (arr.data[i] == unique.data[j]) {
+                is_dup = true;
+                break;
+            }
+        }
+        if (!is_dup) {
+            unique.data[count] = arr.data[i];
+            count = count + 1;
+        }
+    }
+
+    // Resize vector to actual unique count (simulated by returning a perfectly sized copy)
+    Vector result = new Vector(count);
+    for (int i = 0; i < count; i = i + 1) {
+        result.data[i] = unique.data[i];
+    }
+    return result;
+}
+
+void main() {
+    Vector data = new Vector(6);
+    data.data = [1.0, 2.0, 2.0, 3.0, 1.0, 4.0];
+    Vector cleaned = remove_duplicates(data);
+    println(`Unique elements count: ${cleaned.size}`);
+}

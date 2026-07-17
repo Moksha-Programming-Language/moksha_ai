@@ -1,0 +1,24 @@
+// Unigram evaluates token splits based on negative log-likelihood
+public float score_split(float prob_t1, float prob_t2) {
+    // Score = -log(P(t1)) + -log(P(t2))
+    // Lower score is a more optimal split.
+    return -(log(prob_t1)) - (log(prob_t2));
+}
+
+void main() {
+    // "apple" -> split into "ap" + "ple" OR "app" + "le"
+
+    // Probabilities from Language Model
+    float p_ap = 0.05;  float p_ple = 0.10;
+    float p_app = 0.20; float p_le = 0.30;
+
+    float score1 = score_split(p_ap, p_ple);
+    float score2 = score_split(p_app, p_le);
+
+    println(`Split 'ap'+'ple' score: ${score1}`);
+    println(`Split 'app'+'le' score: ${score2}`);
+
+    if (score2 < score1) {
+        println("Unigram prefers 'app' + 'le'!");
+    }
+}

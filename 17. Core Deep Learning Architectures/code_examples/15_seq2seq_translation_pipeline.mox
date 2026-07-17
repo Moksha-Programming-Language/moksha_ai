@@ -1,0 +1,34 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { softmax } from "./13_attention_score_demo"
+
+void main() {
+    println("--- Full Seq2Seq Attention Pipeline ---");
+
+    // 1. Encoder produced 3 states for "I", "love", "code"
+    Vector e1 = new Vector(2); e1.data = [1.0, 0.0];
+    Vector e2 = new Vector(2); e2.data = [0.0, 1.0];
+    Vector e3 = new Vector(2); e3.data = [1.0, 1.0];
+
+    // 2. Decoder is trying to generate the French word for "love"
+    Vector dec_state = new Vector(2); dec_state.data = [0.1, 0.9];
+
+    // 3. Compute Attention Scores
+    Vector scores = new Vector(3);
+    scores.data[0] = dec_state.dot(e1);
+    scores.data[1] = dec_state.dot(e2); // 0.9 (Highest match)
+    scores.data[2] = dec_state.dot(e3);
+
+    // 4. Softmax
+    Vector weights = new Vector(3);
+    softmax(scores, weights);
+
+    // 5. Context Vector
+    Vector ctx = new Vector(2);
+    for (int i = 0; i < 2; i = i + 1) {
+        ctx.data[i] = (weights.data[0] * e1.data[i]) +
+                      (weights.data[1] * e2.data[i]) +
+                      (weights.data[2] * e3.data[i]);
+    }
+
+    println(`Context passed to Decoder: [${ctx.data[0]}, ${ctx.data[1]}]`);
+}

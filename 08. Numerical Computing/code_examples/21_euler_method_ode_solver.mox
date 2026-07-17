@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Solves Ordinary Differential Equation dy/dt = f(t, y). Example: exponential decay.
+float dy_dt(float t, float y) {
+    return -y;
+}
+
+public void euler_solve(Vector y_out, float y0, float t0, float dt) {
+    float y = y0;
+    float t = t0;
+    if (y_out.size > 0) y_out.data[0] = y;
+
+    for (int i = 1; i < y_out.size; i = i + 1) {
+        y = y + (dt * dy_dt(t, y));
+        t = t + dt;
+        y_out.data[i] = y;
+    }
+}
+
+Vector y = new Vector(5);
+euler_solve(y, 1.0, 0.0, 0.1);
+println(`ODE Step 4: ${y.data[4]}`);

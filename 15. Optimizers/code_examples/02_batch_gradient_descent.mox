@@ -1,0 +1,28 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Batch GD computes the average gradient over the ENTIRE dataset before stepping.
+int dataset_size = 4;
+Vector x = new Vector(dataset_size); x.data = [1.0, 2.0, 3.0, 4.0];
+Vector y = new Vector(dataset_size); y.data = [2.0, 4.0, 6.0, 8.0]; // y = 2x
+
+float w = 0.0; // Learnable parameter
+float lr = 0.05;
+
+for (int epoch = 1; epoch <= 3; epoch = epoch + 1) {
+    float batch_gradient_sum = 0.0;
+
+    // 1. Accumulate over entire batch
+    for (int i = 0; i < dataset_size; i = i + 1) {
+        float pred = w * x.data[i];
+        float error = pred - y.data[i];
+        float grad = 2.0 * error * x.data[i]; // d(MSE)/dw
+        batch_gradient_sum = batch_gradient_sum + grad;
+    }
+
+    // 2. Average the gradient
+    float avg_grad = batch_gradient_sum / cast<float>(dataset_size);
+
+    // 3. Take ONE step
+    w = w - (lr * avg_grad);
+    println(`Epoch ${epoch} | BGD Weight: ${w}`);
+}

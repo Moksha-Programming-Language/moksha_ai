@@ -1,0 +1,46 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Analytical Eigendecomposition of a Symmetric 2x2 Matrix
+// Symmetric matrices are guaranteed to have real eigenvalues and orthogonal eigenvectors.
+
+Matrix M = new Matrix(2, 2);
+M.set(0,0, 4.0); M.set(0,1, 1.0);
+M.set(1,0, 1.0); M.set(1,1, 3.0);
+
+println("Computing Analytical 2x2 Eigendecomposition...");
+
+// 1. Calculate Trace and Determinant
+float trace = M.get(0,0) + M.get(1,1);
+float det = (M.get(0,0) * M.get(1,1)) - (M.get(0,1) * M.get(1,0));
+
+// 2. Solve the Characteristic Equation: lambda^2 - trace*lambda + det = 0
+float gap = sqrt((trace * trace) - (4.0 * det));
+float lambda1 = (trace + gap) / 2.0;
+float lambda2 = (trace - gap) / 2.0;
+
+println(`Eigenvalue 1: ${lambda1}`);
+println(`Eigenvalue 2: ${lambda2}`);
+
+// 3. Find Eigenvectors by solving (M - lambda*I)v = 0
+// For a 2x2 matrix [a, b; c, d], an eigenvector for lambda is [b, lambda - a]^T
+float a = M.get(0,0);
+float b = M.get(0,1);
+
+Vector v1 = new Vector(2);
+v1.data[0] = b;
+v1.data[1] = lambda1 - a;
+v1 = v1.normalize();
+
+Vector v2 = new Vector(2);
+v2.data[0] = b;
+v2.data[1] = lambda2 - a;
+v2 = v2.normalize();
+
+println(`Eigenvector 1: [${v1.data[0]}, ${v1.data[1]}]`);
+println(`Eigenvector 2: [${v2.data[0]}, ${v2.data[1]}]`);
+
+// Verification: M * v1 should equal lambda1 * v1
+Vector Mv1 = M.multiply_vector(v1);
+println(`Verification M*v1:      [${Mv1.data[0]}, ${Mv1.data[1]}]`);
+println(`Verification lambda1*v1: [${v1.data[0] * lambda1}, ${v1.data[1] * lambda1}]`);

@@ -1,0 +1,33 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// A fully connected layer: Y = W * X + B
+public Vector dense_forward(Vector x, Matrix W, Vector B) {
+    // W is shape (ot_features, in_features)
+    int ot_features = W.rows;
+    int in_features = W.cols;
+
+    Vector y = new Vector(ot_features);
+    for (int i = 0; i < ot_features; i = i + 1) {
+        float sum = 0.0;
+        for (int j = 0; j < in_features; j = j + 1) {
+            sum = sum + (W.get(i, j) * x.data[j]);
+        }
+        y.data[i] = sum + B.data[i];
+    }
+    return y;
+}
+
+void main() {
+    Vector x = new Vector(2); x.data = [1.0, 2.0]; // 2 Input features
+
+    Matrix W = new Matrix(3, 2); // 3 otput features
+    W.set(0,0, 0.1); W.set(0,1, 0.2); // Weights for otput neuron 0
+    W.set(1,0, 0.3); W.set(1,1, 0.4); // Weights for otput neuron 1
+    W.set(2,0, 0.5); W.set(2,1, 0.6); // Weights for otput neuron 2
+
+    Vector B = new Vector(3); B.data = [0.01, 0.02, 0.03];
+
+    Vector y = dense_forward(x, W, B);
+    println(`Dense Layer otput: [${y.data[0]}, ${y.data[1]}, ${y.data[2]}]`);
+}

@@ -1,0 +1,13 @@
+// Calculates sqrt(x+1) - sqrt(x). Susceptible to catastrophic cancellation for large x.
+public float unstable_difference(float x) {
+    return sqrt(x + 1.0) - sqrt(x);
+}
+
+// Stable algebraic equivalent: 1 / (sqrt(x+1) + sqrt(x))
+public float stable_difference(float x) {
+    return 1.0 / (sqrt(x + 1.0) + sqrt(x));
+}
+
+float x = 1e8;
+println(`Unstable: ${unstable_difference(x)}`);
+println(`Stable:   ${stable_difference(x)}`);

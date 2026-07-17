@@ -1,0 +1,20 @@
+async void propagate_synapse_link(int source_id, int dest_id, float weight, Channel<int> out_ch) {
+    println("Axon link [" + string(source_id) + " -> " + string(dest_id) + "] propagating spike event... (Weight: " + string(weight) + ")");
+    await yield(); // Network routing latency simulation
+    await out_ch.send(dest_id);
+}
+
+async void main() {
+    println("--- Asynchronous Spike Propagation Network ---");
+    shared Channel<int> axon_bus = new Channel<int>(2);
+
+    // Emit parallel spikes propagating across downstream axons
+    spawn(async () => { await propagate_synapse_link(0, 5, 0.8, axon_bus); });
+    spawn(async () => { await propagate_synapse_link(1, 5, 0.3, axon_bus); });
+
+    int first_arrival = await axon_bus.recv();
+    println("Target Neuron index [" + string(first_arrival) + "] received first incident spike event!");
+
+    int second_arrival = await axon_bus.recv();
+    println("Second spike arrived from neuron " + string(second_arrival));
+}

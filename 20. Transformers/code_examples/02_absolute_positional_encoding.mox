@@ -1,0 +1,22 @@
+void main() {
+    println("--- Absolute Sin/Cos Positional Encoding ---");
+    int SEQ_LEN = 4;
+    int D_MODEL = 4;
+
+    float[] pos_enc = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+
+    for (int pos = 0; pos < SEQ_LEN; pos = pos + 1) {
+        for (int i = 0; i < D_MODEL; i = i + 2) {
+            // frequency = 1 / (10000 ^ (2i / d_model))
+            float exponent = cast<float>(2 * i) / cast<float>(D_MODEL);
+            float freq = 1.0 / (10000.0 ** exponent);
+            float angle = cast<float>(pos) * freq;
+
+            pos_enc[(pos * D_MODEL) + i] = sin(angle);
+            pos_enc[(pos * D_MODEL) + i + 1] = cos(angle);
+        }
+    }
+
+    println("Pos 0 Encoding: [" + string(pos_enc[0]) + ", " + string(pos_enc[1]) + "]");
+    println("Pos 1 Encoding: [" + string(pos_enc[4]) + ", " + string(pos_enc[5]) + "]");
+}

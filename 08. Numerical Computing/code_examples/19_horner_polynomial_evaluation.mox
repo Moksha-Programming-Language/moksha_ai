@@ -1,0 +1,19 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Evaluates P(x) = c[0] + c[1]x + c[2]x^2 ... efficiently and stably avoiding large exponents.
+public float horner_eval(Vector coeffs, float x) {
+    if (coeffs.size == 0) return 0.0;
+
+    int degree = coeffs.size - 1;
+    float result = coeffs.data[degree];
+
+    for (int i = degree - 1; i >= 0; i = i - 1) {
+        result = (result * x) + coeffs.data[i];
+    }
+
+    return result;
+}
+
+Vector coeffs = new Vector(2);
+coeffs.data[0] = 5.0; coeffs.data[1] = 2.0; // P(x) = 5 + 2x
+println(`Horner Eval at x=3: ${horner_eval(coeffs, 3.0)}`);

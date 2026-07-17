@@ -1,0 +1,10 @@
+# Build artifacts
+a.out
+a.out.exe
+
+# Scripts
+script.ps1
+
+# Bundled text files
+bundled_*.txt
+test.mox

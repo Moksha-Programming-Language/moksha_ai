@@ -1,0 +1,13 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph tape = new AutogradGraph(100);
+
+int a = tape.add_input(2.0, true);
+int b = tape.add_input(3.0, true);
+int c = tape.add_op(2, a, b); // Add
+int d = tape.add_op(4, c, a); // Mul
+
+println("Computational Tape Recorded:");
+for (int i = 0; i < tape.size; i = i + 1) {
+    println(`Node ${i} | Op: ${tape.op_types[i]} | Val: ${tape.values[i]} | In1: ${tape.in1[i]} | In2: ${tape.in2[i]}`);
+}

@@ -1,0 +1,29 @@
+async void matmul_row_block(float[] A, float[] B, float[] C, int N, int row, Channel<int> sync) {
+    if (row < N) {
+        for (int col = 0; col < N; col = col + 1) {
+            float sum = 0.0; // Private thread register
+            for (int k = 0; k < N; k = k + 1) {
+                sum = sum + (A[(row * N) + k] * B[(k * N) + col]);
+            }
+            C[(row * N) + col] = sum;
+        }
+    }
+    await sync.send(1);
+}
+
+int N = 2;
+float[] A = []; resize(A, 4); A[0]=1.0; A[1]=2.0; A[2]=3.0; A[3]=4.0;
+float[] B = []; resize(B, 4); B[0]=2.0; B[1]=0.0; B[2]=0.0; B[3]=2.0; // Identity * 2
+float[] C = []; resize(C, 4);
+
+shared Channel<int> sync = new Channel<int>(N);
+
+// Simulated 2D Grid Launch: One async block per row
+for(int row = 0; row < N; row = row + 1) {
+    spawn(async () => { await matmul_row_block(A, B, C, N, row, sync); });
+}
+
+// Wait for all blocks (Device Synchronize)
+for(int row = 0; row < N; row = row + 1) { await sync.recv(); }
+
+println("MatMul Result: [" + C[0] + ", " + C[1] + ", " + C[2] + ", " + C[3] + "]");

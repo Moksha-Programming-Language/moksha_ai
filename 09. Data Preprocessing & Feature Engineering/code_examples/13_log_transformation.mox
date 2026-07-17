@@ -1,0 +1,17 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// log(x + 1) normalizes heavily skewed right-tail data (like income).
+public void log_transform(Vector arr) {
+    for (int i = 0; i < arr.size; i = i + 1) {
+        if (arr.data[i] >= 0.0) {
+            arr.data[i] = log(arr.data[i] + 1.0);
+        }
+    }
+}
+
+void main() {
+    Vector data = new Vector(2);
+    data.data = [9.0, 99.0];
+    log_transform(data);
+    println(`Log Transformed: [${data.data[0]}, ${data.data[1]}]`);
+}

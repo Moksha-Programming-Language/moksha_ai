@@ -1,0 +1,17 @@
+// Tests packing and masking for AI memory optimizations
+void test_bit_packing() {
+    unsigned short high = 0xABCD;
+    unsigned short low = 0x1234;
+
+    // Pack two 16-bit ints into a 32-bit int
+    unsigned int pkd = (cast<unsigned int>(high) << 16) | cast<unsigned int>(low);
+
+    // Extract the low mask
+    unsigned int mask = 0x0000FFFF;
+    unsigned int extracted_low = pkd & mask;
+
+    println("Packed: " + pkd);
+    println("Extracted Low: " + extracted_low);
+}
+
+test_bit_packing();

@@ -1,0 +1,19 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Integrates an array of evenly spaced Y values over step dx.
+public float trapezoidal_rule(Vector y, float dx) {
+    if (y.size < 2) return 0.0;
+
+    float sum = (y.data[0] + y.data[y.size - 1]) / 2.0;
+    for (int i = 1; i < y.size - 1; i = i + 1) {
+        sum = sum + y.data[i];
+    }
+
+    return sum * dx;
+}
+
+void main() {
+    Vector y = new Vector(3);
+    y.data[0] = 1.0; y.data[1] = 4.0; y.data[2] = 9.0;
+    println(`Integral: ${trapezoidal_rule(y, 1.0)}`);
+}

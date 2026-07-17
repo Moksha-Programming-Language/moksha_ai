@@ -1,0 +1,24 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int w = g.add_input(0.0); // Placeholder
+    int x = g.add_input(0.0); // Placeholder
+    int ot = g.add_op(4, w, x); // Mul
+
+    Vector sorted = new Vector(g.size);
+    sorted.data = [cast<float>(w), cast<float>(x), cast<float>(ot)];
+
+    // Execute Pass 1
+    g.values[w] = 2.0; g.values[x] = 3.0;
+    // execute_graph(g, sorted, g.size); // Simulated
+    g.values[ot] = g.values[w] * g.values[x];
+    println(`Static Pass 1: ${g.values[ot]}`);
+
+    // Execute Pass 2 (Zero structural overhead)
+    g.values[w] = 10.0; g.values[x] = 5.0;
+    // execute_graph(g, sorted, g.size); // Simulated
+    g.values[ot] = g.values[w] * g.values[x];
+    println(`Static Pass 2: ${g.values[ot]}`);
+}

@@ -1,0 +1,83 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float compute_mutual_information(Vector x, Vector y, int num_bins) {
+    if (x.size != y.size || x.size == 0) return 0.0;
+    int n = x.size;
+
+    // 1. Find min and max bounds for binning
+    float min_x = x.data[0]; float max_x = x.data[0];
+    float min_y = y.data[0]; float max_y = y.data[0];
+
+    for (int i = 1; i < n; i = i + 1) {
+        if (x.data[i] < min_x) min_x = x.data[i];
+        if (x.data[i] > max_x) max_x = x.data[i];
+        if (y.data[i] < min_y) min_y = y.data[i];
+        if (y.data[i] > max_y) max_y = y.data[i];
+    }
+
+    // Prevent division by zero if a feature is entirely constant
+    if (max_x == min_x) max_x = min_x + 1e-5;
+    if (max_y == min_y) max_y = min_y + 1e-5;
+
+    float range_x = max_x - min_x;
+    float range_y = max_y - min_y;
+
+    // 2. Allocate 1D arrays to simulate 2D Joint and 1D Marginal distributions
+    Vector joint_counts = new Vector(num_bins * num_bins);
+    Vector marginal_x = new Vector(num_bins);
+    Vector marginal_y = new Vector(num_bins);
+
+    // 3. Populate Histogram Bins
+    for (int i = 0; i < n; i = i + 1) {
+        // Calculate bin index [0, num_bins - 1]
+        int bx = cast<int>(((x.data[i] - min_x) / range_x) * cast<float>(num_bins));
+        int by = cast<int>(((y.data[i] - min_y) / range_y) * cast<float>(num_bins));
+
+        // Edge case: maximum value hits the upper bound exactly
+        if (bx == num_bins) bx = num_bins - 1;
+        if (by == num_bins) by = num_bins - 1;
+
+        marginal_x.data[bx] = marginal_x.data[bx] + 1.0;
+        marginal_y.data[by] = marginal_y.data[by] + 1.0;
+
+        // 2D Array flattening: index = (row * width) + col
+        int joint_idx = (bx * num_bins) + by;
+        joint_counts.data[joint_idx] = joint_counts.data[joint_idx] + 1.0;
+    }
+
+    // 4. Compute Mutual Information
+    float mi = 0.0;
+    float fn = cast<float>(n);
+
+    for (int bx = 0; bx < num_bins; bx = bx + 1) {
+        for (int by = 0; by < num_bins; by = by + 1) {
+            float count_xy = joint_counts.data[(bx * num_bins) + by];
+
+            if (count_xy > 0.0) {
+                float p_xy = count_xy / fn;               // Joint Probability P(x,y)
+                float p_x = marginal_x.data[bx] / fn;     // Marginal Probability P(x)
+                float p_y = marginal_y.data[by] / fn;     // Marginal Probability P(y)
+
+                mi = mi + (p_xy * log(p_xy / (p_x * p_y)));
+            }
+        }
+    }
+
+    return mi;
+}
+
+void main() {
+    // Feature 1 and Target are perfectly correlated (y = 2x)
+    Vector f1 = new Vector(5); f1.data = [1.0, 2.0, 3.0, 4.0, 5.0];
+    Vector target = new Vector(5); target.data = [2.0, 4.0, 6.0, 8.0, 10.0];
+
+    // Feature 2 is pure noise
+    Vector f2 = new Vector(5); f2.data = [1.0, 5.0, 2.0, 4.0, 3.0];
+
+    int bins = 3;
+    float mi_strong = compute_mutual_information(f1, target, bins);
+    float mi_weak = compute_mutual_information(f2, target, bins);
+
+    println(`Mutual Information (Strong Dependency): ${mi_strong}`);
+    println(`Mutual Information (Weak/No Dependency): ${mi_weak}`);
+}

@@ -1,0 +1,32 @@
+// Forward-mode AD using Dual Numbers (Value + Epsilon)
+public ref class Dual {
+    public float val;
+    public float eps; // The derivative
+
+    constructor(float v, float e) {
+        this.val = v;
+        this.eps = e;
+    }
+
+    public Dual add(Dual other) {
+        return new Dual(this.val + other.val, this.eps + other.eps);
+    }
+
+    public Dual mul(Dual other) {
+        // Product Rule: f'g + fg'
+        return new Dual(this.val * other.val, (this.eps * other.val) + (this.val * other.eps));
+    }
+}
+
+void main() {
+    // We want df/dx for f(x, y) = x * (x + y).
+    // Set seed derivative (eps) of x = 1, y = 0
+    Dual x = new Dual(2.0, 1.0);
+    Dual y = new Dual(3.0, 0.0);
+
+    Dual x_plus_y = x.add(y);
+    Dual f = x.mul(x_plus_y);
+
+    println(`Forward Mode f(x,y): ${f.val}`);
+    println(`Forward Mode df/dx: ${f.eps}`); // Expected: d/dx(x^2 + xy) = 2x + y = 2(2) + 3 = 7
+}

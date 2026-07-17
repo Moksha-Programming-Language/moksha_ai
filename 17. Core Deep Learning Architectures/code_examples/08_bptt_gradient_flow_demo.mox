@@ -1,0 +1,24 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+void main() {
+    println("--- Backpropagation Through Time (BPTT) Demo ---");
+
+    // Let Loss L = sum(h_t). We compute dL/dh_prev
+    // Ignoring tanh derivative for simplicity, dL/dh_{t-1} = W_h^T * dL/dh_t
+
+    Matrix Wh = new Matrix(2, 2);
+    Wh.set(0,0, 0.8); Wh.set(0,1, 0.1);
+    Wh.set(1,0, 0.0); Wh.set(1,1, 0.9);
+
+    Matrix Wh_T = Wh.transpose();
+
+    Vector grad_h = new Vector(2);
+    grad_h.data = [1.0, 1.0]; // dL/dh_T (at final step)
+
+    for (int t = 3; t >= 1; t = t - 1) {
+        println(`Grad at t=${t}: [${grad_h.data[0]}, ${grad_h.data[1]}]`);
+        // Propagate backward 1 time step
+        grad_h = Wh_T.multiply_vector(grad_h);
+    }
+}

@@ -1,0 +1,27 @@
+void main() {
+    println("--- Padding Mask ---");
+    int SEQ = 3;
+
+    // Token IDs: [15, 99, 0]. 0 is the [PAD] token.
+    int[] padding_mask = [1, 1, 0];
+
+    // Raw Q*K logits
+    float[] logits = [
+        2.5,  0.1,  5.0,  // T1 attending to T1, T2, T3(pad)
+        1.1,  3.2,  4.5,
+        0.0,  0.0,  0.0
+    ];
+
+    // Apply Mask (Add -1e9 to padded columns)
+    for (int i = 0; i < SEQ; i = i + 1) {
+        for (int j = 0; j < SEQ; j = j + 1) {
+            if (padding_mask[j] == 0) {
+                logits[(i*SEQ)+j] = -1000000000.0; // -Infinity
+            }
+        }
+    }
+
+    println("Masked Logits Row 1:");
+    println("[" + string(logits[0]) + ", " + string(logits[1]) + ", " + string(logits[2]) + "]");
+    println("Softmax will now assign 0.0 probability to the padded token!");
+}

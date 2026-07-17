@@ -1,0 +1,20 @@
+// Strips the "ing" suffix if present
+public int apply_stemming(char[] word, int len) {
+    if (len > 4) {
+        if (word[len-3] == 'i' && word[len-2] == 'n' && word[len-1] == 'g') {
+            return len - 3; // Truncate length
+        }
+    }
+    return len;
+}
+
+void main() {
+    char[8] word1 = "running"; // 7 chars + 1
+    char[4] word2 = "run";     // 3 chars + 1
+
+    int new_len1 = apply_stemming(word1, 7);
+    int new_len2 = apply_stemming(word2, 3);
+
+    println(`'running' stemmed length: ${new_len1} (Expected 4)`);
+    println(`'run' stemmed length: ${new_len2} (Expected 3)`);
+}

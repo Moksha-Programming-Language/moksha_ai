@@ -1,0 +1,357 @@
+1. Number Systems
+   ├── Binary numbers
+   ├── Hexadecimal
+   ├── Octal systems
+   ├── Signed/unsigned integers
+   ├── Two’s complement
+   ├── Bitwise operations
+   ├── Floating point representation
+   ├── IEEE-754
+   ├── Fixed-point arithmetic
+   ├── Decimal arithmetic
+   ├── Precision & rounding
+   ├── NaN & Infinity
+   ├── Overflow/underflow
+   └── Complex numbers (Future)
+
+2. Vectors
+   ├── Scalars vs vectors
+   ├── Vector addition
+   ├── Scalar multiplication
+   ├── Dot product
+   ├── Cross product
+   ├── Magnitude/norm
+   ├── Vector normalization
+   ├── Distance metrics
+   ├── Cosine similarity
+   ├── Vector projection
+   ├── Orthogonal vectors
+   └── Vector spaces basics
+
+3. SIMD
+   ├── SIMD architecture
+   ├── SSE
+   ├── SSE2/SSE4
+   ├── AVX/AVX2
+   ├── AVX-512 basics
+   ├── ARM NEON
+   ├── Register operations
+   ├── Memory alignment
+   ├── Cache locality
+   ├── Data parallelism
+   ├── Instruction pipelines
+   ├── Vectorized arithmetic
+   ├── Gather/scatter operations
+   └── SIMD intrinsic programming
+
+4. Matrices
+   ├── Matrix addition
+   ├── Matrix subtraction
+   ├── Matrix multiplication
+   ├── Identity matrix
+   ├── Transpose
+   ├── Determinants
+   ├── Inverse matrices
+   ├── Matrix rank
+   ├── Linear systems
+   ├── Sparse matrices
+   ├── Dense matrices
+   ├── Block matrix multiplication
+   ├── Matrix decomposition basics
+   └── Cache-aware matrix multiplication
+
+5. Advanced Linear Algebra
+   ├── Vector spaces
+   ├── Basis
+   ├── Span
+   ├── Linear independence
+   ├── Orthogonality
+   ├── Orthogonal projections
+   ├── Eigenvalues
+   ├── Eigenvectors
+   ├── Singular Value Decomposition (SVD)
+   ├── LU decomposition
+   ├── QR decomposition
+   ├── Cholesky decomposition
+   ├── PCA concepts
+   ├── Spectral theory basics
+   └── Low-rank approximations
+
+6. Calculus
+   ├── Limits
+   ├── Continuity
+   ├── Derivatives
+   ├── Partial derivatives
+   ├── Multivariable calculus
+   ├── Chain rule
+   ├── Implicit differentiation
+   ├── Gradients
+   ├── Jacobians
+   ├── Hessians
+   ├── Taylor series
+   ├── Optimization basics
+   ├── Convexity
+   └── Lagrange multipliers
+
+7. Probability & Statistics
+   ├── Probability basics
+   ├── Conditional probability
+   ├── Bayes theorem
+   ├── Random variables
+   ├── Probability distributions
+   ├── Gaussian distribution
+   ├── Bernoulli distribution
+   ├── Binomial distribution
+   ├── Poisson distribution
+   ├── Mean
+   ├── Median
+   ├── Variance
+   ├── Covariance
+   ├── Correlation
+   ├── Standard deviation
+   ├── Entropy
+   ├── KL divergence
+   ├── Hypothesis testing
+   └── Sampling methods
+
+8. Numerical Computing
+   ├── Numerical stability
+   ├── Floating point errors
+   ├── Cancellation errors
+   ├── Approximation methods
+   ├── Iterative methods
+   ├── Stable softmax/log/exp
+   ├── Error propagation
+   ├── Convergence
+   ├── Finite differences
+   ├── Numerical integration
+   ├── Numerical differentiation
+   ├── Precision-safe algorithms
+   └── Performance optimization
+
+9. Data Preprocessing & Feature Engineering
+   ├── Data cleaning
+   ├── Missing value imputation
+   ├── Outlier detection
+   ├── Outlier handling
+   ├── Feature scaling
+   ├── MinMax normalization
+   ├── Standardization
+   ├── Categorical encoding
+   ├── One-hot encoding
+   ├── Label encoding
+   ├── Target encoding
+   ├── Feature selection
+   ├── Feature extraction
+   ├── Dimensionality reduction
+   ├── PCA
+   ├── t-SNE
+   ├── UMAP
+   └── Data pipelines
+
+10. Classical Machine Learning
+   ├── Linear Regression
+   ├── Logistic Regression
+   ├── Polynomial Regression
+   ├── Decision Trees
+   ├── Random Forests
+   ├── Gradient Boosting
+   ├── XGBoost concepts
+   ├── AdaBoost
+   ├── Support Vector Machines (SVM)
+   ├── Kernel methods
+   ├── k-Nearest Neighbors (KNN)
+   ├── Naive Bayes
+   ├── k-Means Clustering
+   ├── Hierarchical Clustering
+   ├── DBSCAN
+   └── Recommendation systems basics
+
+11. Model Evaluation & Validation
+   ├── Bias-Variance tradeoff
+   ├── Overfitting
+   ├── Underfitting
+   ├── Cross-validation
+   ├── K-Fold validation
+   ├── Stratified validation
+   ├── Time-series validation
+   ├── Classification metrics
+   ├── Accuracy
+   ├── Precision
+   ├── Recall
+   ├── F1-score
+   ├── ROC-AUC
+   ├── Regression metrics
+   ├── MAE
+   ├── MSE
+   ├── RMSE
+   ├── R-squared
+   ├── Confusion Matrix
+   ├── Calibration
+   └── Data leakage prevention
+
+12. Tensors
+   ├── Tensor ranks
+   ├── Tensor shapes
+   ├── Tensor strides
+   ├── Broadcasting
+   ├── Memory layouts
+   ├── Tensor slicing
+   ├── Tensor reshaping
+   ├── Tensor indexing
+   ├── Tensor views
+   ├── Copies vs views
+   ├── Contiguous memory
+   ├── Tensor transposition
+   ├── Tensor contraction
+   └── Batch operations
+
+13. Computational Graphs
+   ├── Directed acyclic graphs (DAGs)
+   ├── Dependency graphs
+   ├── Graph traversal
+   ├── Topological sorting
+   ├── Operation nodes
+   ├── Tensor nodes
+   ├── Forward graph execution
+   ├── Lazy evaluation
+   ├── Static graphs
+   ├── Dynamic graphs
+   ├── Graph pruning
+   └── Graph optimization basics
+
+14. Autograd
+   ├── Reverse-mode autodiff
+   ├── Forward-mode autodiff
+   ├── Gradient propagation
+   ├── Backpropagation
+   ├── Computational tapes
+   ├── Gradient accumulation
+   ├── Gradient checkpointing
+   ├── Jacobian-vector products
+   ├── Vector-Jacobian products
+   └── Chain rule on graphs
+
+15. Optimizers
+   ├── Gradient descent
+   ├── Batch Gradient Descent
+   ├── Mini-batch Gradient Descent
+   ├── Stochastic Gradient Descent (SGD)
+   ├── Momentum
+   ├── Nesterov momentum
+   ├── RMSProp
+   ├── Adam
+   ├── AdamW
+   ├── AdaGrad
+   ├── Learning rates
+   ├── Weight decay
+   ├── Gradient clipping
+   ├── Learning rate scheduling
+   └── Warmup strategies
+
+16. Neural Networks
+   ├── Perceptrons
+   ├── Dense layers
+   ├── Activation functions
+   ├── ReLU
+   ├── Leaky ReLU
+   ├── GELU
+   ├── Sigmoid
+   ├── Tanh
+   ├── Softmax
+   ├── Loss functions
+   ├── MSE
+   ├── Cross entropy
+   ├── Forward propagation
+   ├── Backpropagation
+   ├── Weight initialization
+   ├── Batch normalization
+   ├── Layer normalization
+   ├── Dropout
+   └── Residual connections basics
+
+17. Core Deep Learning Architectures
+   ├── Convolutional Neural Networks (CNNs)
+   ├── Convolution operations
+   ├── Strides & padding
+   ├── Pooling layers
+   ├── Max pooling
+   ├── Average pooling
+   ├── im2col algorithm
+   ├── Recurrent Neural Networks (RNNs)
+   ├── LSTM
+   ├── GRU
+   ├── Sequence modeling
+   ├── Attention basics
+   ├── Encoder-decoder models
+   └── Vanishing/exploding gradients
+
+18. Tokenization & Text Processing
+   ├── Text normalization
+   ├── Text cleaning
+   ├── Unicode processing
+   ├── Sentence segmentation
+   ├── Stemming
+   ├── Lemmatization
+   ├── Byte-Pair Encoding (BPE)
+   ├── WordPiece
+   ├── Unigram tokenization
+   ├── Vocabulary building
+   ├── OOV handling
+   ├── Subword tokenization
+   ├── Byte-level tokenization
+   └── Text preprocessing pipelines
+
+19. GPU Backend
+   ├── CUDA
+   ├── OpenCL
+   ├── Vulkan Compute
+   ├── GPU architecture
+   ├── GPU memory hierarchy
+   ├── Thread blocks
+   ├── Warps/wavefronts
+   ├── Shared memory
+   ├── Kernel execution
+   ├── Kernel fusion
+   ├── Tensor kernels
+   ├── GPU memory allocators
+   ├── Asynchronous execution
+   ├── Stream processing
+   └── Multi-GPU concepts
+
+20. Transformers
+   ├── Token embeddings
+   ├── Positional encoding
+   ├── Rotary embeddings
+   ├── Self-attention
+   ├── Multi-head attention
+   ├── Query/Key/Value matrices
+   ├── Attention masking
+   ├── Causal masking
+   ├── Feed-forward networks
+   ├── Layer normalization
+   ├── Residual connections
+   ├── Transformer blocks
+   ├── Encoder architecture
+   ├── Decoder architecture
+   ├── KV cache
+   ├── Mixture-of-Experts basics
+   ├── LLM inference basics
+   └── Transformer optimization
+
+21. Neuromorphic AI & Spiking Neural Networks
+   ├── Biological neurons
+   ├── Artificial neurons
+   ├── Spiking Neural Networks (SNNs)
+   ├── Leaky Integrate-and-Fire neurons
+   ├── Spike-Timing-Dependent Plasticity (STDP)
+   ├── Surrogate gradients
+   ├── Temporal coding
+   ├── Rate coding
+   ├── Event-driven computation
+   ├── Sparse computation
+   ├── Neuromorphic hardware
+   ├── Intel Loihi concepts
+   ├── IBM TrueNorth concepts
+   ├── Energy-efficient AI
+   └── SNN deployment frameworks

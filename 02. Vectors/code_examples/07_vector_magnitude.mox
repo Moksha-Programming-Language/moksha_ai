@@ -1,0 +1,4 @@
+import { Vector } from "Vector"
+
+Vector v = new Vector(2); v.data = [3.0, 4.0];
+println(`Magnitude: ${v.magnitude()}`);

@@ -1,0 +1,13 @@
+// Condition number approximation for a function. C = |x * f'(x) / f(x)|
+public float condition_number(float x) {
+    float h = 1e-5;
+    // Using f(x) = exp(x). f'(x) = exp(x)
+    float fx = exp(x);
+    float d_fx = (exp(x + h) - exp(x - h)) / (2.0 * h);
+
+    float cond = x * d_fx / fx;
+    if (cond < 0.0) cond = -cond;
+    return cond;
+}
+
+println(`Condition Number at x=1.0: ${condition_number(1.0)}`);

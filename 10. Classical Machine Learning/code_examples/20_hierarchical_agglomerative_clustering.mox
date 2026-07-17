@@ -1,0 +1,36 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Finds the two closest clusters to merge (Single Linkage representation)
+public void find_closest_clusters(Matrix distances, Vector result) {
+    float min_dist = 999999.0;
+    int best_i = -1;
+    int best_j = -1;
+
+    int n = distances.rows;
+    for (int i = 0; i < n; i = i + 1) {
+        for (int j = i + 1; j < n; j = j + 1) {
+            float d = distances.get(i, j);
+            if (d < min_dist) {
+                min_dist = d;
+                best_i = i;
+                best_j = j;
+            }
+        }
+    }
+
+    result.data[0] = cast<float>(best_i);
+    result.data[1] = cast<float>(best_j);
+    result.data[2] = min_dist;
+}
+
+void main() {
+    Matrix D = new Matrix(3, 3);
+    D.set(0, 1, 5.0); D.set(0, 2, 2.0);
+    D.set(1, 2, 8.0);
+    // Symmetry implied in upper triangle calculation
+
+    Vector res = new Vector(3);
+    find_closest_clusters(D, res);
+    println(`Merge Clusters: ${res.data[0]} and ${res.data[1]} (Dist: ${res.data[2]})`);
+}

@@ -1,0 +1,6 @@
+import { Vector } from "Vector"
+
+Vector v = new Vector(1);
+float scalar = 5.0;
+v.data[0] = 10.0;
+println(`Scalar: ${scalar}, Vector[0]: ${v.data[0]}, Vector size: ${v.size}`);

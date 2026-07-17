@@ -1,0 +1,16 @@
+// Aligning to 32 bytes ensures ideal cache-line loading for AVX-256
+align(32) struct AVXBlock {
+    float[8] data;
+}
+
+// Explicitly zero-initialize the structs on the stack to satisfy the analyzer
+AVXBlock block1 = new AVXBlock();
+AVXBlock block2 = new AVXBlock();
+
+for (int i = 0; i < 8; i = i + 1) {
+    block1.data[i] = 1.5;
+    block2.data[i] = 2.5;
+}
+
+println("Memory aligned blocks initialized.");
+println(`block1.data[0] = ${block1.data[0]}`);

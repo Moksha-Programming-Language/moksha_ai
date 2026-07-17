@@ -1,0 +1,28 @@
+async void process_microbatch(int gpu_id, int start, int end, Channel<int> sync) {
+    println("GPU " + string(gpu_id) + " computing gradients for images " + string(start) + " to " + string(end) + "...");
+    await sleep(20); // Simulate compute
+    await sync.send(1);
+}
+
+async void main() {
+    int BATCH_SIZE = 1024;
+    int NUM_GPUS = 4;
+    int micro_batch = BATCH_SIZE / NUM_GPUS;
+
+    println("--- Data Parallelism ---");
+    println("Global Batch Size: " + string(BATCH_SIZE));
+
+    shared Channel<int> sync = new Channel<int>(NUM_GPUS);
+
+    // Spawn 1 Task per GPU to process simultaneously
+    for (int g = 0; g < NUM_GPUS; g = g + 1) {
+        int start_idx = g * micro_batch;
+        int end_idx = start_idx + micro_batch - 1;
+        spawn(async () => { await process_microbatch(g, start_idx, end_idx, sync); });
+    }
+
+    // Synchronize GPUs
+    for (int g = 0; g < NUM_GPUS; g = g + 1) { await sync.recv(); }
+
+    println("\nEnd of step: All 4 GPUs sum and average their gradients.");
+}

@@ -1,0 +1,20 @@
+// XGBoost calculates Similarity Scores based on First (G) and Second (H) order gradients
+public float calculate_xgboost_split_gain(float G_left, float H_left,
+                                          float G_right, float H_right,
+                                          float lambda, float gamma) {
+    float G_total = G_left + G_right;
+    float H_total = H_left + H_right;
+
+    float score_left = (G_left * G_left) / (H_left + lambda);
+    float score_right = (G_right * G_right) / (H_right + lambda);
+    float score_root = (G_total * G_total) / (H_total + lambda);
+
+    float gain = 0.5 * (score_left + score_right - score_root) - gamma;
+    return gain;
+}
+
+void main() {
+    // Example: G = sum(residuals), H = count (for regression)
+    float gain = calculate_xgboost_split_gain(5.0, 2.0, -2.0, 3.0, 1.0, 0.0);
+    println(`XGBoost Split Gain: ${gain}`);
+}

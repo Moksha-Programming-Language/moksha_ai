@@ -1,0 +1,11 @@
+void test_float_div_zero() {
+    float zero = 0.0;
+    float one = 1.0;
+    float neg = -1.0;
+
+    println("1.0 / 0.0 = " + (one / zero));
+    println("-1.0 / 0.0 = " + (neg / zero));
+    println("0.0 / 0.0 = " + (zero / zero));
+}
+
+test_float_div_zero();

@@ -1,0 +1,21 @@
+import { Matrix, CSRMatrix } from "Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+CSRMatrix sparse = new CSRMatrix(3, 3);
+sparse.allocate(3);
+
+sparse.values[0] = 2.0; sparse.col_indices[0] = 1;
+sparse.values[1] = 4.0; sparse.col_indices[1] = 2;
+sparse.values[2] = 5.0; sparse.col_indices[2] = 0;
+
+sparse.row_ptr[0] = 0;
+sparse.row_ptr[1] = 1; // row 0: one element
+sparse.row_ptr[2] = 2; // row 1: one element
+sparse.row_ptr[3] = 3; // row 2: one element
+
+Vector x = new Vector(3);
+x.data[0] = 1.0; x.data[1] = 2.0; x.data[2] = 3.0;
+
+// Extremely fast memory-bound SpMV
+Vector y = sparse.multiply_vector(x);
+println(`SpMV Result Y: [${y.data[0]}, ${y.data[1]}, ${y.data[2]}]`);

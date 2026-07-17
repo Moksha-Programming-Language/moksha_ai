@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+void main() {
+    println("--- Basic Seq2Seq (Encoder-Decoder) Bottleneck ---");
+
+    // The Encoder compresses 3 input words into a single Context Vector
+    Vector context_vector = new Vector(2);
+    context_vector.data = [0.88, -0.45]; // Final state of Encoder RNN
+
+    println(`Context Vector (Bottleneck): [${context_vector.data[0]}, ${context_vector.data[1]}]`);
+
+    // The Decoder uses ONLY the context vector to start generating French
+    Matrix W_decode = new Matrix(3, 2); // Decode into 3 possible vocab words
+    W_decode.set(0,0, 1.0); W_decode.set(0,1, 0.0);
+    W_decode.set(1,0, 0.0); W_decode.set(1,1, 1.0);
+    W_decode.set(2,0, 1.0); W_decode.set(2,1, 1.0);
+
+    Vector logits = W_decode.multiply_vector(context_vector);
+    println(`Decoder Word 1 Logits: [${logits.data[0]}, ${logits.data[1]}, ${logits.data[2]}]`);
+}

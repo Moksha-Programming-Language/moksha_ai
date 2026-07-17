@@ -1,0 +1,28 @@
+import { normalize_lowercase } from "./02_text_normalization"
+import { map_to_byte_tokens } from "./12_byte_level_tokenization"
+import { inject_special_tokens } from "./13_special_tokens_demo"
+import { pad_or_truncate } from "./14_padding_and_truncation"
+
+void main() {
+    println("--- Full End-to-End Text Preprocessing Pipeline ---");
+
+    char[7] raw_text = "Moksha"; // 6 chars + 1
+    int text_len = 6;
+
+    // 1. Normalize
+    normalize_lowercase(raw_text, text_len);
+
+    // 2. Tokenize (Byte-level)
+    int[] tokens = []; resize(tokens, text_len);
+    map_to_byte_tokens(raw_text, text_len, tokens);
+
+    // 3. Inject Special Tokens ([CLS] ... [SEP])
+    int[] spec_tokens = []; resize(spec_tokens, text_len + 2);
+    int spec_len = inject_special_tokens(tokens, text_len, spec_tokens);
+
+    // 4. Pad / Truncate (Batch standard size = 10)
+    int[] padded = []; resize(padded, 10);
+    pad_or_truncate(spec_tokens, spec_len, padded, 10);
+
+    println("Final Pipeline Output Tensor: " + padded);
+}

@@ -1,0 +1,26 @@
+import { CompGraph } from "./CompGraph"
+
+// Simplifies Mul(x, 1) or Add(x, 0) into an Identity(x) pointer
+public void optimize_algebra(CompGraph g) {
+    for (int i = 0; i < g.size; i = i + 1) {
+        int op = g.op_types[i];
+        if (op == 4) { // Multiply
+            int i1 = g.in1[i]; int i2 = g.in2[i];
+            if (g.op_types[i1] == 1 && g.values[i1] == 1.0) {
+                g.op_types[i] = 7; g.in1[i] = i2; g.in2[i] = -1; // Identity(i2)
+            } else if (g.op_types[i2] == 1 && g.values[i2] == 1.0) {
+                g.op_types[i] = 7; g.in1[i] = i1; g.in2[i] = -1; // Identity(i1)
+            }
+        }
+    }
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(10.0);
+    int c1 = g.add_const(1.0);
+    int mul = g.add_op(4, x, c1);
+
+    optimize_algebra(g);
+    println(`After Simplify, Node ${mul} is OpType ${g.op_types[mul]} pointing to Node ${g.in1[mul]}`);
+}

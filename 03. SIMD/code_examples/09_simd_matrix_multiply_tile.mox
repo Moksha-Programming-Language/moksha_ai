@@ -1,0 +1,42 @@
+// We align our tile structure to 32 bytes so AVX can fetch rows instantly
+align(32) struct MatrixTile8x8 {
+    // 8 rows of 8 floats = 64 floats total
+    // Each row fits perfectly into a single 256-bit AVX register
+    float[8] row0;
+    float[8] row1;
+    float[8] row2;
+    float[8] row3;
+    float[8] row4;
+    float[8] row5;
+    float[8] row6;
+    float[8] row7;
+}
+
+// We simulate a matrix multiplication inner loop using FMA
+extern "llvm.x86.fma.vfmadd.ps.256" float[8] _mm256_fmadd_ps(float[8] a, float[8] b, float[8] c);
+
+MatrixTile8x8 tileA = new MatrixTile8x8();
+MatrixTile8x8 tileB_transposed = new MatrixTile8x8(); // B is transposed so we can read it sequentially!
+MatrixTile8x8 tileC = new MatrixTile8x8();            // The accumulator tile
+
+// Initialize dummy data for the first row of A, and first col (now row) of B
+for (int i = 0; i < 8; i = i + 1) {
+    tileA.row0[i] = 2.0;
+    tileB_transposed.row0[i] = 3.0;
+    tileC.row0[i] = 0.0;
+}
+
+// To calculate the [0][0] element of the resulting matrix C,
+// we do an element-wise FMA of A's row0 and B's col0, then horizontally sum it.
+unsafe {
+    float[8] fma_accum = _mm256_fmadd_ps(tileA.row0, tileB_transposed.row0, tileC.row0);
+
+    // We simulate the horizontal reduction (summing the lanes of the AVX register)
+    float final_dot = 0.0;
+    for(int i = 0; i < 8; i = i + 1) {
+        final_dot = final_dot + fma_accum[i];
+    }
+
+    println("Tile processing complete.");
+    println(`C[0][0] Dot Product: ${final_dot}`);
+}

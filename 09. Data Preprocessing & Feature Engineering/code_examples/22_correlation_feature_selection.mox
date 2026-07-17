@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Pearson correlation. If two features correlate > 0.9, drop one to avoid multicollinearity.
+public float pearson_corr(Vector x, Vector y, float var_x, float var_y) {
+    float mx = 0.0; float my = 0.0;
+    for (int i=0; i<x.size; i=i+1) { mx = mx + x.data[i]; my = my + y.data[i]; }
+    mx = mx / cast<float>(x.size); my = my / cast<float>(x.size);
+
+    float cov = 0.0;
+    for (int i=0; i<x.size; i=i+1) {
+        cov = cov + ((x.data[i] - mx) * (y.data[i] - my));
+    }
+    cov = cov / cast<float>(x.size);
+    return cov / (sqrt(var_x) * sqrt(var_y));
+}
+
+void main() {
+    Vector f1 = new Vector(3); f1.data = [1.0, 2.0, 3.0];
+    Vector f2 = new Vector(3); f2.data = [2.0, 4.0, 6.0]; // Perfectly correlated
+    println(`Correlation: ${pearson_corr(f1, f2, 0.66, 2.66)}`);
+}

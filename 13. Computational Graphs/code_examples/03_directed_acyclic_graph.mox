@@ -1,0 +1,14 @@
+import { CompGraph } from "./CompGraph"
+
+CompGraph g = new CompGraph(100);
+
+// A DAG allows shared subexpressions
+// a = x + y
+// ot = a * a
+int x = g.add_input(2.0);
+int y = g.add_input(3.0);
+
+int a = g.add_op(2, x, y); // Add
+int ot = g.add_op(4, a, a); // Mul (Node 'a' is passed to BOTH inputs)
+
+println(`DAG structure verified. Node ${ot} takes Node ${a} as both input 1 and input 2.`);

@@ -1,0 +1,18 @@
+void main() {
+    println("--- Concept of Shared Memory Tiling ---");
+    long MATRIX_SIZE = 1024;
+    long TILE_SIZE = 16;
+
+    long total_elements = MATRIX_SIZE * MATRIX_SIZE; // 1,048,576
+
+    // Naive Matmul Global Memory Reads: N^3 reads from A, N^3 from B
+    float naive_reads = cast<float>(MATRIX_SIZE * MATRIX_SIZE * MATRIX_SIZE * 2);
+
+    // Tiled Matmul Global Memory Reads: (N^3 / TILE_SIZE) * 2
+    float tiled_reads = naive_reads / cast<float>(TILE_SIZE);
+
+    println("Matrix Size: 1024x1024");
+    println("Naive Global Reads: " + string(cast<long>(naive_reads)));
+    println("Tiled Global Reads: " + string(cast<long>(tiled_reads)));
+    println("Bandwidth saved: Factor of 16x via fast Shared Memory cache!");
+}

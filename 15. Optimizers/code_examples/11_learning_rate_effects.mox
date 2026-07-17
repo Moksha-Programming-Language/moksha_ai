@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float test_learning_rate(float lr) {
+    float w = 10.0;
+    for (int step = 0; step < 10; step = step + 1) {
+        float grad = 2.0 * w; // f(w) = w^2
+        w = w - (lr * grad);
+    }
+    return w;
+}
+
+void main() {
+    // Optimal LR: smoothly reaches 0
+    println(`Optimal LR (0.1) final weight: ${test_learning_rate(0.1)}`);
+
+    // Low LR: Barely moves
+    println(`Low LR (0.001) final weight: ${test_learning_rate(0.001)}`);
+
+    // High LR (Divergence): Bounces infinitely or explodes
+    println(`High LR (1.05) final weight (Exploded): ${test_learning_rate(1.05)}`);
+}

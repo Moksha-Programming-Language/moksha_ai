@@ -1,0 +1,17 @@
+public void nfkc_normalize(int[] codepoints, int len) {
+    for (int i = 0; i < len; i = i + 1) {
+        // Replace specific non-standard Unicode points with standard ones
+        if (codepoints[i] == 8491) { // 0x212B (Angstrom sign 'Å')
+            codepoints[i] = 65;      // Normalize to standard 'A' (ASCII 65)
+        }
+    }
+}
+
+void main() {
+    int[] text = []; resize(text, 1);
+    text[0] = 8491; // Å
+
+    nfkc_normalize(text, 1);
+
+    println(`Normalized Char: ${text[0]} (Expected 65 for A)`);
+}

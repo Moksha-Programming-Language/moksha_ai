@@ -1,0 +1,14 @@
+// Tests parsing of different radix bases and underscore separators
+void test_literals() {
+    int dec_val = 1_000_000;
+    int bin_val = 0b1010_1010;
+    int oct_val = 0o755;
+    int hex_val = 0x1A4F;
+
+    println("Decimal: " + dec_val);
+    println("Binary: " + bin_val);
+    println("Octal: " + oct_val);
+    println("Hex: " + hex_val);
+}
+
+test_literals();

@@ -1,0 +1,12 @@
+import { Vector } from "Vector"
+
+// Standard basis vectors in R²
+Vector e1 = new Vector(2);
+e1.data = [1.0, 0.0];
+
+Vector e2 = new Vector(2);
+e2.data = [0.0, 1.0];
+
+println(`e1 = (${e1.data[0]}, ${e1.data[1]})`);
+println(`e2 = (${e2.data[0]}, ${e2.data[1]})`);
+println(`e1 · e2 = ${e1.dot(e2)}`);

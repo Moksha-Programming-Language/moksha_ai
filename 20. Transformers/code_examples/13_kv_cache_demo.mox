@@ -1,0 +1,26 @@
+void main() {
+    println("--- LLM KV Cache (Decode Phase) ---");
+
+    int MAX_SEQ = 100;
+    int DIM = 4;
+
+    // Pre-allocated VRAM for past keys and values
+    float[] k_cache = []; resize(k_cache, MAX_SEQ * DIM);
+    float[] v_cache = []; resize(v_cache, MAX_SEQ * DIM);
+
+    int current_step = 10; // We are generating the 11th token
+
+    // The new token generates exactly 1 Query, 1 Key, 1 Value
+    float[] new_k = [1.1, 2.2, 3.3, 4.4];
+    float[] new_v = [0.1, 0.2, 0.3, 0.4];
+
+    // Append to cache
+    for(int d=0; d<DIM; d=d+1) {
+        k_cache[(current_step * DIM) + d] = new_k[d];
+        v_cache[(current_step * DIM) + d] = new_v[d];
+    }
+
+    println("Token 11 generated.");
+    println("Attention is performed using 1 Query against " + string(current_step + 1) + " cached Keys!");
+    println("This prevents O(N^2) recomputation during decoding.");
+}

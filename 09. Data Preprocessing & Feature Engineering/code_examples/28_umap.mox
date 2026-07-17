@@ -1,0 +1,119 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// 1. Calculate fuzzy topological connectivity (P-matrix equivalent in UMAP)
+public void compute_umap_fuzzy_graph(Vector X, Vector P, Vector rho, int N, int dims, float spread_sigma) {
+    // Phase 1: Local connectivities
+    for (int i = 0; i < N; i = i + 1) {
+        for (int j = 0; j < N; j = j + 1) {
+            if (i == j) { P.data[(i * N) + j] = 0.0; continue; }
+
+            float dist = 0.0;
+            for (int d = 0; d < dims; d = d + 1) {
+                float diff = X.data[(i * dims) + d] - X.data[(j * dims) + d];
+                dist = dist + (diff * diff);
+            }
+            dist = sqrt(dist);
+
+            // Distance minus nearest neighbor distance (rho)
+            float local_dist = dist - rho.data[i];
+            if (local_dist < 0.0) local_dist = 0.0; // Enforce local connectivity
+
+            P.data[(i * N) + j] = exp(-local_dist / spread_sigma);
+        }
+    }
+
+    // Phase 2: Symmetrization (Fuzzy Set Union: A + B - AB)
+    for (int i = 0; i < N; i = i + 1) {
+        for (int j = i + 1; j < N; j = j + 1) { // Only iterate upper triangle
+            float p_ij = P.data[(i * N) + j];
+            float p_ji = P.data[(j * N) + i];
+
+            float union_val = p_ij + p_ji - (p_ij * p_ji);
+
+            P.data[(i * N) + j] = union_val;
+            P.data[(j * N) + i] = union_val; // Make symmetric
+        }
+    }
+}
+
+// 2. UMAP Cross-Entropy Optimization Step
+public void umap_gradient_step(Vector P, Vector Y, int N, float learning_rate, float a, float b) {
+    for (int i = 0; i < N; i = i + 1) {
+        float grad_y0 = 0.0;
+        float grad_y1 = 0.0;
+
+        for (int j = 0; j < N; j = j + 1) {
+            if (i == j) continue;
+
+            int idx = (i * N) + j;
+            float p_ij = P.data[idx];
+
+            float dist_sq = 0.0;
+            for (int d = 0; d < 2; d = d + 1) {
+                float diff = Y.data[(i * 2) + d] - Y.data[(j * 2) + d];
+                dist_sq = dist_sq + (diff * diff);
+            }
+
+            // Approximation of Low-Dim affinity Q (1 / (1 + a * dist^(2b)))
+            // Assuming b ~= 1 for simplicity in derivation here
+            float dist_term = 1.0 + (a * dist_sq);
+            float q_ij = 1.0 / dist_term;
+
+            // UMAP Cross-Entropy derivative: Attractive and Repulsive forces
+            float attractive = -2.0 * a * b * p_ij / dist_term;
+            float repulsive = 2.0 * b * (1.0 - p_ij) * q_ij / (0.001 + dist_sq); // 0.001 prevents div by 0
+
+            float force = attractive + repulsive;
+
+            grad_y0 = grad_y0 + (force * (Y.data[(i * 2) + 0] - Y.data[(j * 2) + 0]));
+            grad_y1 = grad_y1 + (force * (Y.data[(i * 2) + 1] - Y.data[(j * 2) + 1]));
+        }
+
+        Y.data[(i * 2) + 0] = Y.data[(i * 2) + 0] - (learning_rate * grad_y0);
+        Y.data[(i * 2) + 1] = Y.data[(i * 2) + 1] - (learning_rate * grad_y1);
+    }
+}
+
+void main() {
+    int N = 6;
+    int dims = 3;
+
+    Vector X = new Vector(N * dims);
+    X.data = [
+        // Cluster A
+        1.0, 2.0, 1.5,
+        1.2, 2.1, 1.6,
+        0.8, 1.9, 1.4,
+
+        // Cluster B
+        8.0, 8.5, 9.0,
+        8.2, 8.6, 8.8,
+        7.9, 8.3, 8.7
+    ];
+
+    Vector rho = new Vector(N);
+    rho.data = [0.10, 0.10, 0.10, 0.10, 0.10, 0.10];
+
+    Vector P = new Vector(N * N);
+    compute_umap_fuzzy_graph(X, P, rho, N, dims, 1.0);
+
+    Vector Y = new Vector(N * 2);
+    Y.data = [
+         0.10,  0.10,
+        -0.10,  0.20,
+         0.15, -0.20,
+         0.30,  0.40,
+        -0.30,  0.35,
+         0.20, -0.35
+    ];
+
+    int iterations = 500;
+    for (int i = 0; i < iterations; i = i + 1) {
+        umap_gradient_step(P, Y, N, 0.05, 1.0, 1.0);
+    }
+
+    println("Final UMAP Embedding");
+    for (int i = 0; i < N; i = i + 1) {
+        println(`Point ${i}: (${Y.data[i*2]}, ${Y.data[(i*2)+1]})`);
+    }
+}

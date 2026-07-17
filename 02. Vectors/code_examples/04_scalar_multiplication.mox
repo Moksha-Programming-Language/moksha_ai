@@ -1,0 +1,6 @@
+import { Vector } from "Vector"
+
+Vector v = new Vector(2);
+v.data[0] = 2.0; v.data[1] = 4.0;
+Vector scaled = v.multiply(2.0);
+println(`Scaled: ${scaled.data[0]}, ${scaled.data[1]}`);

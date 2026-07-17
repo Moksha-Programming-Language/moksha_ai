@@ -1,0 +1,12 @@
+import { Vector } from "Vector"
+
+Vector v1 = new Vector(2); v1.data = [1.0, 0.0];
+Vector v2 = new Vector(2); v2.data = [0.0, 1.0];
+float denom = v1.magnitude() * v2.magnitude();
+
+if (denom == 0.0) {
+    println("Cosine Similarity: 0");
+} else {
+    float sim = v1.dot(v2) / denom;
+    println(`Cosine Similarity: ${sim}`);
+}

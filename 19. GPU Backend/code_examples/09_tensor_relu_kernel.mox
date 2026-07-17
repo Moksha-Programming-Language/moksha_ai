@@ -1,0 +1,25 @@
+async void relu_block(float[] Z, float[] A, int N, int blockIdx, Channel<int> sync) {
+    int tid = blockIdx; // Using 1 thread per block for demo
+    if (tid < N) {
+        float val = Z[tid]; // Read global to register
+        if (val > 0.0) A[tid] = val;
+        else A[tid] = 0.0;
+    }
+    await sync.send(1);
+}
+
+int N = 3;
+float[] Z = []; resize(Z, N); Z[0] = -1.5; Z[1] = 0.0; Z[2] = 2.5;
+float[] A = []; resize(A, N);
+
+shared Channel<int> sync = new Channel<int>(N);
+
+// Grid launch
+for(int b = 0; b < N; b = b + 1) {
+    spawn(async () => { await relu_block(Z, A, N, b, sync); });
+}
+
+// Wait for all blocks (Device Synchronize)
+for(int b = 0; b < N; b = b + 1) { await sync.recv(); }
+
+println("Parallel ReLU Output: [" + A[0] + ", " + A[1] + ", " + A[2] + "]");

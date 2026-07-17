@@ -1,0 +1,46 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Calculates the Amount of Say (Alpha) and updates sample weights based on Stump error
+public float adaboost_update(Vector y_true, Vector y_pred, Vector sample_weights) {
+    float error = 0.0;
+    int m = y_true.size;
+
+    // 1. Calculate Weighted Error
+    for (int i = 0; i < m; i = i + 1) {
+        if (y_true.data[i] != y_pred.data[i]) {
+            error = error + sample_weights.data[i];
+        }
+    }
+
+    float eps = 1e-10;
+    if (error < eps) error = eps;
+    if (error > 1.0 - eps) error = 1.0 - eps;
+
+    // 2. Calculate Alpha (Amount of Say)
+    float alpha = 0.5 * log((1.0 - error) / error);
+
+    // 3. Update Weights
+    float weight_sum = 0.0;
+    for (int i = 0; i < m; i = i + 1) {
+        float multiplier = (y_true.data[i] == y_pred.data[i]) ? exp(-alpha) : exp(alpha);
+        sample_weights.data[i] = sample_weights.data[i] * multiplier;
+        weight_sum = weight_sum + sample_weights.data[i];
+    }
+
+    // 4. Normalize Weights
+    for (int i = 0; i < m; i = i + 1) {
+        sample_weights.data[i] = sample_weights.data[i] / weight_sum;
+    }
+
+    return alpha;
+}
+
+void main() {
+    Vector y = new Vector(3); y.data = [1.0, 1.0, -1.0];
+    Vector p = new Vector(3); p.data = [1.0, -1.0, -1.0]; // 1 mistake
+    Vector w = new Vector(3); w.data = [0.333, 0.333, 0.333];
+
+    float alpha = adaboost_update(y, p, w);
+    println(`Amount of Say (Alpha): ${alpha}`);
+    println(`New Weights: ${w.data[0]}, ${w.data[1]}, ${w.data[2]}`);
+}

@@ -1,0 +1,13 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+int x = g.add_input(2.0, true);
+int c = g.add_const(3.0);
+
+// Simulated multiple batches (not calling zero_grad)
+for (int batch = 0; batch < 3; batch = batch + 1) {
+    int f = g.add_op(4, x, c); // f = x * 3
+    g.backward(f);
+}
+// Each pass adds a gradient of 3.0 to x.
+println(`Gradient of x after 3 accumulated batches: ${g.grads[x]}`); // Expected 9.0

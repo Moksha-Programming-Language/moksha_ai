@@ -1,0 +1,24 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void minmax_scale(Vector arr) {
+    float min_v = arr.data[0];
+    float max_v = arr.data[0];
+    for (int i = 1; i < arr.size; i = i + 1) {
+        if (arr.data[i] < min_v) min_v = arr.data[i];
+        if (arr.data[i] > max_v) max_v = arr.data[i];
+    }
+
+    float range = max_v - min_v;
+    if (range == 0.0) return;
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        arr.data[i] = (arr.data[i] - min_v) / range; // Maps to [0, 1]
+    }
+}
+
+void main() {
+    Vector data = new Vector(3);
+    data.data = [0.0, 50.0, 100.0];
+    minmax_scale(data);
+    println(`MinMax Scaled: [${data.data[0]}, ${data.data[1]}, ${data.data[2]}]`);
+}

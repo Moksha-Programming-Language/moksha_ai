@@ -1,0 +1,209 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public ref class Matrix {
+    public float[] data;
+    public int rows;
+    public int cols;
+
+    constructor(int r, int c) {
+        this.rows = r;
+        this.cols = c;
+        this.data = [];
+        resize(this.data, r * c);
+    }
+
+    public float get(int row, int col) {
+        return this.data[row * this.cols + col];
+    }
+
+    public void set(int row, int col, float val) {
+        this.data[row * this.cols + col] = val;
+    }
+
+    public Matrix add(Matrix other) {
+        if (this.rows != other.rows || this.cols != other.cols) {
+            println("Error: Matrix dimension mismatch");
+            return new Matrix(0, 0);
+        }
+        Matrix res = new Matrix(this.rows, this.cols);
+        int total = this.rows * this.cols;
+        for (int i = 0; i < total; i = i + 1) {
+            res.data[i] = this.data[i] + other.data[i];
+        }
+        return res;
+    }
+
+    public Matrix subtract(Matrix other) {
+        if (this.rows != other.rows || this.cols != other.cols) {
+            println("Error: Matrix dimension mismatch");
+            return new Matrix(0, 0);
+        }
+        Matrix res = new Matrix(this.rows, this.cols);
+        int total = this.rows * this.cols;
+        for (int i = 0; i < total; i = i + 1) {
+            res.data[i] = this.data[i] - other.data[i];
+        }
+        return res;
+    }
+
+    public Matrix multiply(Matrix B) {
+        if (this.cols != B.rows) {
+            println("Error: Inner dimensions must match");
+            return new Matrix(0, 0);
+        }
+        Matrix C = new Matrix(this.rows, B.cols);
+        for (int i = 0; i < this.rows; i = i + 1) {
+            for (int j = 0; j < B.cols; j = j + 1) {
+                float sum = 0.0;
+                for (int k = 0; k < this.cols; k = k + 1) {
+                    sum = sum + (this.get(i, k) * B.get(k, j));
+                }
+                C.set(i, j, sum);
+            }
+        }
+        return C;
+    }
+
+    public static Matrix identity(int sze) {
+        Matrix I = new Matrix(sze, sze);
+        for (int i = 0; i < sze; i = i + 1) {
+            for (int j = 0; j < sze; j = j + 1) {
+                if (i == j) {
+                    I.set(i, j, 1.0);
+                } else {
+                    I.set(i, j, 0.0);
+                }
+            }
+        }
+        return I;
+    }
+
+    public Matrix multiply_tiled(Matrix B) {
+        Matrix C = new Matrix(this.rows, B.cols);
+        int TILE_SIZE = 16;
+
+        for (int i = 0; i < this.rows; i = i + TILE_SIZE) {
+            for (int j = 0; j < B.cols; j = j + TILE_SIZE) {
+                for (int k = 0; k < this.cols; k = k + TILE_SIZE) {
+
+                    int i_max = i + TILE_SIZE;
+                    if (this.rows < i_max) i_max = this.rows;
+
+                    int j_max = j + TILE_SIZE;
+                    if (B.cols < j_max) j_max = B.cols;
+
+                    int k_max = k + TILE_SIZE;
+                    if (this.cols < k_max) k_max = this.cols;
+
+                    for (int ii = i; ii < i_max; ii = ii + 1) {
+                        for (int jj = j; jj < j_max; jj = jj + 1) {
+                            float sum = 0.0;
+                            for (int kk = k; kk < k_max; kk = kk + 1) {
+                                sum = sum + (this.get(ii, kk) * B.get(kk, jj));
+                            }
+                            C.set(ii, jj, C.get(ii, jj) + sum);
+                        }
+                    }
+                }
+            }
+        }
+        return C;
+    }
+
+    public Matrix transpose() {
+        Matrix T = new Matrix(this.cols, this.rows);
+        for (int i = 0; i < this.rows; i = i + 1) {
+            for (int j = 0; j < this.cols; j = j + 1) {
+                T.set(j, i, this.get(i, j));
+            }
+        }
+        return T;
+    }
+
+    public float determinant2x2() {
+        if (this.rows != 2 || this.cols != 2) {
+            println("Error: Determinant requires 2x2 matrix");
+            return 0.0;
+        }
+        return (this.get(0, 0) * this.get(1, 1)) - (this.get(0, 1) * this.get(1, 0));
+    }
+
+    public Matrix inverse2x2() {
+        if (this.rows != 2 || this.cols != 2) return new Matrix(0, 0);
+        float a = this.get(0, 0); float b = this.get(0, 1);
+        float c = this.get(1, 0); float d = this.get(1, 1);
+
+        float det = (a * d) - (b * c);
+        if (is_close(det, 0.0, 1e-6)) {
+            println("Error: Matrix is singular");
+            return new Matrix(0, 0);
+        }
+
+        float inv_det = 1.0 / det;
+        Matrix inv = new Matrix(2, 2);
+        inv.set(0, 0, d * inv_det);
+        inv.set(0, 1, -b * inv_det);
+        inv.set(1, 0, -c * inv_det);
+        inv.set(1, 1, a * inv_det);
+
+        return inv;
+    }
+
+    public Vector multiply_vector(Vector v) {
+        if (this.cols != v.size) {
+            println("Error: Matrix columns must match Vector size");
+            return new Vector(0);
+        }
+        Vector res = new Vector(this.rows);
+        for (int i = 0; i < this.rows; i = i + 1) {
+            float sum = 0.0;
+            for (int j = 0; j < this.cols; j = j + 1) {
+                sum = sum + (this.get(i, j) * v.data[j]);
+            }
+            res.data[i] = sum;
+        }
+        return res;
+    }
+}
+
+public ref class CSRMatrix {
+    public float[] values;
+    public int[] col_indices;
+    public int[] row_ptr;
+    public int rows;
+    public int cols;
+
+    constructor(int r, int c) {
+        this.rows = r;
+        this.cols = c;
+        this.values = [];
+        this.col_indices = [];
+        this.row_ptr = [];
+    }
+
+    public void allocate(int nnz) {
+        resize(this.values, nnz);
+        resize(this.col_indices, nnz);
+        resize(this.row_ptr, this.rows + 1);
+    }
+
+    public Vector multiply_vector(Vector v) {
+        if (this.cols != v.size) return new Vector(0);
+        Vector res = new Vector(this.rows);
+
+        for (int i = 0; i < this.rows; i = i + 1) {
+            res.data[i] = 0.0;
+        }
+
+        for (int i = 0; i < this.rows; i = i + 1) {
+            int row_start = this.row_ptr[i];
+            int row_end = this.row_ptr[i + 1];
+            float sum = 0.0;
+            for (int j = row_start; j < row_end; j = j + 1) {
+                sum = sum + (this.values[j] * v.data[this.col_indices[j]]);
+            }
+            res.data[i] = sum;
+        }
+        return res;
+    }
+}

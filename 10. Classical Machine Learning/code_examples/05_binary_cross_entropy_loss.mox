@@ -1,0 +1,26 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Calculates the log loss for binary classification
+public float binary_cross_entropy(Vector y_true, Vector y_pred) {
+    float loss = 0.0;
+    int m = y_true.size;
+    float eps = 1e-15; // Prevent log(0)
+
+    for (int i = 0; i < m; i = i + 1) {
+        float yt = y_true.data[i];
+        float yp = y_pred.data[i];
+
+        // Clamp predictions
+        if (yp < eps) yp = eps;
+        if (yp > 1.0 - eps) yp = 1.0 - eps;
+
+        loss = loss - ((yt * log(yp)) + ((1.0 - yt) * log(1.0 - yp)));
+    }
+    return loss / cast<float>(m);
+}
+
+void main() {
+    Vector y_true = new Vector(2); y_true.data[0] = 1.0; y_true.data[1] = 0.0;
+    Vector y_pred = new Vector(2); y_pred.data[0] = 0.9; y_pred.data[1] = 0.1;
+    println(`BCE Loss (Good predictions): ${binary_cross_entropy(y_true, y_pred)}`);
+}

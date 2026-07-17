@@ -1,0 +1,8 @@
+import { Vector } from "Vector"
+
+// Simulating a token embedding
+Vector embedding = new Vector(4);
+embedding.data = [0.1, -0.5, 0.8, 0.2];
+
+println(`Embedding size: ${embedding.size}`);
+println(`Embedding values: ${embedding.data[0]}, ${embedding.data[1]}, ${embedding.data[2]}, ${embedding.data[3]}`);

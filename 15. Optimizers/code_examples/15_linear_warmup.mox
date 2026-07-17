@@ -1,0 +1,16 @@
+// Linearly scales LR from 0 to target_lr over warmup_steps
+public float get_warmed_up_lr(int current_step, int warmup_steps, float target_lr) {
+    if (current_step >= warmup_steps) return target_lr;
+
+    float fraction = cast<float>(current_step) / cast<float>(warmup_steps);
+    return target_lr * fraction;
+}
+
+void main() {
+    float max_lr = 0.01;
+    int warmup = 100;
+
+    println(`Step 0 LR:   ${get_warmed_up_lr(0, warmup, max_lr)}`);
+    println(`Step 50 LR:  ${get_warmed_up_lr(50, warmup, max_lr)}`);
+    println(`Step 100 LR: ${get_warmed_up_lr(100, warmup, max_lr)} (Warmup Complete)`);
+}

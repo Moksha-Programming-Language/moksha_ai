@@ -1,0 +1,16 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// f = a + b
+// df/da = 1, df/db = 1
+
+int a = g.add_input(10.0, true);
+int b = g.add_input(20.0, true);
+int f = g.add_op(2, a, b); // Add
+
+g.backward(f);
+
+println(`Result f: ${g.values[f]}`);
+println(`df/da: ${g.grads[a]}`); // Expected 1.0
+println(`df/db: ${g.grads[b]}`); // Expected 1.0

@@ -1,0 +1,35 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Imputes missing values, clips outliers, and normalizes the data.
+public void full_pipeline(Vector data) {
+    // 1. Impute Mean
+    float sum = 0.0; int count = 0;
+    for (int i = 0; i < data.size; i = i + 1) {
+        if (data.data[i] != -999.0) { sum = sum + data.data[i]; count = count + 1; }
+    }
+    float mean = sum / cast<float>(count);
+    for (int i = 0; i < data.size; i = i + 1) {
+        if (data.data[i] == -999.0) data.data[i] = mean;
+    }
+
+    // 2. Clip Outliers [0, 100]
+    for (int i = 0; i < data.size; i = i + 1) {
+        if (data.data[i] < 0.0) data.data[i] = 0.0;
+        if (data.data[i] > 100.0) data.data[i] = 100.0;
+    }
+
+    // 3. Min-Max Scale
+    float max_v = 100.0; float min_v = 0.0;
+    for (int i = 0; i < data.size; i = i + 1) {
+        data.data[i] = (data.data[i] - min_v) / (max_v - min_v);
+    }
+}
+
+void main() {
+    Vector raw_data = new Vector(4);
+    raw_data.data = [-50.0, -999.0, 50.0, 200.0];
+
+    full_pipeline(raw_data);
+
+    println(`Processed Pipeline: [${raw_data.data[0]}, ${raw_data.data[1]}, ${raw_data.data[2]}, ${raw_data.data[3]}]`);
+}

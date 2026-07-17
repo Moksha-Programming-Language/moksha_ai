@@ -1,0 +1,9 @@
+import { CompGraph } from "./CompGraph"
+
+CompGraph g = new CompGraph(100);
+
+int x_id = g.add_input(5.0);
+int c_id = g.add_const(2.0);
+
+println(`Node ${x_id}: Input node with value ${g.values[x_id]}`);
+println(`Node ${c_id}: Const node with value ${g.values[c_id]}`);

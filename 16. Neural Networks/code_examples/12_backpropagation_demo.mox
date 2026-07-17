@@ -1,0 +1,27 @@
+import { AutogradGraph } from "../../14. Autograd/code_examples/AutogradGraph"
+
+void main() {
+    AutogradGraph g = new AutogradGraph(100);
+
+    // A single linear neuron predicting: z = w * x
+    // Loss = (z - Target)^2
+    int x = g.add_input(2.0, false);
+    int w = g.add_input(0.5, true); // Learnable weight
+    int target = g.add_const(3.0);
+
+    // Forward Pass
+    int z = g.add_op(4, w, x);          // z = w * x (Prediction)
+    int diff = g.add_op(3, z, target);  // diff = z - target
+    int loss = g.add_op(4, diff, diff); // MSE equivalent
+
+    // Backward Pass
+    g.backward(loss);
+
+    println(`Loss: ${g.values[loss]}`);
+    println(`Gradient dL/dw: ${g.grads[w]}`);
+
+    // Optimizer step
+    float lr = 0.1;
+    g.values[w] = g.values[w] - (lr * g.grads[w]);
+    println(`Updated Weight: ${g.values[w]}`);
+}

@@ -1,0 +1,17 @@
+void main() {
+    println("--- Event-Driven Asynchronous Computation ---");
+
+    // Network remains completely silent until an explicit spike registration occurs
+    int[] asynchronous_spike_events = [0, 0, 1, 0, 0, 0, 1, 0];
+    int operations_executed = 0;
+
+    for (int t = 0; t < 8; t = t + 1) {
+        if (asynchronous_spike_events[t] == 1) {
+            println("Time " + string(t) + "ms: Event Received! Dispatching synaptic updates.");
+            operations_executed = operations_executed + 1;
+        }
+        // Zero compute costs for timesteps containing zeros!
+    }
+
+    println("Total steps evaluated: 8. Compute passes triggered: " + string(operations_executed));
+}

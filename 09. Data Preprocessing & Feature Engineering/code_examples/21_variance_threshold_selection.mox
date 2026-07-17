@@ -1,0 +1,23 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Analyzes a feature column. If variance < threshold, it contains too little info to be useful.
+public bool passes_variance_threshold(Vector feature, float threshold) {
+    float sum = 0.0;
+    for (int i = 0; i < feature.size; i = i + 1) sum = sum + feature.data[i];
+    float mean = sum / cast<float>(feature.size);
+
+    float var_sum = 0.0;
+    for (int i = 0; i < feature.size; i = i + 1) {
+        float diff = feature.data[i] - mean;
+        var_sum = var_sum + (diff * diff);
+    }
+    float variance = var_sum / cast<float>(feature.size);
+
+    return variance >= threshold;
+}
+
+void main() {
+    Vector constant_feature = new Vector(3); constant_feature.data = [1.0, 1.0, 1.0];
+    bool keep = passes_variance_threshold(constant_feature, 0.1);
+    println(`Keep constant feature? ${keep}`); // False
+}

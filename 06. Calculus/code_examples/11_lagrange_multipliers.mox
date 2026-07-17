@@ -1,0 +1,33 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Constrained Optimization: Maximize f(x,y) subject to g(x,y) = c
+// f(x, y) = x * y    (Maximize the area of a rectangle)
+// g(x, y) = x + y - 10 = 0 (Constraint: Perimeter boundary)
+
+// Gradients:
+// grad_f = [y, x]
+// grad_g = [1, 1]
+// According to Lagrange: grad_f = lambda * grad_g
+
+// By solving analytically:
+// y = lambda * 1
+// x = lambda * 1
+// Therefore x = y. Substituting into g(x,y): x + x = 10 => x = 5, y = 5.
+
+float x = 5.0;
+float y = 5.0;
+
+Vector grad_f = new Vector(2);
+grad_f.data[0] = y;
+grad_f.data[1] = x;
+
+Vector grad_g = new Vector(2);
+grad_g.data[0] = 1.0;
+grad_g.data[1] = 1.0;
+
+// The vectors will be parallel at the optima (meaning grad_f is just a scalar multiple of grad_g)
+float lambda_x = grad_f.data[0] / grad_g.data[0];
+float lambda_y = grad_f.data[1] / grad_g.data[1];
+
+println(`At optima (5,5), lambda from X partials: ${lambda_x}`);
+println(`At optima (5,5), lambda from Y partials: ${lambda_y}`);

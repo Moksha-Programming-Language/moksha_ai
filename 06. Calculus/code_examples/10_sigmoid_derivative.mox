@@ -1,0 +1,18 @@
+// The Sigmoid function smoothly bounds values between 0 and 1.
+float sigmoid(float z) {
+    return 1.0 / (1.0 + exp(-z));
+}
+
+// A highly optimized property of Sigmoid is that its derivative
+// can be expressed entirely using its own output.
+// d(sigma)/dz = sigma(z) * (1 - sigma(z))
+float sigmoid_derivative(float a) {
+    return a * (1.0 - a);
+}
+
+float z = 1.5;
+float activation = sigmoid(z);
+float derivative = sigmoid_derivative(activation);
+
+println(`Sigmoid(${z}) = ${activation}`);
+println(`Derivative at z=1.5 = ${derivative}`);

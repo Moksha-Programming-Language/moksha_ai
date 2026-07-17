@@ -1,0 +1,33 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float lazy_evaluate(CompGraph g, int u, Vector dirty) {
+    if (dirty.data[u] == 0.0) return g.values[u]; // Cached!
+
+    if (g.op_types[u] == 0 || g.op_types[u] == 1) {
+        dirty.data[u] = 0.0; return g.values[u];
+    }
+
+    float val1 = 0.0; float val2 = 0.0;
+    if (g.in1[u] != -1) val1 = lazy_evaluate(g, g.in1[u], dirty);
+    if (g.in2[u] != -1) val2 = lazy_evaluate(g, g.in2[u], dirty);
+
+    if (g.op_types[u] == 2) g.values[u] = val1 + val2;
+    if (g.op_types[u] == 4) g.values[u] = val1 * val2;
+
+    dirty.data[u] = 0.0; // Mark clean
+    return g.values[u];
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(2.0);
+    int y = g.add_input(3.0);
+    int ot = g.add_op(2, x, y);
+
+    Vector dirty = new Vector(g.size);
+    dirty.data[x] = 1.0; dirty.data[y] = 1.0; dirty.data[ot] = 1.0;
+
+    println(`Lazy Eval Request triggers computation: ${lazy_evaluate(g, ot, dirty)}`);
+    println(`Second Request uses Cache! Dirty flag for ot: ${dirty.data[ot]}`);
+}

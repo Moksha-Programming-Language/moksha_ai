@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Recursively groups additions to minimize precision loss (simulated strided reduction in-place).
+public float pairwise_sum(Vector data) {
+    int sze = data.size;
+    if (sze == 0) return 0.0;
+
+    int step = 1;
+    while (step < sze) {
+        for (int i = 0; i < sze - step; i = i + (step * 2)) {
+            data.data[i] = data.data[i] + data.data[i + step];
+        }
+        step = step * 2;
+    }
+
+    return data.data[0];
+}
+
+Vector data = new Vector(4);
+data.data = [1.0, 2.0, 3.0, 4.0];
+println(`Pairwise Sum: ${pairwise_sum(data)}`);

@@ -1,0 +1,27 @@
+public bool is_equal(char[] w1, int l1, char[] w2, int l2) {
+    if (l1 != l2) return false;
+    for(int i = 0; i < l1; i = i + 1) {
+        if (w1[i] != w2[i]) return false;
+    }
+    return true;
+}
+
+// Maps tokens to their dictionary roots (Lemmas)
+public int lemmatize(char[] word, int len) {
+    // Mock Dictionary:
+    char[4] w_was = "was";
+    char[5] w_mice = "mice";
+
+    if (is_equal(word, len, w_was, 3)) return 10; // ID for root "be"
+    if (is_equal(word, len, w_mice, 4)) return 11; // ID for root "mouse"
+
+    return -1; // Unchanged/Unknown
+}
+
+void main() {
+    char[4] w1 = "was";
+    char[6] w2 = "apple"; // 5 chars + 1
+
+    println(`Token 'was' lemmatized to ID: ${lemmatize(w1, 3)}`);
+    println(`Token 'apple' lemmatized to ID: ${lemmatize(w2, 5)}`);
+}

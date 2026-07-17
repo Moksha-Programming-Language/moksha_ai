@@ -1,0 +1,42 @@
+// Simulating Asynchronous XY Mesh Routing in an Intel Loihi Network-on-Chip (NoC)
+async void route_packet(int src_x, int src_y, int dest_x, int dest_y, int axon_id, Channel<int> router_sync) {
+    int curr_x = src_x;
+    int curr_y = src_y;
+
+    println("Loihi NoC: Packet dispatched from Core (" + string(src_x) + ", " + string(src_y) + ")");
+
+    // XY Routing Algorithm: Move horizontally first, then vertically
+    while (curr_x != dest_x) {
+        if (curr_x < dest_x) {
+            curr_x = curr_x + 1;
+        } else {
+            curr_x = curr_x - 1;
+        }
+        println("  -> Hop to Core (" + string(curr_x) + ", " + string(curr_y) + ")");
+        await yield(); // Simulate asynchronous routing network latency
+    }
+
+    while (curr_y != dest_y) {
+        if (curr_y < dest_y) {
+            curr_y = curr_y + 1;
+        } else {
+            curr_y = curr_y - 1;
+        }
+        println("  -> Hop to Core (" + string(curr_x) + ", " + string(curr_y) + ")");
+        await yield(); // Simulate asynchronous routing network latency
+    }
+
+    println("Loihi NoC: Packet successfully delivered to Destination Core (" + string(dest_x) + ", " + string(dest_y) + ") targeting Axon: " + string(axon_id));
+    await router_sync.send(1);
+}
+
+async void main() {
+    println("--- Intel Loihi Mesh Packet Routing Simulation ---");
+    shared Channel<int> sync = new Channel<int>(1);
+
+    // Route from core (0,0) to core (2,3) targeting Axon 128
+    spawn(async () => { await route_packet(0, 0, 2, 3, 128, sync); });
+
+    await sync.recv();
+    println("NoC Sync Complete.");
+}

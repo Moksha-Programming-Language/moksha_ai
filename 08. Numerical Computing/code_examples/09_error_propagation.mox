@@ -1,0 +1,11 @@
+// Calculates maximum relative error bounds for a multiplication z = x * y.
+public float relative_error_mult(float x, float y, float dx, float dy) {
+    float abs_x = x; if (abs_x < 0.0) abs_x = -abs_x;
+    float abs_y = y; if (abs_y < 0.0) abs_y = -abs_y;
+
+    float rel_dx = dx / abs_x;
+    float rel_dy = dy / abs_y;
+    return rel_dx + rel_dy;
+}
+
+println(`Max Rel Error: ${relative_error_mult(10.0, 20.0, 0.1, 0.1)}`);

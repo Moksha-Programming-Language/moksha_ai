@@ -1,0 +1,26 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float sigmoid(float x) { return 1.0 / (1.0 + exp(-x)); }
+public float tanh_val(float x) {
+    float e2x = exp(2.0 * x); return (e2x - 1.0) / (e2x + 1.0);
+}
+
+void main() {
+    println("--- Single-Value GRU Cell Forward Pass ---");
+    float x_t = 1.0;
+    float h_prev = 0.5;
+
+    // GRU merges Forget and Input into a single 'Update Gate' (z)
+    float z = sigmoid((0.2 * x_t) + (0.5 * h_prev)); // Update Gate
+    float r = sigmoid((0.8 * x_t) + (0.1 * h_prev)); // Reset Gate
+
+    // Candidate Hidden State uses the reset gate on h_prev
+    float h_tilde = tanh_val((0.9 * x_t) + (0.3 * (r * h_prev)));
+
+    // Interpolate using Update Gate
+    float h_new = ((1.0 - z) * h_prev) + (z * h_tilde);
+
+    println(`Update Gate (z): ${z}`);
+    println(`Reset Gate (r): ${r}`);
+    println(`New Hidden State (h_new): ${h_new}`);
+}

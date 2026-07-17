@@ -1,0 +1,13 @@
+// The activation function for Logistic Regression and basic Neural Networks
+public float sigmoid(float x) {
+    // Handling overflow for large negative values
+    if (x < -20.0) return 0.0;
+    if (x > 20.0)  return 1.0;
+    return 1.0 / (1.0 + exp(-x));
+}
+
+void main() {
+    println(`Sigmoid(0): ${sigmoid(0.0)}`);
+    println(`Sigmoid(-5): ${sigmoid(-5.0)}`);
+    println(`Sigmoid(5): ${sigmoid(5.0)}`);
+}

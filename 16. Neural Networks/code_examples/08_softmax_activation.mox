@@ -1,0 +1,28 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void softmax(Vector logits, Vector probs) {
+    // 1. Find max for numerical stability
+    float max_val = logits.data[0];
+    for (int i = 1; i < logits.size; i = i + 1) {
+        if (logits.data[i] > max_val) max_val = logits.data[i];
+    }
+
+    // 2. Exponentiate and sum
+    float sum_exp = 0.0;
+    for (int i = 0; i < logits.size; i = i + 1) {
+        probs.data[i] = exp(logits.data[i] - max_val);
+        sum_exp = sum_exp + probs.data[i];
+    }
+
+    // 3. Normalize
+    for (int i = 0; i < logits.size; i = i + 1) {
+        probs.data[i] = probs.data[i] / sum_exp;
+    }
+}
+
+void main() {
+    Vector logits = new Vector(3); logits.data = [2.0, 1.0, 0.1];
+    Vector probs = new Vector(3);
+    softmax(logits, probs);
+    println(`Softmax Probs: [${probs.data[0]}, ${probs.data[1]}, ${probs.data[2]}]`);
+}

@@ -1,0 +1,20 @@
+import { Matrix, CSRMatrix } from "Matrix"
+
+// Represents a 4x4 matrix with only 3 non-zero elements
+CSRMatrix sparse = new CSRMatrix(4, 4);
+sparse.allocate(3); // 3 non-zero elements
+
+// Elements: 5.0 at (0, 1), 8.0 at (1, 2), 3.0 at (3, 3)
+sparse.values[0] = 5.0; sparse.col_indices[0] = 1;
+sparse.values[1] = 8.0; sparse.col_indices[1] = 2;
+sparse.values[2] = 3.0; sparse.col_indices[2] = 3;
+
+// Row pointer encodes the start/end index of values per row
+sparse.row_ptr[0] = 0;
+sparse.row_ptr[1] = 1; // Row 0 has 1 element
+sparse.row_ptr[2] = 2; // Row 1 has 1 element
+sparse.row_ptr[3] = 2; // Row 2 is empty
+sparse.row_ptr[4] = 3; // Row 3 has 1 element
+
+println(`CSR Matrix initialized: ${sparse.rows}x${sparse.cols}`);
+println(`Total non-zero elements: ${length(sparse.values)}`);

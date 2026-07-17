@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+void main() {
+    // Emulating the math behind VJP for a layer: y = W * x
+    // Given upstream gradient dL/dy (v)
+    // The VJP calculates dL/dx = W^T * v
+
+    Matrix W = new Matrix(3, 2);
+    W.set(0,0, 1.0); W.set(0,1, 2.0);
+    W.set(1,0, 3.0); W.set(1,1, 4.0);
+    W.set(2,0, 5.0); W.set(2,1, 6.0);
+
+    Vector v = new Vector(3); // Upstream gradient from Loss
+    v.data = [0.1, 0.5, 0.2];
+
+    Matrix W_T = W.transpose();
+    Vector down_grad = W_T.multiply_vector(v);
+
+    println("Vector-Jacobian Product (VJP) computed downstream gradient:");
+    println(`dL/dx: [${down_grad.data[0]}, ${down_grad.data[1]}]`);
+}

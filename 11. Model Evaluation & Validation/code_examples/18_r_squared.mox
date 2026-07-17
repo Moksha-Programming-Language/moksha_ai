@@ -1,0 +1,30 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Coefficient of Determination (R-Squared)
+public float compute_r2(Vector y_true, Vector y_pred) {
+    float mean_y = 0.0;
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        mean_y = mean_y + y_true.data[i];
+    }
+    mean_y = mean_y / cast<float>(y_true.size);
+
+    float ss_tot = 0.0;
+    float ss_res = 0.0;
+
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        float diff_tot = y_true.data[i] - mean_y;
+        ss_tot = ss_tot + (diff_tot * diff_tot);
+
+        float diff_res = y_true.data[i] - y_pred.data[i];
+        ss_res = ss_res + (diff_res * diff_res);
+    }
+
+    if (ss_tot == 0.0) return 1.0;
+    return 1.0 - (ss_res / ss_tot);
+}
+
+void main() {
+    Vector y = new Vector(4); y.data = [3.0, -0.5, 2.0, 7.0];
+    Vector p = new Vector(4); p.data = [2.5,  0.0, 2.0, 8.0];
+    println(`R-Squared: ${compute_r2(y, p)}`);
+}

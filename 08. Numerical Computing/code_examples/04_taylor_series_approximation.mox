@@ -1,0 +1,12 @@
+// Approximates exponential function exp(x) using the Taylor series.
+public float taylor_exp(float x, int terms) {
+    float sum = 1.0;
+    float term = 1.0;
+    for (int i = 1; i < terms; i = i + 1) {
+        term = term * (x / cast<float>(i));
+        sum = sum + term;
+    }
+    return sum;
+}
+
+println(`e^2 approx: ${taylor_exp(2.0, 10)}`);

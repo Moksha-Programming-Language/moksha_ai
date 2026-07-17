@@ -1,0 +1,19 @@
+// Byte-level Tokenization ensures no out-of-vocabulary errors by mapping
+// every raw byte string (0-255) to an initial token.
+public void map_to_byte_tokens(char[] text, int len, int[] byte_tokens) {
+    for (int i = 0; i < len; i = i + 1) {
+        // Base vocabulary starts exactly at 0-255.
+        // Complex Unicode strings simply become sequences of their underlying bytes.
+        byte_tokens[i] = cast<int>(text[i]);
+    }
+}
+
+void main() {
+    char[4] text = "Hi!"; // 3 chars + 1
+
+    int[] tokens = []; resize(tokens, 3);
+    map_to_byte_tokens(text, 3, tokens);
+
+    println("Byte-Level BPE ensures all text can be processed!");
+    println(`Tokens mapped to base byte IDs: [${tokens[0]}, ${tokens[1]}, ${tokens[2]}]`);
+}

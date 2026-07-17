@@ -1,0 +1,8 @@
+import { Tensor } from "./Tensor"
+
+int[] shape_3d = [4, 256, 256]; // e.g., Batch of 4 grayscale images (256x256)
+Tensor img_batch = new Tensor(3, shape_3d);
+
+println(`Tensor Rank (Dimensions): ${img_batch.rank}`);
+println(`Tensor Shape: (${img_batch.shape[0]}, ${img_batch.shape[1]}, ${img_batch.shape[2]})`);
+println(`Total Elements in RAM: ${img_batch.size}`);

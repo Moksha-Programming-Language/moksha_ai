@@ -1,0 +1,36 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Mock training evaluation function
+float mock_evaluate_model(float learning_rate, float regularization) {
+    // True optimal is lr=0.1, reg=0.01 in this mock surface
+    float diff_lr = learning_rate - 0.1;
+    float diff_reg = regularization - 0.01;
+    float error = (diff_lr * diff_lr) + (diff_reg * diff_reg);
+    return 1.0 - error; // Return an accuracy-like metric
+}
+
+// Searches a grid of parameters for the highest accuracy
+public void grid_search(Vector lrs, Vector regs, Vector best_params) {
+    float best_score = -999.0;
+
+    for (int i = 0; i < lrs.size; i = i + 1) {
+        for (int j = 0; j < regs.size; j = j + 1) {
+            float score = mock_evaluate_model(lrs.data[i], regs.data[j]);
+            if (score > best_score) {
+                best_score = score;
+                best_params.data[0] = lrs.data[i];
+                best_params.data[1] = regs.data[j];
+            }
+        }
+    }
+}
+
+void main() {
+    Vector lrs = new Vector(3); lrs.data = [0.01, 0.1, 1.0];
+    Vector regs = new Vector(2); regs.data = [0.01, 0.1];
+
+    Vector best = new Vector(2);
+    grid_search(lrs, regs, best);
+
+    println(`Best Parameters found -> LR: ${best.data[0]}, Reg: ${best.data[1]}`);
+}

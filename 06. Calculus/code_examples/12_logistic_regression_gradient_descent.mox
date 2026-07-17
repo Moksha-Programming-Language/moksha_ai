@@ -1,0 +1,52 @@
+// Binary Classification using Logistic Regression and Gradient Descent
+float sigmoid(float z) { return 1.0 / (1.0 + exp(-z)); }
+
+// Dataset: 3 Samples, 1 Feature
+float[] X = [1.0, 2.0, 3.0];
+float[] Y = [0.0, 0.0, 1.0]; // Labels
+
+float w = 0.0; // Weight
+float b = 0.0; // Bias
+float lr = 0.5; // Learning Rate
+int epochs = 100;
+
+for (int e = 1; e <= epochs; e = e + 1) {
+    float dw = 0.0;
+    float db = 0.0;
+    float loss = 0.0;
+
+    // Calculate gradients and loss over the dataset
+    for (int i = 0; i < 3; i = i + 1) {
+        float z = (w * X[i]) + b;
+        float pred = sigmoid(z);
+
+        // Binary Cross Entropy (BCE) Loss
+        // Add a tiny epsilon to prevent log(0)
+        float eps = 1e-7;
+        loss = loss - (Y[i] * log(pred + eps) + (1.0 - Y[i]) * log(1.0 - pred + eps));
+
+        float error = pred - Y[i];
+
+        // Accumulate Gradients
+        dw = dw + (error * X[i]);
+        db = db + error;
+    }
+
+    // Average gradients and loss
+    dw = dw / 3.0;
+    db = db / 3.0;
+    loss = loss / 3.0;
+
+    // Update step
+    w = w - (lr * dw);
+    b = b - (lr * db);
+
+    if (e % 20 == 0 || e == 1) {
+        println(`Epoch ${e}: Loss = ${loss}`);
+    }
+}
+
+println(`\nTrained Logistic Regression Model:`);
+println(`Weight (w) = ${w}, Bias (b) = ${b}`);
+println(`Prediction for X=1.0: ${sigmoid((w * 1.0) + b)} (Expected 0)`);
+println(`Prediction for X=3.0: ${sigmoid((w * 3.0) + b)} (Expected 1)`);

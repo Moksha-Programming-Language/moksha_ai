@@ -1,0 +1,15 @@
+// Finds the square root of S using the Newton-Raphson method.
+public float sqrt_newton(float S, float tolerance, int max_iter) {
+    if (S < 0.0) return 0.0;
+    float x = S / 2.0;
+    for (int i = 0; i < max_iter; i = i + 1) {
+        float next_x = 0.5 * (x + (S / x));
+        float diff = next_x - x;
+        if (diff < 0.0) diff = -diff; // Absolute value
+        if (diff < tolerance) return next_x;
+        x = next_x;
+    }
+    return x;
+}
+
+println(`Sqrt(25) via Newton: ${sqrt_newton(25.0, 1e-6, 100)}`);

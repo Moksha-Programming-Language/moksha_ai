@@ -1,0 +1,52 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void compute_all_regression_metrics(Vector y_true, Vector y_pred, Vector metrics_out) {
+    int m = y_true.size;
+    float mf = cast<float>(m);
+
+    float sum_y = 0.0;
+    float sum_abs_err = 0.0;
+    float sum_sq_err = 0.0;
+
+    for (int i = 0; i < m; i = i + 1) {
+        float yt = y_true.data[i];
+        float yp = y_pred.data[i];
+        sum_y = sum_y + yt;
+
+        float diff = yt - yp;
+        if (diff < 0.0) sum_abs_err = sum_abs_err - diff;
+        else sum_abs_err = sum_abs_err + diff;
+
+        sum_sq_err = sum_sq_err + (diff * diff);
+    }
+
+    float mean_y = sum_y / mf;
+    float ss_tot = 0.0;
+    for (int i = 0; i < m; i = i + 1) {
+        float diff_tot = y_true.data[i] - mean_y;
+        ss_tot = ss_tot + (diff_tot * diff_tot);
+    }
+
+    float mae = sum_abs_err / mf;
+    float mse = sum_sq_err / mf;
+    float rmse = sqrt(mse);
+    float r2 = (ss_tot == 0.0) ? 1.0 : 1.0 - (sum_sq_err / ss_tot);
+
+    metrics_out.data[0] = mae;
+    metrics_out.data[1] = mse;
+    metrics_out.data[2] = rmse;
+    metrics_out.data[3] = r2;
+}
+
+void main() {
+    Vector y = new Vector(5); y.data = [10.0, 15.0, 20.0, 25.0, 30.0];
+    Vector p = new Vector(5); p.data = [11.0, 14.5, 19.5, 26.0, 29.0];
+
+    Vector metrics = new Vector(4);
+    compute_all_regression_metrics(y, p, metrics);
+
+    println(`MAE:  ${metrics.data[0]}`);
+    println(`MSE:  ${metrics.data[1]}`);
+    println(`RMSE: ${metrics.data[2]}`);
+    println(`R^2:  ${metrics.data[3]}`);
+}

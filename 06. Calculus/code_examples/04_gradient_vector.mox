@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Function mapping R^2 -> R: f(x, y) = x^2 * y
+float f(float x, float y) {
+    return x * x * y;
+}
+
+// Computes the gradient vector [df/dx, df/dy]
+Vector gradient(float x, float y) {
+    float h = 1e-4;
+    float df_dx = (f(x + h, y) - f(x - h, y)) / (2.0 * h);
+    float df_dy = (f(x, y + h) - f(x, y - h)) / (2.0 * h);
+
+    Vector g = new Vector(2);
+    g.data[0] = df_dx;
+    g.data[1] = df_dy;
+    return g;
+}
+
+Vector grad = gradient(3.0, 2.0);
+println(`Gradient at (3, 2): [${grad.data[0]}, ${grad.data[1]}]`);

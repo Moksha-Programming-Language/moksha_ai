@@ -1,0 +1,122 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Calculates High-Dimensional Affinities (P-Matrix) using Gaussian Kernel
+public void compute_tsne_p_matrix(Vector X, Vector P, int N, int dims, float variance) {
+    float sum_P = 0.0;
+
+    for (int i = 0; i < N; i = i + 1) {
+        for (int j = 0; j < N; j = j + 1) {
+            if (i == j) {
+                P.data[(i * N) + j] = 0.0;
+                continue;
+            }
+
+            float dist_sq = 0.0;
+            for (int d = 0; d < dims; d = d + 1) {
+                float diff = X.data[(i * dims) + d] - X.data[(j * dims) + d];
+                dist_sq = dist_sq + (diff * diff);
+            }
+
+            float p_ij = exp(-dist_sq / (2.0 * variance));
+            P.data[(i * N) + j] = p_ij;
+            sum_P = sum_P + p_ij;
+        }
+    }
+
+    // Normalize P-matrix
+    for (int i = 0; i < N * N; i = i + 1) {
+        P.data[i] = P.data[i] / sum_P;
+    }
+}
+
+// Computes the Q-Matrix (Student-t) and applies Gradient Descent to update Y
+public void tsne_gradient_step(Vector P, Vector Y, int N, float learning_rate) {
+    Vector Q = new Vector(N * N);
+    float sum_Q = 0.0;
+
+    // 1. Calculate Q-Matrix (Low-Dim Affinities)
+    for (int i = 0; i < N; i = i + 1) {
+        for (int j = 0; j < N; j = j + 1) {
+            if (i == j) { Q.data[(i * N) + j] = 0.0; continue; }
+
+            float dist_sq = 0.0;
+            for (int d = 0; d < 2; d = d + 1) { // Y is always 2D
+                float diff = Y.data[(i * 2) + d] - Y.data[(j * 2) + d];
+                dist_sq = dist_sq + (diff * diff);
+            }
+
+            // Student t-distribution: 1 / (1 + ||yi - yj||^2)
+            float q_ij = 1.0 / (1.0 + dist_sq);
+            Q.data[(i * N) + j] = q_ij;
+            sum_Q = sum_Q + q_ij;
+        }
+    }
+
+    // Normalize Q-matrix
+    for (int i = 0; i < N * N; i = i + 1) { Q.data[i] = Q.data[i] / sum_Q; }
+
+    // 2. Compute Gradients and Update Y
+    for (int i = 0; i < N; i = i + 1) {
+        float grad_y0 = 0.0;
+        float grad_y1 = 0.0;
+
+        for (int j = 0; j < N; j = j + 1) {
+            if (i == j) continue;
+
+            int idx = (i * N) + j;
+            float p_ij = P.data[idx];
+            float q_ij = Q.data[idx];
+
+            // The t-SNE derivative formula: 4 * (p_ij - q_ij) * (yi - yj) * (1 + ||yi - yj||^2)^-1
+            float mult = 4.0 * (p_ij - q_ij) * (1.0 / (1.0 + q_ij)); // Simplified multiplier
+
+            grad_y0 = grad_y0 + (mult * (Y.data[(i * 2) + 0] - Y.data[(j * 2) + 0]));
+            grad_y1 = grad_y1 + (mult * (Y.data[(i * 2) + 1] - Y.data[(j * 2) + 1]));
+        }
+
+        // Update Embedding
+        Y.data[(i * 2) + 0] = Y.data[(i * 2) + 0] - (learning_rate * grad_y0);
+        Y.data[(i * 2) + 1] = Y.data[(i * 2) + 1] - (learning_rate * grad_y1);
+    }
+}
+
+void main() {
+    int N = 6;
+    int dims = 3;
+
+    Vector X = new Vector(N * dims);
+    X.data = [
+        // Cluster A
+        1.0, 2.0, 1.5,
+        1.2, 2.1, 1.6,
+        0.8, 1.9, 1.4,
+
+        // Cluster B
+        8.0, 8.5, 9.0,
+        8.2, 8.6, 8.8,
+        7.9, 8.3, 8.7
+    ];
+
+    Vector P = new Vector(N * N);
+    compute_tsne_p_matrix(X, P, N, dims, 1.0);
+
+    Vector Y = new Vector(N * 2);
+    Y.data = [
+        0.10,  0.20,
+       -0.20,  0.10,
+        0.05, -0.15,
+        0.30,  0.40,
+       -0.35,  0.20,
+        0.15, -0.30
+    ];
+
+    int iterations = 500;
+    for (int i = 0; i < iterations; i = i + 1) {
+        tsne_gradient_step(P, Y, N, 0.05);
+    }
+
+    println("Final t-SNE Embedding");
+    for (int i = 0; i < N; i = i + 1) {
+        println(`Point ${i}: (${Y.data[i*2]}, ${Y.data[(i*2)+1]})`);
+    }
+}

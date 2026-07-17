@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Predicts using an ensemble of trees (Bagging / Majority Vote)
+// For demonstration, we assume `tree_preds` contains the 0/1 prediction from each tree.
+public float random_forest_predict(Vector tree_preds) {
+    float votes_for_1 = 0.0;
+    for (int i = 0; i < tree_preds.size; i = i + 1) {
+        votes_for_1 = votes_for_1 + tree_preds.data[i];
+    }
+
+    float avg = votes_for_1 / cast<float>(tree_preds.size);
+    if (avg >= 0.5) return 1.0;
+    return 0.0;
+}
+
+void main() {
+    Vector tree_predictions = new Vector(5);
+    // 3 trees vote for class 1, 2 trees vote for class 0
+    tree_predictions.data = [1.0, 0.0, 1.0, 1.0, 0.0];
+
+    println(`Random Forest Majority Vote: ${random_forest_predict(tree_predictions)}`);
+}

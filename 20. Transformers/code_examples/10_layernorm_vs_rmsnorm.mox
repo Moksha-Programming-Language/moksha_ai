@@ -1,0 +1,24 @@
+void main() {
+    println("--- LayerNorm vs RMSNorm ---");
+    float[] x = [3.0, 1.0, 2.0, 4.0];
+    int DIM = 4;
+    float EPS = 0.00001;
+
+    // LayerNorm requires Mean
+    float mean = 0.0;
+    for(int i=0; i<DIM; i=i+1) mean = mean + x[i];
+    mean = mean / cast<float>(DIM); // 2.5
+
+    // RMSNorm does NOT center the mean, it only calculates the root mean square
+    float sum_sq = 0.0;
+    for(int i=0; i<DIM; i=i+1) sum_sq = sum_sq + (x[i] * x[i]);
+    float rms = sqrt((sum_sq / cast<float>(DIM)) + EPS);
+
+    float[] rms_out = [0.0, 0.0, 0.0, 0.0];
+    for(int i=0; i<DIM; i=i+1) {
+        rms_out[i] = x[i] / rms; // Scaled by learnable gamma in reality
+    }
+
+    println("RMSNorm avoids mean calculation, executing much faster in LLMs!");
+    println("Output: [" + string(rms_out[0]) + ", " + string(rms_out[1]) + "]");
+}

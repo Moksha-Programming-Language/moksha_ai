@@ -1,0 +1,11 @@
+// Tests hardware-intrinsic math utilities
+void test_intrinsics() {
+    int val = 0b101110; // 46
+
+    println("Popcount: " + popcount(val)); // Expected: 4
+
+    println("Is Power of 2 (8): " + isPowerOf2(8));   // true
+    println("Is Power of 2 (10): " + isPowerOf2(10)); // false
+}
+
+test_intrinsics();

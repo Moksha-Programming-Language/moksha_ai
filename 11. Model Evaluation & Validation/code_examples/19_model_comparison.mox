@@ -1,0 +1,30 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float quick_mse(Vector y, Vector p) {
+    float sq = 0.0;
+    for (int i = 0; i < y.size; i = i + 1) {
+        float d = y.data[i] - p.data[i];
+        sq = sq + (d * d);
+    }
+    return sq / cast<float>(y.size);
+}
+
+// Selects the model with the lowest Mean Squared Error
+public int select_best_model(Vector y_true, Vector preds_model_A, Vector preds_model_B) {
+    float mse_A = quick_mse(y_true, preds_model_A);
+    float mse_B = quick_mse(y_true, preds_model_B);
+
+    println(`Model A MSE: ${mse_A}, Model B MSE: ${mse_B}`);
+
+    if (mse_A < mse_B) return 1; // Model A wins
+    else return 2; // Model B wins
+}
+
+void main() {
+    Vector y = new Vector(3); y.data = [1.0, 2.0, 3.0];
+    Vector mA = new Vector(3); mA.data = [1.1, 2.1, 2.9]; // Close
+    Vector mB = new Vector(3); mB.data = [1.5, 2.5, 3.5]; // Worse
+
+    int winner = select_best_model(y, mA, mB);
+    println(`Best Model: ${winner}`);
+}

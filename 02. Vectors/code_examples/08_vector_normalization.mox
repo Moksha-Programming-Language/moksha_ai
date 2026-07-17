@@ -1,0 +1,5 @@
+import { Vector } from "Vector"
+
+Vector v = new Vector(2); v.data = [3.0, 4.0];
+Vector unit = v.normalize();
+println(`Normalized: ${unit.data[0]}, ${unit.data[1]}`);

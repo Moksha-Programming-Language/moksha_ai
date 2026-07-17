@@ -1,0 +1,29 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Non-randomized temporal split based on a ratio
+public void train_test_split(Matrix X, Matrix X_train, Matrix X_test, float train_ratio) {
+    int total_rows = X.rows;
+    int train_rows = cast<int>(cast<float>(total_rows) * train_ratio);
+
+    for (int i = 0; i < train_rows; i = i + 1) {
+        for (int j = 0; j < X.cols; j = j + 1) {
+            X_train.set(i, j, X.get(i, j));
+        }
+    }
+
+    for (int i = train_rows; i < total_rows; i = i + 1) {
+        for (int j = 0; j < X.cols; j = j + 1) {
+            X_test.set(i - train_rows, j, X.get(i, j));
+        }
+    }
+}
+
+void main() {
+    Matrix X = new Matrix(10, 1);
+    Matrix X_tr = new Matrix(8, 1);
+    Matrix X_te = new Matrix(2, 1);
+
+    train_test_split(X, X_tr, X_te, 0.8);
+    println(`Train rows: ${X_tr.rows}, Test rows: ${X_te.rows}`);
+}

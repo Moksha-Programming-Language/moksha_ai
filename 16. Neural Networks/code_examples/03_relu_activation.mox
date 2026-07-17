@@ -1,0 +1,15 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void relu(Vector x, Vector ot) {
+    for (int i = 0; i < x.size; i = i + 1) {
+        if (x.data[i] > 0.0) ot.data[i] = x.data[i];
+        else ot.data[i] = 0.0;
+    }
+}
+
+void main() {
+    Vector x = new Vector(4); x.data = [-2.5, 0.0, 1.2, 5.0];
+    Vector y = new Vector(4);
+    relu(x, y);
+    println(`ReLU: [${y.data[0]}, ${y.data[1]}, ${y.data[2]}, ${y.data[3]}]`);
+}

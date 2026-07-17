@@ -1,0 +1,45 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+public float logistic_sigmoid(float z) {
+    return 1.0 / (1.0 + exp(-z));
+}
+
+public void logistic_regression_fit(Matrix X, Vector y, Vector w, float lr, int iterations) {
+    int m = X.rows;
+    float m_float = cast<float>(m);
+
+    for (int iter = 0; iter < iterations; iter = iter + 1) {
+        Vector z = X.multiply_vector(w);
+        Vector errors = new Vector(m);
+
+        for (int i = 0; i < m; i = i + 1) {
+            float pred = logistic_sigmoid(z.data[i]);
+            errors.data[i] = pred - y.data[i];
+        }
+
+        Matrix X_T = X.transpose();
+        Vector gradients = X_T.multiply_vector(errors);
+
+        for (int j = 0; j < w.size; j = j + 1) {
+            w.data[j] = w.data[j] - (lr * (gradients.data[j] / m_float));
+        }
+    }
+}
+
+void main() {
+    Matrix X = new Matrix(4, 2);
+    X.set(0,0,1.0); X.set(0,1,0.1); // Class 0
+    X.set(1,0,1.0); X.set(1,1,0.2); // Class 0
+    X.set(2,0,1.0); X.set(2,1,0.8); // Class 1
+    X.set(3,0,1.0); X.set(3,1,0.9); // Class 1
+
+    Vector y = new Vector(4);
+    y.data[0] = 0.0; y.data[1] = 0.0; y.data[2] = 1.0; y.data[3] = 1.0;
+
+    Vector w = new Vector(2);
+    w.data[0] = 0.0; w.data[1] = 0.0;
+
+    logistic_regression_fit(X, y, w, 0.5, 500);
+    println(`Logistic Weights: bias=${w.data[0]}, w1=${w.data[1]}`);
+}

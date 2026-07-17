@@ -1,0 +1,10 @@
+import { Matrix } from "Matrix"
+
+Matrix A = new Matrix(2, 3);
+A.set(0,0, 1.0); A.set(0,1, 2.0); A.set(0,2, 3.0);
+A.set(1,0, 4.0); A.set(1,1, 5.0); A.set(1,2, 6.0);
+
+Matrix AT = A.transpose();
+println(`Original size: ${A.rows}x${A.cols}`);
+println(`Transposed size: ${AT.rows}x${AT.cols}`);
+println(`A[0,2] = ${A.get(0,2)} -> AT[2,0] = ${AT.get(2,0)}`);

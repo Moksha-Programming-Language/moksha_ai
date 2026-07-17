@@ -1,0 +1,26 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// The Log-Sum-Exp trick prevents overflow when calculating log(sum(exp(x_i))).
+public float log_sum_exp(Vector x) {
+    if (x.size == 0) return 0.0;
+
+    float max_x = x.data[0];
+    for (int i = 1; i < x.size; i = i + 1) {
+        if (x.data[i] > max_x) {
+            max_x = x.data[i];
+        }
+    }
+
+    float sum = 0.0;
+    for (int i = 0; i < x.size; i = i + 1) {
+        sum = sum + exp(x.data[i] - max_x);
+    }
+
+    return max_x + log(sum);
+}
+
+void main() {
+    Vector x = new Vector(2);
+    x.data[0] = 100.0; x.data[1] = 101.0;
+    println(`LogSumExp: ${log_sum_exp(x)}`);
+}

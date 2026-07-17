@@ -1,0 +1,16 @@
+import { Tensor } from "./Tensor"
+
+void main() {
+    int[] shape = [2, 2];
+    Tensor original = new Tensor(2, shape);
+    original.set([0, 0], 99.0);
+
+    Tensor view_tensor = original.create_view();
+    Tensor copy_tensor = original.create_copy();
+
+    // Modify the original
+    original.set([0, 0], 42.0);
+
+    println(`View Tensor [0,0] (Changes with original): ${view_tensor.get([0,0])}`);
+    println(`Copy Tensor [0,0] (Remains isolated):     ${copy_tensor.get([0,0])}`);
+}

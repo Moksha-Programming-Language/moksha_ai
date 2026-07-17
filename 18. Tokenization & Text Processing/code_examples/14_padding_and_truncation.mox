@@ -1,0 +1,28 @@
+// Forces all sequences to EXACTLY max_len.
+// Pads with 0, or truncates if too long.
+public void pad_or_truncate(int[] inpt, int len, int[] output, int max_len) {
+    for (int i = 0; i < max_len; i = i + 1) {
+        if (i < len) {
+            output[i] = inpt[i];
+        } else {
+            output[i] = 0; // [PAD] token ID
+        }
+    }
+}
+
+void main() {
+    int MAX_LEN = 5;
+
+    int[] short_seq = []; resize(short_seq, 2); short_seq[0]=10; short_seq[1]=20;
+    int[] long_seq = []; resize(long_seq, 7);
+    long_seq[0]=1; long_seq[1]=2; long_seq[2]=3; long_seq[3]=4; long_seq[4]=5; long_seq[5]=6; long_seq[6]=7;
+
+    int[] out1 = []; resize(out1, MAX_LEN);
+    int[] out2 = []; resize(out2, MAX_LEN);
+
+    pad_or_truncate(short_seq, 2, out1, MAX_LEN);
+    pad_or_truncate(long_seq, 7, out2, MAX_LEN);
+
+    println(`Padded Short:    ${out1}`);
+    println(`Truncated Long:  ${out2}`);
+}

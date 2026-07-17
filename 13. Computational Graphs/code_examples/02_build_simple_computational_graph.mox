@@ -1,0 +1,14 @@
+import { CompGraph } from "./CompGraph"
+
+CompGraph g = new CompGraph(100);
+
+// Build f(x, y, z) = (x + y) * z
+int x = g.add_input(2.0);
+int y = g.add_input(3.0);
+int z = g.add_input(4.0);
+
+int add_node = g.add_op(2, x, y);   // 2 = Add
+int mul_node = g.add_op(4, add_node, z); // 4 = Mul
+
+println(`Graph built. Output Node ID is ${mul_node}.`);
+println(`Output node dependencies: Node ${g.in1[mul_node]} and Node ${g.in2[mul_node]}`);

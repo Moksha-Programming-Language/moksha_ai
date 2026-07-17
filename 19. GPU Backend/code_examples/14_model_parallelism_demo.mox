@@ -1,0 +1,23 @@
+async void compute_slice(string gpu_name, string slice_name) {
+    println(gpu_name + " computes Y_" + slice_name + " = X * W_" + slice_name);
+}
+
+async void main() {
+    println("--- Tensor / Model Parallelism ---");
+
+    // LLM weight matrix W of shape [4096, 4096]. Too large for 1 GPU.
+    int W_rows = 4096; int W_cols = 4096; int NUM_GPUS = 2;
+    int split_cols = W_cols / NUM_GPUS;
+
+    println("Original Weight Matrix: 4096x4096");
+    println("GPU 0 holds W_left slice: 4096x2048");
+    println("GPU 1 holds W_right slice: 4096x2048");
+    println("\nTo compute Y = X * W in parallel:");
+
+    promise<void> g0 = spawn(compute_slice("GPU 0", "left"));
+    promise<void> g1 = spawn(compute_slice("GPU 1", "right"));
+
+    await join(g0, g1);
+
+    println("Finally, concatenate [Y_left, Y_right] across GPUs via NVLink.");
+}

@@ -1,0 +1,24 @@
+void main() {
+    println("--- Multi-Head Attention Routing ---");
+    int D_MODEL = 8;
+    int HEADS = 2;
+    int HEAD_DIM = D_MODEL / HEADS; // 4
+
+    // A single token's Query vector [1x8]
+    float[] Q = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+
+    // Conceptually, we split the 8-dim vector into two 4-dim vectors
+    float[] Head_1_Q = [0.0, 0.0, 0.0, 0.0];
+    float[] Head_2_Q = [0.0, 0.0, 0.0, 0.0];
+
+    for (int h = 0; h < HEADS; h = h + 1) {
+        for (int d = 0; d < HEAD_DIM; d = d + 1) {
+            if (h == 0) Head_1_Q[d] = Q[(h * HEAD_DIM) + d];
+            else Head_2_Q[d] = Q[(h * HEAD_DIM) + d];
+        }
+    }
+
+    println("Head 1 processes semantics: [" + string(Head_1_Q[0]) + ", " + string(Head_1_Q[1]) + "...]");
+    println("Head 2 processes grammar:   [" + string(Head_2_Q[0]) + ", " + string(Head_2_Q[1]) + "...]");
+    println("After independent attention, they are concatenated back to size " + string(D_MODEL));
+}

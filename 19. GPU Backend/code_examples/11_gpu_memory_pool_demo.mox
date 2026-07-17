@@ -1,0 +1,46 @@
+// Simulates a Thread-Safe Caching Allocator
+public ref class GPUAllocator {
+    public float[] vram_pool;
+    public lock int offset;
+
+    constructor(int pool_sze) {
+        this.vram_pool = []; resize(this.vram_pool, pool_sze);
+        this.offset = 0;
+    }
+
+    // Returns an offset index without touching the OS driver, thread-safe!
+    public int allocate_tensor(int sze) {
+        int ptr = 0;
+        *lock int p = &this.offset;
+        lock(p) {
+            ptr = *p;
+            *p = *p + sze;
+        }
+        return ptr;
+    }
+
+    public void free_all() {
+        *lock int p = &this.offset;
+        lock(p) { *p = 0; } // O(1) instantaneous free
+    }
+}
+
+void main() {
+    GPUAllocator allocator = new GPUAllocator(1000);
+
+    int tensor_a_ptr = allocator.allocate_tensor(100);
+    int tensor_b_ptr = allocator.allocate_tensor(250);
+
+    println("Allocated Tensor A at offset: " + string(tensor_a_ptr));
+    println("Allocated Tensor B at offset: " + string(tensor_b_ptr));
+
+    allocator.free_all();
+
+    int current_offset = 0;
+    *lock int p = &allocator.offset;
+
+    lock(p) {
+        current_offset = *p; // Safely read the value while holding the mutex
+    }
+    println("Memory pool reset. Next allocation offset: " + string(current_offset));
+}

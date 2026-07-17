@@ -1,0 +1,19 @@
+// Multivariable function: f(x, y) = x^2 * y + y^3
+float f_xy(float x, float y) {
+    return (x * x * y) + (y * y * y);
+}
+
+// Partial derivative with respect to X (treat y as constant)
+float partial_x(float x, float y) {
+    float h = 1e-4;
+    return (f_xy(x + h, y) - f_xy(x - h, y)) / (2.0 * h);
+}
+
+// Partial derivative with respect to Y (treat x as constant)
+float partial_y(float x, float y) {
+    float h = 1e-4;
+    return (f_xy(x, y + h) - f_xy(x, y - h)) / (2.0 * h);
+}
+
+println(`df/dx at (2,3): ${partial_x(2.0, 3.0)}`); // Analytical: 2xy = 12.0
+println(`df/dy at (2,3): ${partial_y(2.0, 3.0)}`); // Analytical: x^2 + 3y^2 = 31.0

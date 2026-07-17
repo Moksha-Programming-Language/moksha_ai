@@ -1,0 +1,7 @@
+import { Matrix } from "Matrix"
+
+Matrix I = Matrix.identity(3);
+println("Identity Matrix (3x3):");
+println(`[${I.get(0,0)}, ${I.get(0,1)}, ${I.get(0,2)}]`);
+println(`[${I.get(1,0)}, ${I.get(1,1)}, ${I.get(1,2)}]`);
+println(`[${I.get(2,0)}, ${I.get(2,1)}, ${I.get(2,2)}]`);

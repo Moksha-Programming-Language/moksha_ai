@@ -1,0 +1,6 @@
+public float compute_precision(float tp, float fp) {
+    if (tp + fp == 0.0) return 0.0;
+    return tp / (tp + fp);
+}
+
+println(`Precision: ${compute_precision(2.0, 1.0)}`); // 2 correct out of 3 predicted pos

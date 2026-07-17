@@ -1,0 +1,31 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// f(x, y) = x^3 + 2*x*y^2
+float f(float x, float y) {
+    return (x * x * x) + (2.0 * x * y * y);
+}
+
+Matrix compute_hessian(float x, float y) {
+    Matrix H = new Matrix(2, 2);
+    float h = 1e-3;
+
+    // 2nd derivatives using finite difference approximations
+    float d2f_dx2 = (f(x + h, y) - (2.0 * f(x, y)) + f(x - h, y)) / (h * h);
+    float d2f_dy2 = (f(x, y + h) - (2.0 * f(x, y)) + f(x, y - h)) / (h * h);
+
+    // Mixed partial derivative (d2f/dxdy)
+    float d2f_dxdy = (f(x + h, y + h) - f(x + h, y - h) - f(x - h, y + h) + f(x - h, y - h)) / (4.0 * h * h);
+
+    H.set(0, 0, d2f_dx2);
+    H.set(0, 1, d2f_dxdy);
+    H.set(1, 0, d2f_dxdy);
+    H.set(1, 1, d2f_dy2);
+
+    return H;
+}
+
+Matrix H = compute_hessian(2.0, 1.0);
+println("Hessian Matrix evaluated at (2, 1):");
+println(`Hessian[0,0] (d2f/dx2):  ${H.get(0,0)}`);
+println(`Hessian[0,1] (d2f/dxdy): ${H.get(0,1)}`);
+println(`Hessian[1,1] (d2f/dy2):  ${H.get(1,1)}`);

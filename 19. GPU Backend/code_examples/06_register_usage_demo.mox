@@ -1,0 +1,20 @@
+void main() {
+    println("--- Register Usage Demo ---");
+
+    int global_out = 0;
+
+    // Thread execution
+    new thread(() => {
+        // 'sum' represents a hardware Thread Register (fastest memory possible)
+        // It avoids the cache hierarchy entirely.
+        int sum = 0;
+
+        for (int i = 0; i < 50; i = i + 1) {
+            sum = sum + 1; // Instant register math
+        }
+
+        // Write to global memory only ONCE at the very end
+        global_out = sum;
+        println("Final output written from register to global memory: " + string(global_out));
+    });
+}

@@ -1,0 +1,37 @@
+extern "llvm.x86.avx.add.ps.256" float[8] _mm256_add_ps(float[8] a, float[8] b);
+
+int LEN = 32;
+float[] big_data = []; resize(big_data, LEN);
+
+// Initialize a large array of 1.0s
+for(int i = 0; i < LEN; i = i + 1) {
+    big_data[i] = 1.0;
+}
+
+// 1. Accumulate vertically into a single wide register
+// (This is much faster than keeping a running scalar sum)
+float[8] accumulator = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+
+unsafe {
+    // Step by 8 since we process 8 floats per loop!
+    for(int i = 0; i < LEN; i = i + 8) {
+        // Manually slice out an 8-float block from the dynamic array
+        float[8] block;
+        for(int j = 0; j < 8; j = j + 1) {
+            block[j] = big_data[i + j];
+        }
+
+        // Add the block into the running AVX accumulator
+        accumulator = _mm256_add_ps(accumulator, block);
+    }
+}
+
+// 2. Horizontal Reduction
+// Now we have a single 8-float register containing partial sums.
+// We must reduce it to a final scalar.
+float final_sum = 0.0;
+for(int i = 0; i < 8; i = i + 1) {
+    final_sum = final_sum + accumulator[i];
+}
+
+println(`Reduction sum over ${LEN} elements: ${final_sum}`);

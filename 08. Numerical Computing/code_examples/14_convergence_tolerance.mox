@@ -1,0 +1,16 @@
+// Determines if an iterative algorithm has converged using absolute and relative tolerance.
+public bool is_converged(float current, float previous, float rtol, float atol) {
+    float diff = current - previous;
+    if (diff < 0.0) diff = -diff;
+
+    float abs_prev = previous;
+    if (abs_prev < 0.0) abs_prev = -abs_prev;
+
+    return diff <= (atol + (rtol * abs_prev));
+}
+
+if (is_converged(1.00001, 1.0, 1e-4, 1e-4)) {
+    println("Converged");
+} else {
+    println("Not converged");
+}

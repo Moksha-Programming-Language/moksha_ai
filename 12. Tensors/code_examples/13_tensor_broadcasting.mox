@@ -1,0 +1,21 @@
+import { Tensor } from "./Tensor"
+
+// Sets a specific axis stride to 0, "broadcasting" its data infinitely without copying
+public Tensor broadcast_axis(Tensor orig, int axis_to_broadcast, int new_size) {
+    Tensor b = orig.create_view();
+    b.shape[axis_to_broadcast] = new_size;
+    b.strides[axis_to_broadcast] = 0; // The magic of broadcasting
+    return b;
+}
+
+void main() {
+    int[] shape = [1, 3]; // Row vector
+    Tensor v = new Tensor(2, shape);
+    v.set([0, 0], 1.0); v.set([0, 1], 2.0); v.set([0, 2], 3.0);
+
+    // Broadcast row to behave like a 4x3 matrix
+    Tensor b = broadcast_axis(v, 0, 4);
+
+    println(`Broadcasted Element at [0, 2]: ${b.get([0, 2])}`);
+    println(`Broadcasted Element at [3, 2]: ${b.get([3, 2])}`); // Memory pointer didn't move!
+}

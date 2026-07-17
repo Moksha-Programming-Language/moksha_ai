@@ -1,0 +1,33 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Computes the Cartesian product of two categorical feature vectors.
+// f2_num_classes is required to ensure the mathematical "hash" doesn't collide.
+public void compute_feature_cross(Vector f1, Vector f2, Vector out_crossed, int f2_num_classes) {
+    if (f1.size != f2.size || f1.size != out_crossed.size) return;
+
+    float f2_classes = cast<float>(f2_num_classes);
+
+    for (int i = 0; i < f1.size; i = i + 1) {
+        // Creates a unique 1D index for the 2D combination of categories
+        // Formula: Crossed = (f1 * max_f2_classes) + f2
+        out_crossed.data[i] = (f1.data[i] * f2_classes) + f2.data[i];
+    }
+}
+
+void main() {
+    // Feature 1: Housing (0 = No House, 1 = Has House)
+    Vector housing = new Vector(4);
+    housing.data = [0.0, 1.0, 0.0, 1.0];
+
+    // Feature 2: Income Bracket (0 = Low, 1 = Med, 2 = High) => 3 Classes
+    Vector income = new Vector(4);
+    income.data  = [0.0, 2.0, 1.0, 1.0];
+
+    Vector crossed = new Vector(4);
+    compute_feature_cross(housing, income, crossed, 3);
+
+    println("Feature Crossed Results:");
+    for (int i = 0; i < 4; i = i + 1) {
+        println(`Record ${i}: H=${housing.data[i]}, I=${income.data[i]} -> Cross ID=${crossed.data[i]}`);
+    }
+}

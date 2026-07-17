@@ -1,0 +1,17 @@
+public int calculate_grid_size(int N, int block_size) {
+    // Integer division ceiling trick: (N + block_size - 1) / block_size
+    return (N + block_size - 1) / block_size;
+}
+
+void main() {
+    int N = 1000; // We have 1000 items to process
+    int block_size = 256; // Standard CUDA block size
+
+    int grid_size = calculate_grid_size(N, block_size);
+    int total_threads_launched = grid_size * block_size;
+
+    println(`To process ${N} items with block size ${block_size}:`);
+    println(`We must launch ${grid_size} blocks.`);
+    println(`Total threads spawned: ${total_threads_launched}`);
+    println(`Notice ${total_threads_launched - N} threads will be idle (Boundary check needed!)`);
+}

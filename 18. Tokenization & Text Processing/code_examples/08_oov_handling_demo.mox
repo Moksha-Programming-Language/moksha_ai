@@ -1,0 +1,35 @@
+public int hash_string(char[] str, int len) {
+    int hash = 5381;
+    for (int i = 0; i < len; i = i + 1) {
+        hash = ((hash * 33) + cast<int>(str[i]));
+    }
+    return hash;
+}
+
+public int lookup_token(char[] word, int len, int[] vocab_hashes, int vocab_size) {
+    int UNK_ID = 1; // Standard Out-Of-Vocabulary token ID
+    int hash = hash_string(word, len);
+
+    for (int i = 0; i < vocab_size; i = i + 1) {
+        if (vocab_hashes[i] == hash) return i;
+    }
+
+    // Word not found in training vocabulary! Fallback to UNK.
+    return UNK_ID;
+}
+
+void main() {
+    char[6] known = "known";
+    char[8] unknown = "mystery";
+
+    int[] vocab_hashes = []; resize(vocab_hashes, 3);
+    vocab_hashes[0] = 0;   // [PAD]
+    vocab_hashes[1] = 1;   // [UNK]
+    vocab_hashes[2] = hash_string(known, 5);
+
+    int id_known = lookup_token(known, 5, vocab_hashes, 3);
+    int id_unknown = lookup_token(unknown, 7, vocab_hashes, 3);
+
+    println(`Known word ID: ${id_known}`);
+    println(`Unknown word ID: ${id_unknown} (Expected 1)`);
+}

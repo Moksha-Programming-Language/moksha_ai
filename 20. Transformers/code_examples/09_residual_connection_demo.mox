@@ -1,0 +1,17 @@
+void main() {
+    println("--- Residual (Skip) Connection ---");
+
+    float[] input_x = [1.5, -0.5, 2.0];
+    float[] attention_out = [0.1, 0.2, -0.1]; // Output from Self-Attention
+
+    float[] final_out = [0.0, 0.0, 0.0];
+
+    // Output = X + Sublayer(X)
+    for (int i = 0; i < 3; i = i + 1) {
+        final_out[i] = input_x[i] + attention_out[i];
+    }
+
+    println("Input:    [" + string(input_x[0]) + ", " + string(input_x[1]) + "]");
+    println("Residual: [" + string(final_out[0]) + ", " + string(final_out[1]) + "]");
+    println("This creates gradient highways for deep networks.");
+}

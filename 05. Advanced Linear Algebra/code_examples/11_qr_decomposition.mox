@@ -1,0 +1,48 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// QR Decomposition using Gram-Schmidt (A = Q * R)
+Matrix A = new Matrix(3, 3);
+A.set(0,0, 12.0); A.set(0,1, -51.0); A.set(0,2, 4.0);
+A.set(1,0, 6.0);  A.set(1,1, 167.0); A.set(1,2, -68.0);
+A.set(2,0, -4.0); A.set(2,1, 24.0);  A.set(2,2, -41.0);
+
+int n = 3;
+Matrix Q = new Matrix(n, n);
+Matrix R = new Matrix(n, n);
+
+// Array of column vectors
+Vector[] a_cols = [new Vector(n), new Vector(n), new Vector(n)];
+Vector[] u_cols = [new Vector(n), new Vector(n), new Vector(n)];
+Vector[] e_cols = [new Vector(n), new Vector(n), new Vector(n)];
+
+for (int i = 0; i < n; i = i + 1) {
+    for (int j = 0; j < n; j = j + 1) {
+        a_cols[i].data[j] = A.get(j, i);
+    }
+}
+
+// Perform Gram-Schmidt iteration
+for (int i = 0; i < n; i = i + 1) {
+    u_cols[i] = a_cols[i];
+    for (int j = 0; j < i; j = j + 1) {
+        float r_val = e_cols[j].dot(a_cols[i]);
+        R.set(j, i, r_val);
+        Vector proj = e_cols[j].multiply(r_val);
+
+        for (int p = 0; p < n; p = p + 1) {
+            u_cols[i].data[p] = u_cols[i].data[p] - proj.data[p];
+        }
+    }
+
+    float norm = u_cols[i].magnitude();
+    R.set(i, i, norm);
+    e_cols[i] = u_cols[i].multiply(1.0 / norm);
+
+    // Store in Q
+    for (int j = 0; j < n; j = j + 1) {
+        Q.set(j, i, e_cols[i].data[j]);
+    }
+}
+
+println(`QR Decomp R[0,0]: ${R.get(0,0)}, Q[0,0]: ${Q.get(0,0)}`);

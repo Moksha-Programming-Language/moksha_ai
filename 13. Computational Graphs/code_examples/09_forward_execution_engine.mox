@@ -1,0 +1,33 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void execute_graph(CompGraph g, Vector topo_sorted_nodes, int valid_nodes) {
+    for (int idx = 0; idx < valid_nodes; idx = idx + 1) {
+        int i = cast<int>(topo_sorted_nodes.data[idx]);
+        int op = g.op_types[i];
+
+        if (op == 0 || op == 1) continue; // Input / Const
+        else if (op == 2) g.values[i] = g.values[g.in1[i]] + g.values[g.in2[i]];
+        else if (op == 3) g.values[i] = g.values[g.in1[i]] - g.values[g.in2[i]];
+        else if (op == 4) g.values[i] = g.values[g.in1[i]] * g.values[g.in2[i]];
+        else if (op == 5) g.values[i] = g.values[g.in1[i]] / g.values[g.in2[i]];
+        else if (op == 6) {
+            float v = g.values[g.in1[i]];
+            g.values[i] = (v > 0.0) ? v : 0.0; // ReLU
+        }
+        else if (op == 7) g.values[i] = g.values[g.in1[i]]; // Identity
+    }
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(5.0);
+    int y = g.add_input(10.0);
+    int add_node = g.add_op(2, x, y);
+
+    Vector sorted = new Vector(g.size);
+    sorted.data = [cast<float>(x), cast<float>(y), cast<float>(add_node)];
+
+    execute_graph(g, sorted, g.size);
+    println(`Forward Execution Result: ${g.values[add_node]}`);
+}

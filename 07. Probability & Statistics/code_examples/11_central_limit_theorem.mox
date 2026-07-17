@@ -1,0 +1,31 @@
+// Central Limit Theorem (CLT) states that the sum (or average) of a large number
+// of independent, identically distributed variables will be approximately normally
+// distributed, regardless of the underlying distribution.
+
+int my_seed = 123456789;
+
+float rand_uniform() {
+    // Use the bitwise mask to eliminate negative signs from overflow!
+    my_seed = ((1103515245 * my_seed) + 12345) & 2147483647;
+    return cast<float>(my_seed) / 2147483647.0;
+}
+
+// Draw a single sample which is the sum of N uniform random variables [0, 1)
+float sample_sum(int N) {
+    float sum = 0.0;
+    for (int i = 0; i < N; i = i + 1) {
+        sum = sum + rand_uniform();
+    }
+    return sum;
+}
+
+int n_variables = 12; // Summing 12 uniforms approximates a normal distribution very well
+
+println("Generating 5 CLT samples (Summing 12 uniform randoms):");
+for (int i = 0; i < 5; i = i + 1) {
+    float s = sample_sum(n_variables);
+    // Since mean of uniform [0,1) is 0.5, the sum of 12 has a mean of 6.0.
+    // The variance of uniform is 1/12, so the sum of 12 has a variance of 1.0.
+    // This perfectly simulates a N(6.0, 1.0) distribution!
+    println(`Sample ${i}: ${s}`);
+}

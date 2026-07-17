@@ -1,0 +1,22 @@
+import { CompGraph } from "./CompGraph"
+
+// Eager execution: Compute values the moment the node is appended
+public int eager_add_op(CompGraph g, int op, int i1, int i2) {
+    int id = g.add_op(op, i1, i2);
+
+    if (op == 2) g.values[id] = g.values[i1] + g.values[i2];
+    else if (op == 3) g.values[id] = g.values[i1] - g.values[i2];
+    else if (op == 4) g.values[id] = g.values[i1] * g.values[i2];
+    else if (op == 5) g.values[id] = g.values[i1] / g.values[i2];
+
+    return id;
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int a = g.add_input(6.0);
+    int b = g.add_input(4.0);
+
+    int res = eager_add_op(g, 2, a, b); // Dynamically executes!
+    println(`Dynamic execution evaluated to ${g.values[res]} immediately on creation.`);
+}

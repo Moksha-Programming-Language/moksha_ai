@@ -1,0 +1,20 @@
+// Bernoulli Distribution describes a single trial with two possible outcomes: 0 or 1.
+// p is the probability of success (outcome 1).
+
+float bernoulli_pmf(int k, float p) {
+    if (k == 1) {
+        return p;
+    } else if (k == 0) {
+        return 1.0 - p;
+    }
+    return 0.0; // Invalid outcome
+}
+
+float p = 0.7; // 70% chance of success
+println(`Probability of success (k=1): ${bernoulli_pmf(1, p)}`);
+println(`Probability of failure (k=0): ${bernoulli_pmf(0, p)}`);
+
+float mean = p;
+float variance = p * (1.0 - p);
+println(`Bernoulli Mean: ${mean}`);
+println(`Bernoulli Variance: ${variance}`);

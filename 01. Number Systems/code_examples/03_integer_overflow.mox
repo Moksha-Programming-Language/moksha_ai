@@ -1,0 +1,13 @@
+// Tests Two's Complement deterministic wraparound
+void test_overflow() {
+    int max_int = 2147483647;
+    int wrapped = max_int + 1;
+
+    unsigned char max_byte = 255;
+    unsigned char byte_wrapped = max_byte + 1;
+
+    println("Int Overflow: " + wrapped);       // Expected: -2147483648
+    println("Byte Overflow: " + byte_wrapped); // Expected: 0
+}
+
+test_overflow();

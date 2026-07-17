@@ -1,0 +1,13 @@
+import { Matrix } from "Matrix"
+
+Matrix A = new Matrix(2, 2);
+A.set(0,0, 1.0); A.set(0,1, 2.0);
+A.set(1,0, 3.0); A.set(1,1, 4.0);
+
+Matrix B = new Matrix(2, 2);
+B.set(0,0, 5.0); B.set(0,1, 6.0);
+B.set(1,0, 7.0); B.set(1,1, 8.0);
+
+Matrix C = A.add(B);
+println(`C[0,0] = ${C.get(0,0)}`);
+println(`C[1,1] = ${C.get(1,1)}`);

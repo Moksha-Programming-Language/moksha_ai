@@ -1,0 +1,23 @@
+// Computes the Probability Density of a value x under a Normal/Gaussian Distribution
+// f(x) = (1 / (sigma * sqrt(2*pi))) * e^(-0.5 * ((x - mu)/sigma)^2)
+float gaussian_pdf(float x, float mean, float std_dev) {
+    if (std_dev <= 0.0) {
+        println("Error: Standard deviation must be strictly positive.");
+        return 0.0;
+    }
+
+    float variance = std_dev * std_dev;
+    float coeff = 1.0 / sqrt(2.0 * PI * variance);
+
+    float diff = x - mean;
+    float exponent = -(diff * diff) / (2.0 * variance);
+
+    return coeff * exp(exponent);
+}
+
+float mu = 0.0;
+float sigma = 1.0; // Standard Normal Distribution
+
+println(`Gaussian PDF at x = 0.0 (mean): ${gaussian_pdf(0.0, mu, sigma)}`);
+println(`Gaussian PDF at x = 1.0 (+1 std dev): ${gaussian_pdf(1.0, mu, sigma)}`);
+println(`Gaussian PDF at x = 3.0 (+3 std dev): ${gaussian_pdf(3.0, mu, sigma)}`);

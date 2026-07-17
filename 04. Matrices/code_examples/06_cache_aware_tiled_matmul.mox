@@ -1,0 +1,12 @@
+import { Matrix } from "Matrix"
+
+// Using a slightly larger matrix to demonstrate the tiling bounds checking
+Matrix A = new Matrix(32, 32);
+Matrix B = new Matrix(32, 32);
+
+A.set(0,0, 2.0); A.set(31,31, 3.0);
+B.set(0,0, 4.0); B.set(31,31, 5.0);
+
+Matrix C = A.multiply_tiled(B);
+println(`Tiled MatMul C[0,0]: ${C.get(0,0)}`);
+println(`Tiled MatMul C[31,31]: ${C.get(31,31)}`);

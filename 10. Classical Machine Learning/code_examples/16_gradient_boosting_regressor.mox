@@ -1,0 +1,25 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Computes pseudo-residuals for MSE loss (which is just the difference)
+public void compute_pseudo_residuals(Vector y_true, Vector current_preds, Vector residuals) {
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        // Derivative of 0.5 * (y - pred)^2 is (y - pred)
+        residuals.data[i] = y_true.data[i] - current_preds.data[i];
+    }
+}
+
+// Applies learning rate shrinkage to the new tree's predictions
+public void apply_shrinkage(Vector current_preds, Vector new_tree_preds, float learning_rate) {
+    for (int i = 0; i < current_preds.size; i = i + 1) {
+        current_preds.data[i] = current_preds.data[i] + (learning_rate * new_tree_preds.data[i]);
+    }
+}
+
+void main() {
+    Vector y = new Vector(2); y.data = [10.0, 20.0];
+    Vector preds = new Vector(2); preds.data = [8.0, 15.0];
+    Vector res = new Vector(2);
+
+    compute_pseudo_residuals(y, preds, res);
+    println(`Residuals to train next tree on: ${res.data[0]}, ${res.data[1]}`);
+}

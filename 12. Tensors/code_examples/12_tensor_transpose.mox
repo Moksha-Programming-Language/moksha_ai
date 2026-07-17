@@ -1,0 +1,30 @@
+import { Tensor } from "./Tensor"
+
+// O(1) Transpose via Stride Swapping
+public Tensor transpose_2d(Tensor orig) {
+    Tensor t = orig.create_view();
+
+    // Swap shapes
+    int temp_s = t.shape[0];
+    t.shape[0] = t.shape[1];
+    t.shape[1] = temp_s;
+
+    // Swap strides
+    int temp_st = t.strides[0];
+    t.strides[0] = t.strides[1];
+    t.strides[1] = temp_st;
+
+    return t;
+}
+
+void main() {
+    int[] shape = [2, 3];
+    Tensor a = new Tensor(2, shape);
+    a.set([0, 1], 9.9);
+
+    Tensor a_T = transpose_2d(a);
+
+    println(`Original shape: (${a.shape[0]}, ${a.shape[1]}), Strides: (${a.strides[0]}, ${a.strides[1]})`);
+    println(`Transposed shape: (${a_T.shape[0]}, ${a_T.shape[1]}), Strides: (${a_T.strides[0]}, ${a_T.strides[1]})`);
+    println(`Element accessed via transposed index [1, 0]: ${a_T.get([1, 0])}`);
+}

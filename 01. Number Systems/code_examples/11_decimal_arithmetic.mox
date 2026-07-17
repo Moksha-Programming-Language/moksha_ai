@@ -1,0 +1,17 @@
+// Tests exact base-10 arithmetic without floating point errors
+void test_decimals() {
+    decimal<5, 2> price = 19.99d;
+    decimal<5, 2> tax = 1.50d;
+
+    decimal<6, 2> total = price + tax;
+    decimal<6, 2> diff = price - tax;
+
+    println("Exact Total: " + total);
+    println("Exact Diff: " + diff);
+
+    if (0.1d + 0.2d == 0.3d) {
+        println("Decimals avoid IEEE-754 0.300000004 errors!");
+    }
+}
+
+test_decimals();

@@ -1,0 +1,15 @@
+import { Vector } from "Vector"
+
+Vector a = new Vector(2); a.data = [2.0, 1.0];
+Vector b = new Vector(2); b.data = [1.0, 0.0];
+// proj = (a.dot(b) / b.mag^2) * b
+float denom = b.dot(b);
+
+if (is_close(denom, 0.0, 1e-6)) {
+    println("Cannot project onto a zero vector.");
+}
+else {
+    float scalar = a.dot(b) / denom;
+    Vector proj = b.multiply(scalar);
+    println(`Projection: ${proj.data[0]}, ${proj.data[1]}`);
+}

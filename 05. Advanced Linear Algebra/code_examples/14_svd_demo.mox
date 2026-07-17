@@ -1,0 +1,41 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Computes the Truncated SVD (Dominant Singular Triplet) of a Matrix using Power Iteration.
+// This iterative approach is widely used in Machine Learning (e.g., LSA, Word2Vec)
+// to find the top principal components without computing the full SVD.
+
+Matrix A = new Matrix(2, 3);
+A.set(0,0, 3.0); A.set(0,1, 1.0); A.set(0,2, 1.0);
+A.set(1,0, -1.0); A.set(1,1, 3.0); A.set(1,2, 1.0);
+
+println("Computing SVD via Power Iteration...");
+
+// 1. Form the covariance matrix A^T * A
+Matrix AT = A.transpose();
+Matrix ATA = AT.multiply(A); // 3x3 matrix
+
+// 2. Power Iteration to find the dominant right singular vector (v1)
+Vector v1 = new Vector(3);
+v1.data[0] = 1.0; v1.data[1] = 1.0; v1.data[2] = 1.0;
+v1 = v1.normalize();
+
+int iterations = 20;
+for (int i = 0; i < iterations; i = i + 1) {
+    v1 = ATA.multiply_vector(v1).normalize();
+}
+
+// 3. Compute the dominant singular value: sigma_1 = || A * v1 ||
+Vector Av1 = A.multiply_vector(v1);
+float s1 = Av1.magnitude();
+
+// 4. Compute the dominant left singular vector: u1 = (A * v1) / sigma_1
+Vector u1 = Av1.multiply(1.0 / s1);
+
+println(`Top Singular Value (sigma_1): ${s1}`);
+println(`Top Right Singular Vector (v_1): [${v1.data[0]}, ${v1.data[1]}, ${v1.data[2]}]`);
+println(`Top Left Singular Vector (u_1): [${u1.data[0]}, ${u1.data[1]}]`);
+
+// To find the next singular triplet, you would "deflate" the matrix A:
+// A_new = A - (sigma_1 * outer_product(u1, v1))
+// and repeat the process on A_new.

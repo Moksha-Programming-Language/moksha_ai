@@ -1,0 +1,15 @@
+import { Vector } from "Vector"
+
+// Stack-allocated fixed-size array (value type semantics)
+float[4] stack_vec = [1.0, 2.0, 3.0, 4.0];
+println(`Stack Vector[0]: ${stack_vec[0]}`);
+
+// Heap-allocated dynamic array / slice
+float[] heap_vec = [1.0, 2.0, 3.0, 4.0];
+println(`Heap Vector[0]: ${heap_vec[0]}`);
+
+// Heap-allocated Reference Type Vector
+// Note: 'ref class' in Moksha forces heap allocation, unlike value-type 'class'
+Vector ref_vec = new Vector(4);
+ref_vec.data = [1.0, 2.0, 3.0, 4.0];
+println(`Ref Class Vector size: ${ref_vec.size}`);

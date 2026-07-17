@@ -1,0 +1,17 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Mean Squared Error
+public float compute_mse(Vector y_true, Vector y_pred) {
+    float sum_sq = 0.0;
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        float diff = y_true.data[i] - y_pred.data[i];
+        sum_sq = sum_sq + (diff * diff);
+    }
+    return sum_sq / cast<float>(y_true.size);
+}
+
+void main() {
+    Vector y = new Vector(3); y.data = [3.0, -0.5, 2.0];
+    Vector p = new Vector(3); p.data = [2.5,  0.0, 2.0];
+    println(`MSE: ${compute_mse(y, p)}`);
+}

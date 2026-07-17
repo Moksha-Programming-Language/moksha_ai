@@ -1,0 +1,50 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Kahn's Algorithm. Sorts nodes such that inputs are evaluated before outputs.
+public int topo_sort(CompGraph g, Vector sorted_out) {
+    Vector in_degree = new Vector(g.size); // Number of inputs this node needs
+
+    for (int i = 0; i < g.size; i = i + 1) {
+        if (g.in1[i] != -1) in_degree.data[i] = in_degree.data[i] + 1.0;
+        if (g.in2[i] != -1) in_degree.data[i] = in_degree.data[i] + 1.0;
+    }
+
+    Vector queue = new Vector(g.size);
+    int head = 0; int tail = 0;
+
+    for (int i = 0; i < g.size; i = i + 1) {
+        if (in_degree.data[i] == 0.0) {
+            queue.data[tail] = cast<float>(i); tail = tail + 1;
+        }
+    }
+
+    int sorted_count = 0;
+    while (head < tail) {
+        int u = cast<int>(queue.data[head]); head = head + 1;
+        sorted_out.data[sorted_count] = cast<float>(u);
+        sorted_count = sorted_count + 1;
+
+        for (int v = 0; v < g.size; v = v + 1) {
+            if (g.in1[v] == u || g.in2[v] == u) {
+                in_degree.data[v] = in_degree.data[v] - 1.0;
+                if (in_degree.data[v] == 0.0) {
+                    queue.data[tail] = cast<float>(v); tail = tail + 1;
+                }
+            }
+        }
+    }
+    return sorted_count;
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int a = g.add_op(2, 1, 2); // Dependent added first!
+    int x = g.add_input(5.0);
+    int y = g.add_input(3.0);
+
+    Vector sorted = new Vector(g.size);
+    topo_sort(g, sorted);
+
+    println(`Topological Order: [${sorted.data[0]}, ${sorted.data[1]}, ${sorted.data[2]}]`);
+}

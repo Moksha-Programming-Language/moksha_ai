@@ -1,0 +1,36 @@
+void main() {
+    println("--- Transformer Feed-Forward Network ---");
+    int D_MODEL = 2;
+    int D_FF = 4; // Expanded hidden dimension
+
+    float[] X = [1.0, -1.0];
+
+    // W1: Projects up (2 -> 4)
+    float[] W1 = [1.0, 0.5, -1.0, 2.0,  0.0, 1.0, -2.0, -1.0];
+    // W2: Projects down (4 -> 2)
+    float[] W2 = [1.0, 0.0,  -1.0, 1.0,  0.5, 0.5,  1.0, -1.0];
+
+    float[] hidden = [0.0, 0.0, 0.0, 0.0];
+
+    // 1. Up-projection & Activation (ReLU)
+    for (int h = 0; h < D_FF; h = h + 1) {
+        float sum = 0.0;
+        for (int d = 0; d < D_MODEL; d = d + 1) {
+            sum = sum + (X[d] * W1[(d * D_FF) + h]);
+        }
+        if (sum > 0.0) hidden[h] = sum; // ReLU
+        else hidden[h] = 0.0;
+    }
+
+    // 2. Down-projection
+    float[] ot = [0.0, 0.0];
+    for (int d = 0; d < D_MODEL; d = d + 1) {
+        float sum = 0.0;
+        for (int h = 0; h < D_FF; h = h + 1) {
+            sum = sum + (hidden[h] * W2[(h * D_MODEL) + d]);
+        }
+        ot[d] = sum;
+    }
+
+    println("FFN otput: [" + string(ot[0]) + ", " + string(ot[1]) + "]");
+}

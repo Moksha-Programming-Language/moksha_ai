@@ -1,0 +1,28 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Calculates [TP, FP, FN, TN]
+public void compute_confusion_matrix(Vector y_true, Vector y_pred, Vector counts) {
+    float tp = 0.0; float fp = 0.0; float fn = 0.0; float tn = 0.0;
+
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        float t = y_true.data[i];
+        float p = y_pred.data[i];
+
+        if (t == 1.0 && p == 1.0) tp = tp + 1.0;
+        else if (t == 0.0 && p == 1.0) fp = fp + 1.0;
+        else if (t == 1.0 && p == 0.0) fn = fn + 1.0;
+        else if (t == 0.0 && p == 0.0) tn = tn + 1.0;
+    }
+
+    counts.data[0] = tp; counts.data[1] = fp;
+    counts.data[2] = fn; counts.data[3] = tn;
+}
+
+void main() {
+    Vector y = new Vector(5); y.data = [1.0, 0.0, 1.0, 1.0, 0.0];
+    Vector p = new Vector(5); p.data = [1.0, 0.0, 0.0, 1.0, 1.0];
+
+    Vector conf = new Vector(4);
+    compute_confusion_matrix(y, p, conf);
+    println(`TP:${conf.data[0]}, FP:${conf.data[1]}, FN:${conf.data[2]}, TN:${conf.data[3]}`);
+}

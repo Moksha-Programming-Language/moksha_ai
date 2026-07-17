@@ -1,0 +1,38 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void softmax(Vector logits, Vector probs) {
+    float max_val = logits.data[0];
+    for (int i = 1; i < logits.size; i = i + 1) {
+        if (logits.data[i] > max_val) max_val = logits.data[i];
+    }
+    float sum_exp = 0.0;
+    for (int i = 0; i < logits.size; i = i + 1) {
+        probs.data[i] = exp(logits.data[i] - max_val);
+        sum_exp = sum_exp + probs.data[i];
+    }
+    for (int i = 0; i < logits.size; i = i + 1) {
+        probs.data[i] = probs.data[i] / sum_exp;
+    }
+}
+
+void main() {
+    // Current state of Decoder trying to translate a word
+    Vector dec_state = new Vector(2); dec_state.data = [1.0, 0.5];
+
+    // All 3 hidden states produced by the Encoder for the English sentence
+    Vector enc1 = new Vector(2); enc1.data = [0.1, 0.1];
+    Vector enc2 = new Vector(2); enc2.data = [1.0, 0.6]; // Highly related!
+    Vector enc3 = new Vector(2); enc3.data = [0.0, -1.0];
+
+    // Calculate alignment scores (Dot Product)
+    Vector scores = new Vector(3);
+    scores.data[0] = dec_state.dot(enc1);
+    scores.data[1] = dec_state.dot(enc2);
+    scores.data[2] = dec_state.dot(enc3);
+
+    Vector attn_weights = new Vector(3);
+    softmax(scores, attn_weights);
+
+    println(`Attention Weights: [${attn_weights.data[0]}, ${attn_weights.data[1]}, ${attn_weights.data[2]}]`);
+    println("Decoder is focusing heavily on Word 2!");
+}

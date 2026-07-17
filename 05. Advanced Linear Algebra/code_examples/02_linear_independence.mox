@@ -1,0 +1,19 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// We can check if two 2D vectors are linearly independent by
+// forming a matrix with them and checking the determinant.
+Matrix A = new Matrix(2, 2);
+
+// Vector 1: (2, 4)
+A.set(0, 0, 2.0); A.set(1, 0, 4.0);
+
+// Vector 2: (1, 2) -- This is exactly half of Vector 1! (Linearly dependent)
+A.set(0, 1, 1.0); A.set(1, 1, 2.0);
+
+float det = A.determinant2x2();
+
+if (det == 0.0) {
+    println("Determinant is 0. The vectors are Linearly Dependent.");
+} else {
+    println("Determinant is non-zero. The vectors are Linearly Independent.");
+}

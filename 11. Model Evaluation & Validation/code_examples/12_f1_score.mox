@@ -1,0 +1,8 @@
+public float compute_f1(float precision, float recall) {
+    if (precision + recall == 0.0) return 0.0;
+    return 2.0 * ((precision * recall) / (precision + recall));
+}
+
+float p = 0.666666;
+float r = 0.666666;
+println(`F1 Score: ${compute_f1(p, r)}`);

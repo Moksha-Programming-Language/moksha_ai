@@ -1,0 +1,36 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+bool detect_cycle(CompGraph g, int u, Vector state) {
+    state.data[u] = 1.0; // 1 = visiting
+
+    int v1 = g.in1[u];
+    if (v1 != -1) {
+        if (state.data[v1] == 1.0) return true;
+        if (state.data[v1] == 0.0 && detect_cycle(g, v1, state)) return true;
+    }
+
+    int v2 = g.in2[u];
+    if (v2 != -1) {
+        if (state.data[v2] == 1.0) return true;
+        if (state.data[v2] == 0.0 && detect_cycle(g, v2, state)) return true;
+    }
+
+    state.data[u] = 2.0; // 2 = visited
+    return false;
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(2.0);
+    int a = g.add_op(2, x, -1);
+
+    // Intentionally create a cycle: a depends on b, b depends on a
+    int b = g.add_op(2, a, -1);
+    g.in2[a] = b; // Corrupt the DAG!
+
+    Vector state = new Vector(g.size); // Initializes to 0
+    bool has_cycle = detect_cycle(g, b, state);
+
+    println(`Does the graph contain a cycle? ${has_cycle}`);
+}

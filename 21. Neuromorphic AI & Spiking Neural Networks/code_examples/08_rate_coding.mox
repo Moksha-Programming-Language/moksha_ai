@@ -1,0 +1,16 @@
+void main() {
+    println("--- Rate Coding Verification ---");
+
+    // Intensity corresponds to spike count frequency density over a window
+    int[] channel_spikes = [1, 0, 1, 1, 0, 1, 0, 1, 1, 1];
+    int window_size = 10;
+
+    int total_spikes = 0;
+    for (int t = 0; t < window_size; t = t + 1) {
+        total_spikes = total_spikes + channel_spikes[t];
+    }
+
+    float firing_rate = cast<float>(total_spikes) / cast<float>(window_size);
+    println("Spike count inside window: " + string(total_spikes) + "/" + string(window_size));
+    println("Decoded continuous stimulus intensity: " + string(firing_rate * 100.0) + "%");
+}

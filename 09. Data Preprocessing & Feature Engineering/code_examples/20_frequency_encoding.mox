@@ -1,0 +1,14 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float frequency_encode(Vector cats, float target_category) {
+    int count = 0;
+    for (int i = 0; i < cats.size; i = i + 1) {
+        if (cats.data[i] == target_category) count = count + 1;
+    }
+    return cast<float>(count) / cast<float>(cats.size);
+}
+
+void main() {
+    Vector cats = new Vector(4); cats.data = [1.0, 1.0, 1.0, 2.0];
+    println(`Freq Encoding for cat 1.0: ${frequency_encode(cats, 1.0)}`);
+}

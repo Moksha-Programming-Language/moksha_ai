@@ -1,0 +1,16 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float mse_loss(Vector y_true, Vector y_pred) {
+    float sum_sq = 0.0;
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        float diff = y_true.data[i] - y_pred.data[i];
+        sum_sq = sum_sq + (diff * diff);
+    }
+    return sum_sq / cast<float>(y_true.size);
+}
+
+void main() {
+    Vector y = new Vector(3); y.data = [1.0, 2.0, 3.0];
+    Vector p = new Vector(3); p.data = [1.1, 1.9, 3.2];
+    println(`MSE Loss: ${mse_loss(y, p)}`);
+}

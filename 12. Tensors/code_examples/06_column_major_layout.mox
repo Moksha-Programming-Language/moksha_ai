@@ -1,0 +1,12 @@
+import { Tensor } from "./Tensor"
+
+int[] shape = [3, 3];
+Tensor t = new Tensor(2, shape);
+
+// Manually override strides to create Column-Major layout (Fortran-Contiguous)
+t.strides[0] = 1;         // Moving down a row takes 1 step
+t.strides[1] = t.shape[0]; // Moving across a column skips the whole row
+
+println("Column-Major Layout (F-Contiguous):");
+println("Items in the same column are adjacent in memory. Stride[0] == 1.");
+println(`Strides: (${t.strides[0]}, ${t.strides[1]})`);

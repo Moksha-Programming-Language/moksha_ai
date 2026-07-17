@@ -1,0 +1,31 @@
+// Removes HTML tags (e.g., "<b>hello</b>" -> "hello")
+public void clean_html(char[] inpt, int in_len, char[] output, int[] out_len) {
+    bool in_tag = false;
+    int write_idx = 0;
+
+    for (int i = 0; i < in_len; i = i + 1) {
+        if (inpt[i] == '<') {
+            in_tag = true;
+        } else if (inpt[i] == '>') {
+            in_tag = false;
+        } else if (in_tag == false) {
+            output[write_idx] = inpt[i];
+            write_idx = write_idx + 1;
+        }
+    }
+    out_len[0] = write_idx;
+}
+
+void main() {
+    // Length is 9 characters + 1 null terminator = 10
+    char[10] text = "<b>Hi</b>";
+
+    char[] cleaned = []; resize(cleaned, 10);
+    int[] final_len = []; resize(final_len, 1);
+
+    clean_html(text, 9, cleaned, final_len);
+
+    println(`Original Length: 9`);
+    println(`Cleaned Length: ${final_len[0]}`);
+    println(`Cleaned Text: ${cleaned[0]}${cleaned[1]}`); // Expected: Hi
+}

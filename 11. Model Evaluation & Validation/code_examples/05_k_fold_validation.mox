@@ -1,0 +1,28 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Computes the start and end row indices for the test set of a specific fold
+public void get_kfold_indices(int total_samples, int k, int current_fold, Vector bounds) {
+    int fold_size = total_samples / k;
+    int start_idx = current_fold * fold_size;
+    int end_idx = start_idx + fold_size;
+
+    // Handle remainder for the last fold
+    if (current_fold == k - 1) {
+        end_idx = total_samples;
+    }
+
+    bounds.data[0] = cast<float>(start_idx);
+    bounds.data[1] = cast<float>(end_idx);
+}
+
+void main() {
+    Vector bounds = new Vector(2);
+    int total = 105;
+    int k = 5;
+
+    println("K-Fold Splits:");
+    for (int i = 0; i < k; i = i + 1) {
+        get_kfold_indices(total, k, i, bounds);
+        println(`Fold ${i}: Test Indices [${bounds.data[0]}, ${bounds.data[1]})`);
+    }
+}

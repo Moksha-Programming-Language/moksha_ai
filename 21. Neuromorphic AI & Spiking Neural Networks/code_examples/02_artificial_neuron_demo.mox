@@ -1,0 +1,22 @@
+void main() {
+    println("--- Artificial Rate-Based Neuron (ANN) ---");
+
+    // Continuous activation model (ReLU/Sigmoid style)
+    float[] inputs = [0.5, 0.8, 1.2];
+    float[] weights = [1.5, -0.4, 0.5];
+    float bias = -0.2;
+
+    float net_input = bias;
+    for (int i = 0; i < 3; i = i + 1) {
+        net_input = net_input + (inputs[i] * weights[i]);
+    }
+
+    // Continuous ReLU activation function
+    float activation = 0.0;
+    if (net_input > 0.0) {
+        activation = net_input;
+    }
+
+    println("Net Input Value: " + string(net_input));
+    println("Continuous Activation Out: " + string(activation) + " (Constant stream value)");
+}

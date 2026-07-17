@@ -1,0 +1,28 @@
+import { CompGraph } from "./CompGraph"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+void dfs(CompGraph g, int u, Vector visited) {
+    if (u == -1 || visited.data[u] == 1.0) return;
+    visited.data[u] = 1.0;
+
+    println(`DFS visiting Node ${u} (Op: ${g.op_types[u]})`);
+
+    // Traverse forward dependencies (who depends on me)
+    for (int v = 0; v < g.size; v = v + 1) {
+        if (g.in1[v] == u || g.in2[v] == u) {
+            dfs(g, v, visited);
+        }
+    }
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(1.0);
+    int y = g.add_input(2.0);
+    int a = g.add_op(2, x, y);
+    int b = g.add_op(4, a, x);
+
+    Vector visited = new Vector(g.size);
+    println("Forward DFS Traversal from Input X:");
+    dfs(g, x, visited);
+}

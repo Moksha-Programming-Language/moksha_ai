@@ -1,0 +1,46 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+// Wrapping the Autograd engine into a clean, reusable structural pass
+public void perform_training_step(AutogradGraph engine, int w_id, int x_id, float target, float lr) {
+    // 1. Forward Pass
+    // We recreate the operation graph for the current pass
+    int pred = engine.add_op(4, w_id, x_id);         // pred = w * x
+    int t_id = engine.add_const(target);            // target constant node
+    int diff = engine.add_op(3, pred, t_id);         // diff = pred - target
+    int loss = engine.add_op(4, diff, diff);         // loss = diff^2 (MSE)
+
+    // 2. Backward Pass (Compute Gradients)
+    engine.zero_grad();
+    engine.backward(loss);
+
+    // 3. Optimize (Gradient Descent)
+    // Update weight based on computed gradient
+    engine.values[w_id] = engine.values[w_id] - (lr * engine.grads[w_id]);
+
+    println(`Loss: ${engine.values[loss]} | New Weight: ${engine.values[w_id]}`);
+}
+
+void main() {
+    // Initialize graph with enough nodes for training iterations
+    // Each training step adds 4 operation nodes
+    AutogradGraph engine = new AutogradGraph(500);
+
+    // Initial State:
+    // We want to solve for w in: w * x = target
+    // Let x = 3.0, target = 12.0. Optimal w should be 4.0.
+    int w = engine.add_input(1.0, true);  // Start weight at 1.0
+    int x = engine.add_input(3.0, false); // Feature input
+    float target = 12.0;
+    float learning_rate = 0.05;
+
+    println("--- Starting Training ---");
+
+    // Training loop
+    for (int epoch = 0; epoch < 10; epoch = epoch + 1) {
+        println(`Epoch ${epoch}:`);
+        perform_training_step(engine, w, x, target, learning_rate);
+    }
+
+    println("--- Training Complete ---");
+    println(`Final Learned Weight: ${engine.values[w]} (Target: 4.0)`);
+}

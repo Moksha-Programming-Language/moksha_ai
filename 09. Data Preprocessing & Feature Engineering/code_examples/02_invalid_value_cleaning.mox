@@ -1,0 +1,17 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Replaces extreme outliers or corrupted values with a sentinel 'missing' value (-999.0)
+public void clean_invalid_values(Vector arr, float valid_min, float valid_max) {
+    for (int i = 0; i < arr.size; i = i + 1) {
+        if (arr.data[i] < valid_min || arr.data[i] > valid_max) {
+            arr.data[i] = -999.0;
+        }
+    }
+}
+
+void main() {
+    Vector data = new Vector(4);
+    data.data = [15.0, 15000.0, 22.0, -50.0];
+    clean_invalid_values(data, 0.0, 100.0);
+    println(`Cleaned data: [${data.data[0]}, ${data.data[1]}, ${data.data[2]}, ${data.data[3]}]`);
+}

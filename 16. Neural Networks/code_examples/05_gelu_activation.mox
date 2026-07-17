@@ -1,0 +1,24 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Approximate GELU: 0.5 * x * (1 + tanh(sqrt(2/PI) * (x + 0.044715 * x^3)))
+public void gelu(Vector x, Vector ot) {
+    float sqrt_2_over_pi = sqrt(2.0 / PI);
+    for (int i = 0; i < x.size; i = i + 1) {
+        float val = x.data[i];
+        float cube = val * val * val;
+        float inner = sqrt_2_over_pi * (val + 0.044715 * cube);
+
+        // tanh(x) = (exp(2x) - 1) / (exp(2x) + 1)
+        float e2x = exp(2.0 * inner);
+        float tanh_val = (e2x - 1.0) / (e2x + 1.0);
+
+        ot.data[i] = 0.5 * val * (1.0 + tanh_val);
+    }
+}
+
+void main() {
+    Vector x = new Vector(4); x.data = [-3.0, -1.0, 0.0, 1.0];
+    Vector y = new Vector(4);
+    gelu(x, y);
+    println(`GELU: [${y.data[0]}, ${y.data[1]}, ${y.data[2]}, ${y.data[3]}]`);
+}

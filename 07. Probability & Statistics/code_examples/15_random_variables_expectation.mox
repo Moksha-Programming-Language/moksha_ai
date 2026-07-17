@@ -1,0 +1,58 @@
+// A fair six-sided die.
+float[] values = [1, 2, 3, 4, 5, 6];
+float[] probabilities = [
+    1.0 / 6.0,
+    1.0 / 6.0,
+    1.0 / 6.0,
+    1.0 / 6.0,
+    1.0 / 6.0,
+    1.0 / 6.0
+];
+
+int N = 6;
+
+// Expected Value:
+// E[X] = Σ x_i * P(x_i)
+
+float expected_value(float[] values,
+                     float[] probabilities,
+                     int len) {
+    float expectation = 0.0;
+
+    for (int i = 0; i < len; i = i + 1) {
+        expectation =
+            expectation +
+            (values[i] * probabilities[i]);
+    }
+
+    return expectation;
+}
+
+// Variance:
+// Var(X) = E[(X - μ)^2]
+
+float variance(float[] values,
+               float[] probabilities,
+               int len,
+               float mean) {
+    float var = 0.0;
+
+    for (int i = 0; i < len; i = i + 1) {
+        float diff = values[i] - mean;
+        var = var +
+              (diff * diff * probabilities[i]);
+    }
+
+    return var;
+}
+
+float mean =
+    expected_value(values, probabilities, N);
+
+float var =
+    variance(values, probabilities, N, mean);
+
+println("Fair Six-Sided Die");
+println(`Expected Value E[X]: ${mean}`);
+println(`Variance Var(X): ${var}`);
+println(`Standard Deviation: ${sqrt(var)}`);

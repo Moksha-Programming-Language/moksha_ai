@@ -1,0 +1,9 @@
+import { Matrix } from "Matrix"
+
+// Demonstrating Row-Major 1D underlying memory layout
+Matrix mat = new Matrix(3, 3);
+mat.set(1, 2, 99.9);
+
+println(`Matrix size: ${mat.rows}x${mat.cols}`);
+println(`Total elements in 1D array: ${mat.rows * mat.cols}`);
+println(`Value at (1, 2): ${mat.get(1, 2)}`);

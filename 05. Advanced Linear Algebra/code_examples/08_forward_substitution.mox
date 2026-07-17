@@ -1,0 +1,24 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Solving L * y = b  (Where L is a lower triangular matrix from LU decomp)
+Matrix L = Matrix.identity(3);
+L.set(1,0, -0.5);
+L.set(2,0, 0.75); L.set(2,1, -2.0714);
+
+Vector b = new Vector(3);
+b.data[0] = 5.0; b.data[1] = -2.0; b.data[2] = 4.0;
+
+Vector y = new Vector(3);
+int n = 3;
+
+// Forward substitution loop
+for (int i = 0; i < n; i = i + 1) {
+    float sum = 0.0;
+    for (int j = 0; j < i; j = j + 1) {
+        sum = sum + (L.get(i, j) * y.data[j]);
+    }
+    y.data[i] = (b.data[i] - sum) / L.get(i, i);
+}
+
+println(`Forward Substitution Result y: [${y.data[0]}, ${y.data[1]}, ${y.data[2]}]`);

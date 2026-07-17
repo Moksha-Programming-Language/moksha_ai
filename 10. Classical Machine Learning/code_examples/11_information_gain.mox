@@ -1,0 +1,33 @@
+public float calculate_entropy(float p_pos, float p_neg) {
+    float entropy = 0.0;
+    if (p_pos > 0.0) entropy = entropy - (p_pos * log(p_pos) / log(2.0));
+    if (p_neg > 0.0) entropy = entropy - (p_neg * log(p_neg) / log(2.0));
+    return entropy;
+}
+
+public float information_gain(float parent_pos, float parent_neg,
+                              float left_pos, float left_neg,
+                              float right_pos, float right_neg) {
+    float parent_total = parent_pos + parent_neg;
+    float parent_ent = calculate_entropy(parent_pos/parent_total, parent_neg/parent_total);
+
+    float left_total = left_pos + left_neg;
+    float right_total = right_pos + right_neg;
+
+    float left_ent = 0.0;
+    if (left_total > 0.0) left_ent = calculate_entropy(left_pos/left_total, left_neg/left_total);
+
+    float right_ent = 0.0;
+    if (right_total > 0.0) right_ent = calculate_entropy(right_pos/right_total, right_neg/right_total);
+
+    float weighted_child_ent = ((left_total/parent_total) * left_ent) + ((right_total/parent_total) * right_ent);
+
+    return parent_ent - weighted_child_ent;
+}
+
+void main() {
+    // Parent node: 10 yes, 10 no
+    // Left child: 9 yes, 1 no. Right child: 1 yes, 9 no. (Very good split)
+    float gain = information_gain(10.0, 10.0, 9.0, 1.0, 1.0, 9.0);
+    println(`Information Gain: ${gain}`);
+}

@@ -1,0 +1,21 @@
+async void main() {
+    println("--- Simulating Warp Divergence ---");
+    int WARP_SIZE = 32;
+    int active_true_branch = 0;
+    int active_false_branch = 0;
+
+    for (int thread_idx = 0; thread_idx < WARP_SIZE; thread_idx = thread_idx + 1) {
+        if (thread_idx % 2 == 0) {
+            active_true_branch = active_true_branch + 1;
+            await yield(); // Simulating compute time
+        } else {
+            active_false_branch = active_false_branch + 1;
+            await yield(); // Simulating compute time
+        }
+    }
+
+    println("Threads executing IF branch: " + string(active_true_branch) + "/32");
+    println("Threads executing ELSE branch: " + string(active_false_branch) + "/32");
+    println("Because GPUs execute in lockstep, the hardware must execute BOTH branches sequentially.");
+    println("This warp runs at exactly 50% efficiency!");
+}

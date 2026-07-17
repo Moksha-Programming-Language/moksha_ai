@@ -1,0 +1,6 @@
+import { Vector } from "Vector"
+
+Vector a = new Vector(3); a.data = [1.0, 0.0, 0.0];
+Vector b = new Vector(3); b.data = [0.0, 1.0, 0.0];
+Vector cp = a.cross(b);
+println(`Cross Product: ${cp.data[0]}, ${cp.data[1]}, ${cp.data[2]}`);

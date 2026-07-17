@@ -1,0 +1,17 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float euclidean_distance(Vector a, Vector b) {
+    if (a.size != b.size) return 0.0;
+    float sum_sq = 0.0;
+    for (int i = 0; i < a.size; i = i + 1) {
+        float diff = a.data[i] - b.data[i];
+        sum_sq = sum_sq + (diff * diff);
+    }
+    return sqrt(sum_sq);
+}
+
+void main() {
+    Vector a = new Vector(2); a.data[0] = 0.0; a.data[1] = 0.0;
+    Vector b = new Vector(2); b.data[0] = 3.0; b.data[1] = 4.0;
+    println(`Euclidean Distance: ${euclidean_distance(a, b)}`); // Expect 5.0
+}

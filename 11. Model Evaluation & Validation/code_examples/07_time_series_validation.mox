@@ -1,0 +1,28 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Generates expanding window bounds for Time Series Cross Validation
+public void get_timeseries_split(int total_samples, int initial_train_size, int step_size, int fold, Vector bounds) {
+    int train_start = 0;
+    int train_end = initial_train_size + (fold * step_size);
+    int test_start = train_end;
+    int test_end = test_start + step_size;
+
+    if (test_end > total_samples) test_end = total_samples;
+
+    bounds.data[0] = cast<float>(train_start);
+    bounds.data[1] = cast<float>(train_end);
+    bounds.data[2] = cast<float>(test_start);
+    bounds.data[3] = cast<float>(test_end);
+}
+
+void main() {
+    Vector b = new Vector(4);
+    int total = 100;
+    int init_train = 50;
+    int step = 10;
+
+    for (int i = 0; i < 3; i = i + 1) {
+        get_timeseries_split(total, init_train, step, i, b);
+        println(`Fold ${i} -> Train: [${b.data[0]}, ${b.data[1]}), Test: [${b.data[2]}, ${b.data[3]})`);
+    }
+}

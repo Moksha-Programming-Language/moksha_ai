@@ -1,0 +1,31 @@
+// Guaranteed root-finding algorithm. f(x) = (x^2) - 4.0, Roots at 2 and -2.
+float f_quadratic(float x) {
+    return (x * x) - 4.0;
+}
+
+public float bisection_root(float a, float b, float tol, int max_iter) {
+    float fa = f_quadratic(a);
+    float fb = f_quadratic(b);
+    if ((fa * fb) >= 0.0) return 0.0; // Invalid bracket
+
+    float c = a;
+    for (int i = 0; i < max_iter; i = i + 1) {
+        c = (a + b) / 2.0;
+        float fc = f_quadratic(c);
+
+        float diff = b - a;
+        if (diff < 0.0) diff = -diff;
+        if (diff / 2.0 < tol) return c;
+
+        if ((fc * fa) < 0.0) {
+            b = c;
+            fb = fc;
+        } else {
+            a = c;
+            fa = fc;
+        }
+    }
+    return c;
+}
+
+println(`Root of x^2 - 4: ${bisection_root(1.0, 3.0, 1e-6, 100)}`);

@@ -1,0 +1,20 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Calculates the start and end row indices for the test set of a specific fold
+public void get_fold_indices(int total_samples, int k, int current_fold, Vector bounds) {
+    int fold_size = total_samples / k;
+    int start_idx = current_fold * fold_size;
+    int end_idx = start_idx + fold_size;
+
+    // Handle remainder for the last fold
+    if (current_fold == k - 1) end_idx = total_samples;
+
+    bounds.data[0] = cast<float>(start_idx);
+    bounds.data[1] = cast<float>(end_idx);
+}
+
+void main() {
+    Vector b = new Vector(2);
+    get_fold_indices(100, 5, 4, b); // 5 folds, asking for the last fold (index 4)
+    println(`Fold 4 Test Indices: ${b.data[0]} to ${b.data[1]}`);
+}

@@ -1,0 +1,18 @@
+// A simple non-linear function: f(x) = x^3 + 2x^2
+float f(float x) {
+    return (x * x * x) + (2.0 * x * x);
+}
+
+// Numerical differentiation using the central difference method
+// f'(x) approx = (f(x + h) - f(x - h)) / (2h)
+float compute_derivative(float x) {
+    float h = 1e-4; // A small step size
+    return (f(x + h) - f(x - h)) / (2.0 * h);
+}
+
+float x_val = 2.0;
+float analytical_deriv = (3.0 * x_val * x_val) + (4.0 * x_val); // 3x^2 + 4x = 20.0
+float numerical_deriv = compute_derivative(x_val);
+
+println(`Analytical Derivative at x=2: ${analytical_deriv}`);
+println(`Numerical Derivative at x=2:  ${numerical_deriv}`);

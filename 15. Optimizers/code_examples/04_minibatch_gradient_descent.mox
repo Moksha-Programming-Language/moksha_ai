@@ -1,0 +1,26 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+int dataset_size = 4;
+Vector x = new Vector(dataset_size); x.data = [1.0, 2.0, 3.0, 4.0];
+Vector y = new Vector(dataset_size); y.data = [2.0, 4.0, 6.0, 8.0];
+
+float w = 0.0;
+float lr = 0.05;
+int batch_size = 2; // Mini-batch
+
+for (int i = 0; i < dataset_size; i = i + batch_size) {
+    float batch_grad_sum = 0.0;
+    int items_in_batch = 0;
+
+    // Process a chunk of the data
+    for (int j = i; j < i + batch_size; j = j + 1) {
+        float pred = w * x.data[j];
+        float error = pred - y.data[j];
+        batch_grad_sum = batch_grad_sum + (2.0 * error * x.data[j]);
+        items_in_batch = items_in_batch + 1;
+    }
+
+    float avg_grad = batch_grad_sum / cast<float>(items_in_batch);
+    w = w - (lr * avg_grad);
+    println(`Mini-batch end | Weight: ${w}`);
+}

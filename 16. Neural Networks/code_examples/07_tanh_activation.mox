@@ -1,0 +1,15 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void tanh_activation(Vector x, Vector ot) {
+    for (int i = 0; i < x.size; i = i + 1) {
+        float e2x = exp(2.0 * x.data[i]);
+        ot.data[i] = (e2x - 1.0) / (e2x + 1.0);
+    }
+}
+
+void main() {
+    Vector x = new Vector(4); x.data = [-5.0, -1.0, 0.0, 5.0];
+    Vector y = new Vector(4);
+    tanh_activation(x, y);
+    println(`Tanh: [${y.data[0]}, ${y.data[1]}, ${y.data[2]}, ${y.data[3]}]`);
+}

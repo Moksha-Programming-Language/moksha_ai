@@ -1,0 +1,29 @@
+float calculate_stdp_delta(int t_pre, int t_post) {
+    int delta_t = t_post - t_pre;
+    float alpha_plus = 0.1;
+    float alpha_minus = 0.12;
+    float tau = 10.0;
+
+    if (delta_t > 0) {
+        // Causal window: Long-term Potentiation (LTP)
+        return alpha_plus * exp(cast<float>(-delta_t) / tau);
+    }
+    // Acausal window: Long-term Depression (LTD)
+    return -alpha_minus * exp(cast<float>(delta_t) / tau);
+}
+
+void main() {
+    println("--- Spike-Timing-Dependent Plasticity (STDP) ---");
+
+    float weight = 0.5;
+
+    // Scenario 1: Pre fires 5ms before Post (Causal correlation)
+    float delta_w1 = calculate_stdp_delta(10, 15);
+    weight = weight + delta_w1;
+    println("Scenario 1 (LTP) | Delta W: " + string(delta_w1) + " | New Weight: " + string(weight));
+
+    // Scenario 2: Pre fires 8ms after Post (Acausal anti-correlation)
+    float delta_w2 = calculate_stdp_delta(20, 12);
+    weight = weight + delta_w2;
+    println("Scenario 2 (LTD) | Delta W: " + string(delta_w2) + " | New Weight: " + string(weight));
+}

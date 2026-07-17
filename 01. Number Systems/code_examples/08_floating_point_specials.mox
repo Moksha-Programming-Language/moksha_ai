@@ -1,0 +1,20 @@
+// Tests exploding gradients and NaN states
+void test_specials() {
+    float valid = 10.5;
+    float exploding = INF;
+    float undefined = NAN;
+
+    println("Is valid finite? " + isfinite(valid)); // true
+    println("Is exploding INF? " + isinf(exploding)); // true
+    println("Is undefined NAN? " + isnan(undefined)); // true
+
+    // IEEE-754 strict equality rule
+    println("NAN == NAN? " + (undefined == undefined));  // false
+
+    println("INF + INF = " + (INF + INF));
+    println("INF - INF = " + (INF - INF));
+    println("INF * INF = " + (INF * INF));
+    println("INF / INF = " + (INF / INF));
+}
+
+test_specials();

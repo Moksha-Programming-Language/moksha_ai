@@ -1,0 +1,32 @@
+// Binomial Distribution describes the number of successes (k) in n independent Bernoulli trials.
+// Formula: P(X=k) = (n! / (k! * (n-k)!)) * p^k * (1-p)^(n-k)
+
+// Multiplicative approach for combinations to avoid early factorial overflow
+int nCr(int n, int k) {
+    if (k < 0 || k > n) return 0;
+    if (k > n - k) k = n - k; // Take advantage of symmetry
+
+    int res = 1;
+    for (int i = 1; i <= k; i = i + 1) {
+        res = res * (n - i + 1);
+        res = res / i;
+    }
+    return res;
+}
+
+float binomial_pmf(int k, int n, float p) {
+    float p_k = 1.0;
+    for (int i = 0; i < k; i = i + 1) { p_k = p_k * p; }
+
+    float p_n_k = 1.0;
+    for (int i = 0; i < (n - k); i = i + 1) { p_n_k = p_n_k * (1.0 - p); }
+
+    float combinations = cast<float>(nCr(n, k));
+    return combinations * p_k * p_n_k;
+}
+
+int n_trials = 5;
+float p_success = 0.5; // Fair coin
+int k_successes = 3;
+
+println(`Probability of exactly ${k_successes} heads in ${n_trials} coin flips: ${binomial_pmf(k_successes, n_trials, p_success)}`);

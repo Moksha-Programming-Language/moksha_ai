@@ -1,0 +1,66 @@
+void main() {
+    println("FlashAttention & Quantization Demo");
+
+    // FlashAttention (Conceptual Demonstration)
+
+    println("--- FlashAttention ---");
+
+    int sequence_length = 4096;
+
+    // Standard attention stores an N x N matrix
+    int standard_elements = sequence_length * sequence_length;
+
+    // FlashAttention only processes small tiles
+    int tile_size = 128;
+    int tile_elements = tile_size * tile_size;
+
+    println("Standard Attention:");
+    println("Stores full attention matrix in GPU memory.");
+    println("Matrix Elements: " + string(standard_elements));
+
+    println();
+
+    println("FlashAttention:");
+    println("Processes one tile at a time using fast Shared Memory (SRAM).");
+    println("Tile Size: " + string(tile_size) + " x " + string(tile_size));
+    println("Tile Elements: " + string(tile_elements));
+
+    println();
+    println("Pipeline:");
+    println("1. Load Q/K/V tile into Shared Memory");
+    println("2. Compute attention inside the tile");
+    println("3. Update running softmax statistics");
+    println("4. Write only the final output");
+    println("5. Never materialize the full N x N matrix");
+
+    // INT8 Quantization Demonstration
+
+    println("--- INT8 Quantization ---");
+
+    float weight = 3.14159;
+
+    float abs_max = 5.0;
+
+    // Symmetric INT8 Quantization
+    float scale = 127.0 / abs_max;
+
+    int quantized = cast<int>(weight * scale);
+
+    float restored = cast<float>(quantized) / scale;
+
+    println("Original Weight      : " + string(weight));
+    println("Scale Factor         : " + string(scale));
+    println("INT8 Value           : " + string(quantized));
+    println("Dequantized Weight   : " + string(restored));
+
+    float error = abs(weight - restored);
+
+    println("Approximation Error  : " + string(error));
+
+    println();
+    println("Benefits:");
+    println("- 4x smaller than FP32");
+    println("- Lower VRAM usage");
+    println("- Higher memory bandwidth");
+    println("- Faster LLM inference");
+}

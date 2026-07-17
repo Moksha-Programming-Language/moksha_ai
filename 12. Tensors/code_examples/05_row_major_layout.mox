@@ -1,0 +1,8 @@
+import { Tensor } from "./Tensor"
+
+int[] shape = [3, 3];
+Tensor t = new Tensor(2, shape); // Defaults to Row-Major
+
+println("Row-Major Layout (C-Contiguous):");
+println("Items in the same row are adjacent in memory. Stride[1] == 1.");
+println(`Strides: (${t.strides[0]}, ${t.strides[1]})`);

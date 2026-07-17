@@ -1,0 +1,70 @@
+public ref class Vector {
+    public float[] data;
+    public int size;
+
+    constructor(int n) {
+        this.size = n;
+        this.data = [];
+        resize(this.data, n);
+    }
+
+    public Vector add(Vector other) {
+        if (this.size != other.size) {
+            println("Error: Vector size mismatch");
+            return new Vector(0);
+        }
+        Vector res = new Vector(this.size);
+        for (int i = 0; i < this.size; i = i + 1) {
+            res.data[i] = this.data[i] + other.data[i];
+        }
+        return res;
+    }
+
+    public Vector multiply(float scalar) {
+        Vector res = new Vector(this.size);
+        for (int i = 0; i < this.size; i = i + 1) {
+            res.data[i] = this.data[i] * scalar;
+        }
+        return res;
+    }
+
+    public float dot(Vector other) {
+        // Bounds check to prevent memory access violations
+        if (this.size != other.size) {
+            println("Error: Vector size mismatch");
+            return 0.0;
+        }
+
+        float sum = 0.0;
+        for (int i = 0; i < this.size; i = i + 1) {
+            sum = sum + (this.data[i] * other.data[i]);
+        }
+        return sum;
+    }
+
+    public Vector cross(Vector other) {
+        if (this.size != 3 || other.size != 3) {
+            println("Error: Cross product requires 3D vectors");
+            return new Vector(0);
+        }
+        Vector res = new Vector(3);
+        res.data[0] = this.data[1] * other.data[2] - this.data[2] * other.data[1];
+        res.data[1] = this.data[2] * other.data[0] - this.data[0] * other.data[2];
+        res.data[2] = this.data[0] * other.data[1] - this.data[1] * other.data[0];
+        return res;
+    }
+
+    public float magnitude() {
+        float sum = 0.0;
+        for (int i = 0; i < this.size; i = i + 1) {
+            sum = sum + (this.data[i] * this.data[i]);
+        }
+        return sqrt(sum);
+    }
+
+    public Vector normalize() {
+        float mag = this.magnitude();
+        if (mag == 0.0) return new Vector(this.size);
+        return this.multiply(1.0 / mag);
+    }
+}

@@ -1,0 +1,20 @@
+// Tests IEEE-754 precision assignments
+void test_floats() {
+    quarter q_weight = 0.5;   // 8-bit (E5M2/E4M3)
+    half h_grad = 0.125;      // 16-bit
+    float activation = 3.14; // 32-bit
+    double scientific = 2.718281828459; // 64-bit
+
+    println("Quarter: " + q_weight);
+    println("Half: " + h_grad);
+    println("Float: " + activation);
+    println("Double: " + scientific);
+
+    float a = 0.1;
+    float b = 0.2;
+
+    println(a + b);
+    println((a + b) == 0.3);
+}
+
+test_floats();

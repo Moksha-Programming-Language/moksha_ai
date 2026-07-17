@@ -1,0 +1,44 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Math helper for O(1) exponentiation
+public float power(float base, float exp_val) {
+    return exp(exp_val * log(base));
+}
+
+// AdamW completely decouples weight decay from the gradient update computation
+public void adamw_step(Vector w, Vector grad, Vector m, Vector v, int t, float lr, float b1, float b2, float weight_decay) {
+    float eps = 1e-8;
+    float ft = cast<float>(t);
+
+    // O(1) bias correction factors
+    float b1_t = power(b1, ft);
+    float b2_t = power(b2, ft);
+
+    for (int i = 0; i < w.size; i = i + 1) {
+        // 1. Apply decoupled weight decay directly to the weight
+        w.data[i] = w.data[i] - (lr * weight_decay * w.data[i]);
+
+        // 2. Standard Adam updates using unmodified gradients
+        float g = grad.data[i];
+        m.data[i] = (b1 * m.data[i]) + ((1.0 - b1) * g);
+        v.data[i] = (b2 * v.data[i]) + ((1.0 - b2) * (g * g));
+
+        float m_hat = m.data[i] / (1.0 - b1_t);
+        float v_hat = v.data[i] / (1.0 - b2_t);
+
+        w.data[i] = w.data[i] - (lr * m_hat / (sqrt(v_hat) + eps));
+    }
+}
+
+void main() {
+    Vector w = new Vector(1); w.data[0] = 10.0;
+    Vector g = new Vector(1);
+    Vector m = new Vector(1); m.data[0] = 0.0;
+    Vector v = new Vector(1); v.data[0] = 0.0;
+
+    for (int t = 1; t <= 3; t = t + 1) {
+        g.data[0] = 2.0 * w.data[0];
+        adamw_step(w, g, m, v, t, 1.0, 0.9, 0.999, 0.01);
+        println(`Step ${t} | AdamW Weight: ${w.data[0]}`);
+    }
+}

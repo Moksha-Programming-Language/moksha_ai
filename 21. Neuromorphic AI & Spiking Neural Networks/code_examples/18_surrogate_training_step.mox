@@ -1,0 +1,31 @@
+float evaluate_forward_and_surrogate_backward(float v_mem, float threshold, float upstream_grad) {
+    // Forward Pass: Step function output (Discrete)
+    int spike = 0;
+    if (v_mem >= threshold) {
+        spike = 1;
+    }
+    println("Forward output event generated: " + string(spike));
+
+    // Backward Pass: Smooth surrogate fallback calculation
+    float delta = v_mem - threshold;
+    float abs_delta = delta;
+    if (abs_delta < 0.0) { abs_delta = -abs_delta; }
+
+    float surrogate_deriv = 1.0 / ((1.0 + abs_delta) * (1.0 + abs_delta));
+    float local_weight_grad = upstream_grad * surrogate_deriv;
+
+    return local_weight_grad;
+}
+
+void main() {
+    println("--- Complete Surrogate Training Pass Optimizer Step ---");
+
+    float current_v = -50.5; // Right on the edge of firing threshold
+    float threshold = -50.0;
+    float loss_gradient = 1.25;
+
+    float weight_gradient = evaluate_forward_and_surrogate_backward(current_v, threshold, loss_gradient);
+
+    println("Calculated parameter weight gradient update value: " + string(weight_gradient));
+    println("Gradient successfully bypassed non-differentiable step function threshold barrier!");
+}

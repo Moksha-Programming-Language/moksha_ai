@@ -1,0 +1,7 @@
+public float compute_accuracy(float tp, float fp, float fn, float tn) {
+    float total = tp + fp + fn + tn;
+    if (total == 0.0) return 0.0;
+    return (tp + tn) / total;
+}
+
+println(`Accuracy: ${compute_accuracy(2.0, 1.0, 1.0, 1.0)}`); // 3 correct out of 5

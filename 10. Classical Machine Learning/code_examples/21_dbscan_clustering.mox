@@ -1,0 +1,36 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+float dist_euclidean(Matrix X, int a, int b) {
+    float sum = 0.0;
+    for (int i = 0; i < X.cols; i = i + 1) {
+        float diff = X.get(a, i) - X.get(b, i);
+        sum = sum + (diff * diff);
+    }
+    return sqrt(sum);
+}
+
+// Queries neighbors within epsilon distance
+public int region_query(Matrix X, int point_idx, float eps, Vector neighbors) {
+    int count = 0;
+    for (int i = 0; i < X.rows; i = i + 1) {
+        if (dist_euclidean(X, point_idx, i) <= eps) {
+            neighbors.data[count] = cast<float>(i);
+            count = count + 1;
+        }
+    }
+    return count;
+}
+
+void main() {
+    Matrix X = new Matrix(4, 2);
+    X.set(0,0, 0.0); X.set(0,1, 0.0);
+    X.set(1,0, 0.1); X.set(1,1, 0.1);
+    X.set(2,0, 0.2); X.set(2,1, 0.2);
+    X.set(3,0, 10.0); X.set(3,1, 10.0); // Outlier
+
+    Vector neighbors = new Vector(4);
+    int count = region_query(X, 0, 1.0, neighbors); // Find neighbors of point 0
+
+    println(`DBSCAN Neighbors found for Core Point 0: ${count}`);
+}

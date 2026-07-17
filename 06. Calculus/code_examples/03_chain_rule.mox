@@ -1,0 +1,27 @@
+// Simulating a 2-layer network: Output = relu(linear(x))
+
+// Layer 1: g(x) = w * x + b
+float linear_forward(float x, float w, float b) { return (w * x) + b; }
+float linear_backward_w(float x) { return x; } // d(wx+b)/dw = x
+
+// Layer 2: f(z) = max(0, z)
+float relu_forward(float z) { return z > 0.0 ? z : 0.0; }
+float relu_backward(float z) { return z > 0.0 ? 1.0 : 0.0; } // Derivative of ReLU
+
+float x = 1.5; float w = 2.0; float b = -1.0;
+
+// Forward Pass
+float z = linear_forward(x, w, b); // z = 2.0
+float output = relu_forward(z);    // output = 2.0
+
+// Backward Pass (Chain Rule to find dL/dw)
+// Assume the gradient from the loss function dL/dOut is 1.0 for simplicity
+float dL_dOut = 1.0;
+
+// 1. Gradient flowing backward through ReLU
+float dL_dz = dL_dOut * relu_backward(z);
+
+// 2. Gradient flowing backward through Linear layer to weight 'w'
+float dL_dw = dL_dz * linear_backward_w(x);
+
+println(`Gradient of Loss w.r.t weight (dL/dw): ${dL_dw}`);

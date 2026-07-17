@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Standard Gradient Descent Step: w = w - (lr * grad)
+public void gradient_descent_step(Vector w, Vector grad, float lr) {
+    for (int i = 0; i < w.size; i = i + 1) {
+        w.data[i] = w.data[i] - (lr * grad.data[i]);
+    }
+}
+
+void main() {
+    // Minimizing f(w) = w^2. The gradient is 2*w.
+    Vector w = new Vector(1); w.data[0] = 10.0;
+    Vector g = new Vector(1);
+    float lr = 0.1;
+
+    for (int step = 1; step <= 5; step = step + 1) {
+        g.data[0] = 2.0 * w.data[0]; // Compute gradient
+        gradient_descent_step(w, g, lr); // Apply update
+        println(`Step ${step} | Weight: ${w.data[0]}`);
+    }
+}

@@ -1,0 +1,26 @@
+void main() {
+    println("--- Leaky Integrate-and-Fire (LIF) Dynamics ---");
+
+    float v_rest = -65.0;
+    float v_thresh = -50.0;
+    float v_mem = v_rest;
+    float leak_factor = 0.8; // RC time decay constant
+
+    float[] input_current = [5.0, 25.0, 30.0, 2.0, 0.0, 18.0];
+
+    for (int t = 0; t < 6; t = t + 1) {
+        // 1. Leakage phase
+        v_mem = v_rest + (leak_factor * (v_mem - v_rest));
+
+        // 2. Integration phase
+        v_mem = v_mem + input_current[t];
+
+        println("Step " + string(t) + " | Potential: " + string(v_mem) + " mV");
+
+        // 3. Fire & Reset phase
+        if (v_mem >= v_thresh) {
+            println("   >>> SPIKE DETECTED! Resetting Membrane potential.");
+            v_mem = v_rest;
+        }
+    }
+}

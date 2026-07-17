@@ -1,0 +1,26 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Predicts Target User's rating for an item based on weighted similarities with other users
+public float predict_rating(Vector other_user_ratings, Vector user_similarities) {
+    float weighted_sum = 0.0;
+    float sum_sim = 0.0;
+
+    for (int i = 0; i < other_user_ratings.size; i = i + 1) {
+        float r = other_user_ratings.data[i];
+        if (r > 0.0) { // Assuming 0.0 means unrated
+            float sim = user_similarities.data[i];
+            weighted_sum = weighted_sum + (r * sim);
+            sum_sim = sum_sim + sim;
+        }
+    }
+
+    if (sum_sim == 0.0) return 0.0;
+    return weighted_sum / sum_sim;
+}
+
+void main() {
+    Vector ratings = new Vector(3); ratings.data = [5.0, 4.0, 0.0];
+    Vector sims = new Vector(3); sims.data = [0.9, 0.5, 0.1];
+
+    println(`Predicted Rating: ${predict_rating(ratings, sims)}`);
+}

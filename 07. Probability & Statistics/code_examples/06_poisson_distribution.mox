@@ -1,0 +1,19 @@
+// Poisson Distribution models the probability of a given number of events (k) occurring
+// in a fixed interval of time/space, with a known constant mean rate (lambda).
+// Formula: P(X=k) = (lambda^k * e^-lambda) / k!
+
+// Iterative evaluation avoids factorial overflow for large k
+float poisson_pmf(int k, float lambda) {
+    if (k < 0) return 0.0;
+
+    float res = exp(-lambda);
+    for (int i = 1; i <= k; i = i + 1) {
+        res = res * (lambda / cast<float>(i));
+    }
+    return res;
+}
+
+float lambda = 3.0; // Average of 3 events per hour
+int k_events = 5;   // Probability of exactly 5 events happening
+
+println(`Probability of exactly ${k_events} events (when average is ${lambda}): ${poisson_pmf(k_events, lambda)}`);

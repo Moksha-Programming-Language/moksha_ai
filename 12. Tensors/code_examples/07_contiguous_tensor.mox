@@ -1,0 +1,21 @@
+import { Tensor } from "./Tensor"
+
+// Verifies if a Tensor is stored sequentially in memory (cache friendly)
+public bool is_c_contiguous(Tensor t) {
+    int expected_stride = 1;
+    for (int i = t.rank - 1; i >= 0; i = i - 1) {
+        if (t.strides[i] != expected_stride) return false;
+        expected_stride = expected_stride * t.shape[i];
+    }
+    return true;
+}
+
+void main() {
+    int[] shape = [4, 4];
+    Tensor t = new Tensor(2, shape);
+    println(`Is default tensor C-Contiguous? ${is_c_contiguous(t)}`);
+
+    // Artificially mess up the stride (simulating a transpose)
+    t.strides[0] = 1; t.strides[1] = 4;
+    println(`Is transposed tensor C-Contiguous? ${is_c_contiguous(t)}`);
+}

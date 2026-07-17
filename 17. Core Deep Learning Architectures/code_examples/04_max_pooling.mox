@@ -1,0 +1,30 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+public Matrix max_pool_2x2(Matrix img) {
+    int ot_rows = img.rows / 2;
+    int ot_cols = img.cols / 2;
+    Matrix ot = new Matrix(ot_rows, ot_cols);
+
+    for (int i = 0; i < ot_rows; i = i + 1) {
+        for (int j = 0; j < ot_cols; j = j + 1) {
+            float max_val = img.get(i*2, j*2);
+            if (img.get(i*2+1, j*2) > max_val) max_val = img.get(i*2+1, j*2);
+            if (img.get(i*2, j*2+1) > max_val) max_val = img.get(i*2, j*2+1);
+            if (img.get(i*2+1, j*2+1) > max_val) max_val = img.get(i*2+1, j*2+1);
+            ot.set(i, j, max_val);
+        }
+    }
+    return ot;
+}
+
+void main() {
+    Matrix img = new Matrix(4, 4);
+    img.set(0,0, 1.0); img.set(0,1, 2.0); img.set(0,2, 8.0); img.set(0,3, 4.0);
+    img.set(1,0, 5.0); img.set(1,1, 6.0); img.set(1,2, 7.0); img.set(1,3, 3.0);
+    // (Other elements default to 0.0)
+
+    Matrix pooled = max_pool_2x2(img);
+    println(`Max Pool otput Shape: ${pooled.rows}x${pooled.cols}`);
+    println(`Top-Left Window Max: ${pooled.get(0, 0)} (Expected 6)`);
+    println(`Top-Right Window Max: ${pooled.get(0, 1)} (Expected 8)`);
+}

@@ -1,0 +1,26 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { rnn_step } from "./06_simple_rnn_cell"
+
+void main() {
+    // Sequence of 3 inputs (e.g., 3 words in a sentence)
+    Vector x1 = new Vector(2); x1.data = [1.0, 0.0];
+    Vector x2 = new Vector(2); x2.data = [0.0, 1.0];
+    Vector x3 = new Vector(2); x3.data = [1.0, 1.0];
+
+    Matrix Wx = new Matrix(2, 2); Wx.set(0,0, 1.0); Wx.set(1,1, 1.0);
+    Matrix Wh = new Matrix(2, 2); Wh.set(0,0, 0.5); Wh.set(1,1, 0.5);
+    Vector b = new Vector(2); b.data = [0.0, 0.0];
+
+    Vector h = new Vector(2); h.data = [0.0, 0.0]; // Initial hidden state
+
+    println("Processing Sequence:");
+    h = rnn_step(x1, h, Wx, Wh, b);
+    println(`t=1 State: [${h.data[0]}, ${h.data[1]}]`);
+
+    h = rnn_step(x2, h, Wx, Wh, b);
+    println(`t=2 State: [${h.data[0]}, ${h.data[1]}]`);
+
+    h = rnn_step(x3, h, Wx, Wh, b);
+    println(`t=3 State: [${h.data[0]}, ${h.data[1]}]`);
+}

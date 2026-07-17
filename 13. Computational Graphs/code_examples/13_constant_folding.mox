@@ -1,0 +1,33 @@
+import { CompGraph } from "./CompGraph"
+
+// Replaces operations that act entirely on constants with a precomputed Constant node
+public void optimize_constant_folding(CompGraph g) {
+    for (int i = 0; i < g.size; i = i + 1) {
+        int op = g.op_types[i];
+        if (op >= 2 && op <= 5) {
+            int i1 = g.in1[i]; int i2 = g.in2[i];
+            if (g.op_types[i1] == 1 && g.op_types[i2] == 1) {
+                // Both inputs are constants!
+                float v1 = g.values[i1]; float v2 = g.values[i2];
+                float new_val = 0.0;
+
+                if (op == 2) new_val = v1 + v2;
+                else if (op == 4) new_val = v1 * v2;
+
+                g.op_types[i] = 1; // Convert this operation to a Const!
+                g.values[i] = new_val;
+                g.in1[i] = -1; g.in2[i] = -1;
+            }
+        }
+    }
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int c1 = g.add_const(4.0);
+    int c2 = g.add_const(5.0);
+    int mul = g.add_op(4, c1, c2);
+
+    optimize_constant_folding(g);
+    println(`After Folding, Node ${mul} is now OpType ${g.op_types[mul]} with value ${g.values[mul]}`);
+}

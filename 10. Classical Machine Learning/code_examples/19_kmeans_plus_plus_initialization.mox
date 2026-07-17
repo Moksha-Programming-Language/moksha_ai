@@ -1,0 +1,30 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+int my_seed = 123;
+float r_unif() { my_seed = ((1103515245 * my_seed) + 12345) & 2147483647; return cast<float>(my_seed) / 2147483647.0; }
+
+// Calculates probability distribution proportional to D(x)^2
+public int select_next_centroid(Matrix X, Vector min_dist_sq) {
+    float total_dist = 0.0;
+    for (int i = 0; i < min_dist_sq.size; i = i + 1) {
+        total_dist = total_dist + min_dist_sq.data[i];
+    }
+
+    float r = r_unif() * total_dist;
+    float cumulative = 0.0;
+    for (int i = 0; i < min_dist_sq.size; i = i + 1) {
+        cumulative = cumulative + min_dist_sq.data[i];
+        if (cumulative >= r) return i;
+    }
+    return min_dist_sq.size - 1;
+}
+
+void main() {
+    Matrix X = new Matrix(3, 1);
+    Vector dists = new Vector(3);
+    dists.data = [0.0, 10.0, 90.0]; // Point 2 is furthest from existing centroids
+
+    int next_c = select_next_centroid(X, dists);
+    println(`KMeans++ Selected index: ${next_c}`);
+}

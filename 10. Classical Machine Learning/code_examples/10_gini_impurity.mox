@@ -1,0 +1,25 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float calculate_gini_impurity(Vector class_counts) {
+    float total = 0.0;
+    for (int i = 0; i < class_counts.size; i = i + 1) {
+        total = total + class_counts.data[i];
+    }
+    if (total == 0.0) return 0.0;
+
+    float sum_sq_probs = 0.0;
+    for (int i = 0; i < class_counts.size; i = i + 1) {
+        float p_i = class_counts.data[i] / total;
+        sum_sq_probs = sum_sq_probs + (p_i * p_i);
+    }
+    return 1.0 - sum_sq_probs;
+}
+
+void main() {
+    Vector counts = new Vector(2);
+    counts.data[0] = 5.0; counts.data[1] = 5.0; // Perfectly mixed (worst impurity)
+    println(`Gini (Mixed 50/50): ${calculate_gini_impurity(counts)}`);
+
+    counts.data[0] = 10.0; counts.data[1] = 0.0; // Perfectly pure
+    println(`Gini (Pure 100/0): ${calculate_gini_impurity(counts)}`);
+}

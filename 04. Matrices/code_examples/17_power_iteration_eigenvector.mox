@@ -1,0 +1,35 @@
+import { Matrix } from "Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Define a 2x2 matrix
+Matrix A = new Matrix(2, 2);
+A.set(0,0, 4.0); A.set(0,1, 1.0);
+A.set(1,0, 2.0); A.set(1,1, 3.0);
+
+// Initial random guess for the eigenvector (must not be the zero vector)
+Vector b = new Vector(2);
+b.data[0] = 1.0; b.data[1] = 1.0;
+b = b.normalize();
+
+println("Starting Power Iteration...");
+
+// Iteratively multiply the vector by the matrix and normalize
+// This forces the vector to converge toward the dominant eigenspace
+int iterations = 10;
+for (int i = 0; i < iterations; i = i + 1) {
+    // b_next = A * b
+    Vector Ab = A.multiply_vector(b);
+
+    // b = normalize(b_next)
+    b = Ab.normalize();
+}
+
+// Calculate the dominant eigenvalue using the Rayleigh quotient:
+// lambda = (A * b) dot b / (b dot b)
+// Since b is a unit vector, (b dot b) == 1.0, so we just need (A * b) dot b
+Vector Ab_final = A.multiply_vector(b);
+float eigenvalue = Ab_final.dot(b);
+
+println(`Converged after ${iterations} iterations.`);
+println(`Dominant Eigenvalue: ${eigenvalue}`);
+println(`Dominant Eigenvector: [${b.data[0]}, ${b.data[1]}]`);

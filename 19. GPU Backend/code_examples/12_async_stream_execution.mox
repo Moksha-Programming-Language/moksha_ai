@@ -1,0 +1,25 @@
+async void run_stream_1() {
+    println("[Stream 1] Executing: Copy Data H2D (Host to Device)");
+    await yield(); // Hardware scheduler interleaves
+    println("[Stream 1] Executing: Compute Kernel MatMul (Layer N+1)");
+}
+
+async void run_stream_2() {
+    println("[Stream 2] Executing: Compute Kernel MatMul (Layer N)");
+    await yield(); // Hardware scheduler interleaves
+    println("[Stream 2] Executing: Copy Gradients D2H (Device to Host)");
+}
+
+async void main() {
+    println("--- GPU Asynchronous Stream Execution ---");
+
+    // In CUDA, Stream 1 and 2 run perfectly in parallel, overlapping compute and memory!
+    promise<void> s1 = spawn(run_stream_1());
+    promise<void> s2 = spawn(run_stream_2());
+
+    println("Main CPU thread immediately returns to its event loop here!");
+
+    // Wait for the async streams to finish
+    await join(s1, s2);
+    println("All GPU Streams Synchronized.");
+}

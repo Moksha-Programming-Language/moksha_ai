@@ -1,0 +1,28 @@
+public float compute_mean(float[] data, int len) {
+    float sum = 0.0;
+    for (int i = 0; i < len; i = i + 1) {
+        sum = sum + data[i];
+    }
+    return sum / cast<float>(len);
+}
+
+public float compute_variance(float[] data, int len, float mean) {
+    float sum_sq_diff = 0.0;
+    for (int i = 0; i < len; i = i + 1) {
+        float diff = data[i] - mean;
+        sum_sq_diff = sum_sq_diff + (diff * diff);
+    }
+    // Using N for population variance. Use (N-1) for sample variance.
+    return sum_sq_diff / cast<float>(len);
+}
+
+float[] dataset = [2.5, 4.1, 3.8, 5.9, 1.2, 3.3];
+int N = 6;
+
+float mean = compute_mean(dataset, N);
+float variance = compute_variance(dataset, N, mean);
+float std_dev = sqrt(variance);
+
+println(`Dataset Mean: ${mean}`);
+println(`Dataset Variance: ${variance}`);
+println(`Dataset Standard Deviation: ${std_dev}`);

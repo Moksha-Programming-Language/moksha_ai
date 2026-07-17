@@ -1,0 +1,6 @@
+import { Vector } from "Vector"
+Vector v = new Vector(3);
+v.data[0] = 1.0;
+// Direct memory access demonstration
+float* ptr = &v.data[0];
+println(`Pointer access: ${*ptr}`);

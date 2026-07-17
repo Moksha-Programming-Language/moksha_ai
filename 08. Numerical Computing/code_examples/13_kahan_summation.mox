@@ -1,0 +1,20 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Significantly reduces numerical error compared to naive addition when summing many small floats.
+public float kahan_sum(Vector data) {
+    float sum = 0.0;
+    float c = 0.0;
+    for (int i = 0; i < data.size; i = i + 1) {
+        float y = data.data[i] - c;
+        float t = sum + y;
+        c = (t - sum) - y;
+        sum = t;
+    }
+    return sum;
+}
+
+void main() {
+    Vector data = new Vector(3);
+    data.data[0] = 1e20; data.data[1] = 1.0; data.data[2] = -1e20;
+    println(`Kahan Sum: ${kahan_sum(data)}`);
+}

@@ -1,0 +1,16 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// f = a * b
+// df/da = b, df/db = a
+
+int a = g.add_input(3.0, true);
+int b = g.add_input(4.0, true);
+int f = g.add_op(4, a, b); // Mul
+
+g.backward(f);
+
+println(`Result f: ${g.values[f]}`);
+println(`df/da: ${g.grads[a]} (Should equal b)`); // Expected 4.0
+println(`df/db: ${g.grads[b]} (Should equal a)`); // Expected 3.0

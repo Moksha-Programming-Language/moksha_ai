@@ -1,0 +1,16 @@
+import { Tensor } from "./Tensor"
+
+int[] shape = [2, 2];
+Tensor t = new Tensor(2, shape);
+
+// Fill with multi-dimensional indexing
+int[] idx = [0, 0];
+t.set([0, 0], 10.0);
+t.set([0, 1], 20.0);
+t.set([1, 0], 30.0);
+t.set([1, 1], 40.0);
+
+println("Iterating linearly through flattened memory (Hardware View):");
+for (int i = 0; i < t.size; i = i + 1) {
+    println(`Memory Address ${i}: ${t.data[i]}`);
+}

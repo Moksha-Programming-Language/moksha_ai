@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+void main() {
+    // The weights calculated from the previous Softmax
+    Vector attn_weights = new Vector(3);
+    attn_weights.data = [0.1, 0.8, 0.1]; // 80% focus on word 2
+
+    // The Encoder outputs
+    Vector enc1 = new Vector(2); enc1.data = [0.5, 0.5];
+    Vector enc2 = new Vector(2); enc2.data = [2.0, 2.0];
+    Vector enc3 = new Vector(2); enc3.data = [0.0, 0.0];
+
+    // Calculate the dynamic Context Vector: sum(weight * enc)
+    Vector context = new Vector(2);
+    for (int i = 0; i < 2; i = i + 1) {
+        context.data[i] = (attn_weights.data[0] * enc1.data[i]) +
+                          (attn_weights.data[1] * enc2.data[i]) +
+                          (attn_weights.data[2] * enc3.data[i]);
+    }
+
+    println(`Dynamic Context Vector: [${context.data[0]}, ${context.data[1]}]`);
+}

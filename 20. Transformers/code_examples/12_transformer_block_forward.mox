@@ -1,0 +1,56 @@
+void main() {
+    println("--- Complete Transformer Block (Pre-LN) ---");
+
+    // Input Embedding
+    float[] x = [1.0, 2.0, 3.0, 4.0];
+
+    println("Input:");
+    println("[" + string(x[0]) + ", " + string(x[1]) + ", " +
+                 string(x[2]) + ", " + string(x[3]) + "]");
+
+    // Pre-LayerNorm + Attention
+
+    println("\n1. x_norm = RMSNorm(x)");
+    println("2. att_out = MultiHeadAttention(x_norm)");
+
+    float[] att_out = [0.1, -0.1, 0.2, 0.0];
+
+    println("Attention Output:");
+    println("[" + string(att_out[0]) + ", " + string(att_out[1]) + ", " +
+                 string(att_out[2]) + ", " + string(att_out[3]) + "]");
+
+    // Residual Connection
+    for (int i = 0; i < 4; i = i + 1) {
+        x[i] = x[i] + att_out[i];
+    }
+
+    println("\n3. Residual Connection");
+    println("x = x + att_out");
+
+    println("After Attention:");
+    println("[" + string(x[0]) + ", " + string(x[1]) + ", " +
+                 string(x[2]) + ", " + string(x[3]) + "]");
+
+    // Pre-LayerNorm + Feed Forward
+
+    println("\n4. x_norm = RMSNorm(x)");
+    println("5. ffn_out = FeedForward(x_norm)");
+
+    float[] ffn_out = [0.5, 0.5, -0.5, -0.5];
+
+    println("FFN Output:");
+    println("[" + string(ffn_out[0]) + ", " + string(ffn_out[1]) + ", " +
+                 string(ffn_out[2]) + ", " + string(ffn_out[3]) + "]");
+
+    // Residual Connection
+    for (int i = 0; i < 4; i = i + 1) {
+        x[i] = x[i] + ffn_out[i];
+    }
+
+    println("\n6. Residual Connection");
+    println("Output = x + ffn_out");
+
+    println("Final Transformer Block Output:");
+    println("[" + string(x[0]) + ", " + string(x[1]) + ", " +
+                 string(x[2]) + ", " + string(x[3]) + "]");
+}

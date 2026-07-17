@@ -1,0 +1,32 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Unrolling loops gives the LLVM compiler explicit hints for SIMD auto-vectorization.
+public void vector_add_unrolled(Vector a, Vector b, Vector result) {
+    if (a.size != b.size || a.size != result.size) return;
+
+    int sze = a.size;
+    int i = 0;
+
+    // Process 4 elements at a time
+    while (i <= sze - 4) {
+        result.data[i] = a.data[i] + b.data[i];
+        result.data[i+1] = a.data[i+1] + b.data[i+1];
+        result.data[i+2] = a.data[i+2] + b.data[i+2];
+        result.data[i+3] = a.data[i+3] + b.data[i+3];
+        i = i + 4;
+    }
+
+    // Handle remainder
+    while (i < sze) {
+        result.data[i] = a.data[i] + b.data[i];
+        i = i + 1;
+    }
+}
+
+void main() {
+    Vector a = new Vector(4); a.data = [1.0, 2.0, 3.0, 4.0];
+    Vector b = new Vector(4); b.data = [5.0, 6.0, 7.0, 8.0];
+    Vector res = new Vector(4);
+    vector_add_unrolled(a, b, res);
+    println(`Result: [${res.data[0]}, ${res.data[1]}, ${res.data[2]}, ${res.data[3]}]`);
+}

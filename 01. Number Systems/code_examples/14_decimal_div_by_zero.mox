@@ -1,0 +1,13 @@
+// Tests runtime panic on decimal division by zero.
+void test_decimal_safety() {
+    decimal<5, 2> a = 100.00d;
+    decimal<4, 1> zero = 0.0d;
+
+    decimal<7, 2> div_result = a / zero;
+    decimal<6, 2> mod_result = a % zero;
+
+    println("Div by zero fallback: " + div_result); // Expected: runtime panic
+    println("Mod by zero fallback: " + mod_result); // Expected: runtime panic
+}
+
+test_decimal_safety();

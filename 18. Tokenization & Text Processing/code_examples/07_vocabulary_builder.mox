@@ -1,0 +1,45 @@
+// DJB2 Hash function to hash char arrays into integers
+public int hash_string(char[] str, int len) {
+    int hash = 5381;
+    for (int i = 0; i < len; i = i + 1) {
+        hash = ((hash * 33) + cast<int>(str[i]));
+    }
+    return hash;
+}
+
+public ref class Vocab {
+    public int[] word_hashes;
+    public int size;
+
+    constructor(int max_size) {
+        this.word_hashes = []; resize(this.word_hashes, max_size);
+        this.size = 0;
+    }
+
+    public int get_or_add(char[] word, int len) {
+        int hash = hash_string(word, len);
+        for (int i = 0; i < this.size; i = i + 1) {
+            if (this.word_hashes[i] == hash) return i; // Found!
+        }
+        // Not found, add it.
+        int id = this.size;
+        this.word_hashes[id] = hash;
+        this.size = this.size + 1;
+        return id;
+    }
+}
+
+void main() {
+    Vocab v = new Vocab(100);
+    char[6] w1 = "hello";
+    char[6] w2 = "world";
+
+    int id1 = v.get_or_add(w1, 5);
+    int id2 = v.get_or_add(w2, 5);
+    int id3 = v.get_or_add(w1, 5); // "hello" again
+
+    println(`Vocab Size: ${v.size}`);
+    println(`ID for 'hello': ${id1}`);
+    println(`ID for 'world': ${id2}`);
+    println(`ID for 'hello' (second time): ${id3}`); // Should reuse 0
+}

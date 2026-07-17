@@ -1,0 +1,17 @@
+// Approximating e^x around a=0 using Maclaurin series (Taylor series at 0)
+// e^x = 1 + x + x^2/2! + x^3/3! + x^4/4! ...
+public float hardware_exp_approx(float x) {
+    float term = 1.0;
+    float sum = 1.0;
+
+    // 10 terms of the Taylor series is usually enough for a tight bound near 0
+    for (int n = 1; n < 10; n = n + 1) {
+        term = term * (x / cast<float>(n)); // Computes x^n / n! incrementally
+        sum = sum + term;
+    }
+    return sum;
+}
+
+float x = 2.5;
+println(`Built-in exp(2.5):       ${exp(x)}`);
+println(`Taylor Series approx:    ${hardware_exp_approx(x)}`);

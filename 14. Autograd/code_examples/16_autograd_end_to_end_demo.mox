@@ -1,0 +1,29 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+void main() {
+    AutogradGraph g = new AutogradGraph(1000); // Big tape for many epochs
+
+    // We want to find the minimum of f(x) = (x - 4)^2
+    // Optimal x should converge to 4.0
+
+    int x = g.add_input(0.0, true); // Start guess at 0.0
+    int target = g.add_const(4.0);
+    float lr = 0.1;
+
+    for (int epoch = 0; epoch < 10; epoch = epoch + 1) {
+        // Build graph dynamically
+        int diff = g.add_op(3, x, target); // x - 4
+        int loss = g.add_op(4, diff, diff); // (x - 4)^2
+
+        g.zero_grad();
+        g.backward(loss);
+
+        // Gradient Descent
+        g.values[x] = g.values[x] - (lr * g.grads[x]);
+
+        if (epoch % 2 == 0) {
+            println(`Epoch ${epoch} | Loss: ${g.values[loss]} | x: ${g.values[x]}`);
+        }
+    }
+    println(`Final Optimized x: ${g.values[x]}`);
+}

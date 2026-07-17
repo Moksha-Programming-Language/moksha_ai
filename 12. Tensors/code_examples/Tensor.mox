@@ -1,0 +1,73 @@
+public ref class Tensor {
+    public float[] data;
+    public int[] shape;
+    public int[] strides;
+    public int rank;
+    public int size;
+    public int offset; // Crucial for Tensor Views and Slicing without copying
+
+    constructor(int r, int[] s) {
+        this.rank = r;
+        this.shape = [];
+        resize(this.shape, r);
+        this.strides = [];
+        resize(this.strides, r);
+        this.offset = 0;
+
+        int total_size = 1;
+        for (int i = 0; i < r; i = i + 1) {
+            this.shape[i] = s[i];
+            total_size = total_size * s[i];
+        }
+        this.size = total_size;
+
+        this.data = [];
+        resize(this.data, total_size);
+
+        // Compute default Row-Major (C-Contiguous) strides
+        int current_stride = 1;
+        for (int i = r - 1; i >= 0; i = i - 1) {
+            this.strides[i] = current_stride;
+            current_stride = current_stride * this.shape[i];
+        }
+    }
+
+    // Resolves an N-Dimensional index to a 1D flat memory index
+    public int get_flat_index(int[] indices) {
+        int flat_idx = this.offset;
+        for (int i = 0; i < this.rank; i = i + 1) {
+            flat_idx = flat_idx + (indices[i] * this.strides[i]);
+        }
+        return flat_idx;
+    }
+
+    public float get(int[] indices) {
+        return this.data[this.get_flat_index(indices)];
+    }
+
+    public void set(int[] indices, float val) {
+        this.data[this.get_flat_index(indices)] = val;
+    }
+
+    // Creates a lightweight view sharing the SAME memory buffer
+    public Tensor create_view() {
+        Tensor v = new Tensor(this.rank, this.shape);
+        v.data = this.data; // Share memory reference
+        v.offset = this.offset;
+        v.size = this.size;
+        for (int i = 0; i < this.rank; i = i + 1) {
+            v.shape[i] = this.shape[i];
+            v.strides[i] = this.strides[i];
+        }
+        return v;
+    }
+
+    // Creates a deep copy with a brand new memory buffer
+    public Tensor create_copy() {
+        Tensor c = new Tensor(this.rank, this.shape);
+        for (int i = 0; i < this.size; i = i + 1) {
+            c.data[i] = this.data[i];
+        }
+        return c;
+    }
+}

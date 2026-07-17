@@ -1,0 +1,27 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Estimates AUC using Trapezoidal rule on ranked probabilities.
+// Requires data to be pre-sorted descending by predicted probability.
+public float compute_auc(Vector y_true_sorted) {
+    float auc = 0.0;
+    float sum_pos = 0.0;
+    float sum_neg = 0.0;
+
+    for (int i = 0; i < y_true_sorted.size; i = i + 1) {
+        if (y_true_sorted.data[i] == 1.0) {
+            sum_pos = sum_pos + 1.0;
+        } else {
+            sum_neg = sum_neg + 1.0;
+            auc = auc + sum_pos;
+        }
+    }
+
+    if (sum_pos == 0.0 || sum_neg == 0.0) return 0.0;
+    return auc / (sum_pos * sum_neg);
+}
+
+void main() {
+    Vector sorted_y = new Vector(5);
+    sorted_y.data = [1.0, 1.0, 0.0, 1.0, 0.0];
+    println(`Ranked AUC: ${compute_auc(sorted_y)}`);
+}

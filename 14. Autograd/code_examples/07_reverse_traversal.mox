@@ -1,0 +1,21 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+int x = g.add_input(5.0, true);
+int c = g.add_const(2.0);
+int ot = g.add_op(4, x, c);
+
+g.grads[ot] = 1.0;
+
+println("Manual Reverse Traversal Log:");
+for (int i = ot; i >= 0; i = i - 1) {
+    if (g.grads[i] != 0.0) {
+        println(`Visiting Node ${i}. Pushing gradient ${g.grads[i]} to inputs ${g.in1[i]} and ${g.in2[i]}`);
+
+        if (g.op_types[i] == 4) { // Mul
+            if (g.in1[i] != -1) g.grads[g.in1[i]] = g.grads[g.in1[i]] + (g.grads[i] * g.values[g.in2[i]]);
+            if (g.in2[i] != -1) g.grads[g.in2[i]] = g.grads[g.in2[i]] + (g.grads[i] * g.values[g.in1[i]]);
+        }
+    }
+}
+println(`Final accumulated gradient on Node 0: ${g.grads[0]}`);

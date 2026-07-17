@@ -1,0 +1,27 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Identifies the count of each class to prepare for proportional stratified splitting
+public void calculate_strata_counts(Vector y_true, Vector class_counts) {
+    float c0 = 0.0; float c1 = 0.0;
+
+    for (int i = 0; i < y_true.size; i = i + 1) {
+        if (y_true.data[i] == 0.0) c0 = c0 + 1.0;
+        else if (y_true.data[i] == 1.0) c1 = c1 + 1.0;
+    }
+
+    class_counts.data[0] = c0;
+    class_counts.data[1] = c1;
+}
+
+void main() {
+    Vector y = new Vector(10);
+    // Highly imbalanced: 8 zeros, 2 ones
+    y.data = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0];
+
+    Vector counts = new Vector(2);
+    calculate_strata_counts(y, counts);
+
+    float ratio = counts.data[1] / counts.data[0];
+    println(`Class 0: ${counts.data[0]}, Class 1: ${counts.data[1]}`);
+    println(`To stratify a 50% split, you must sample preserving the ratio: ${ratio}`);
+}

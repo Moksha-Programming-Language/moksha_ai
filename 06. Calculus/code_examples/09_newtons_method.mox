@@ -1,0 +1,24 @@
+// Newton's Method is a 2nd-order optimization algorithm.
+// x_new = x_old - (f'(x) / f''(x))
+// It converges quadratically, using the curvature (Hessian) to often find
+// the exact minimum of a quadratic function in a single step!
+
+// We want to minimize f(x) = (x - 2)^2. The minimum is clearly at x = 2.
+float f(float x) { return (x - 2.0) * (x - 2.0); }
+float f_prime(float x) { return 2.0 * (x - 2.0); } // First derivative (Gradient)
+float f_double_prime(float x) { return 2.0; }      // Second derivative (1D Hessian)
+
+float x = 10.0; // Initial guess
+int iterations = 4;
+
+println(`Starting Newton's Method Optimization at x = ${x}`);
+
+for (int i = 1; i <= iterations; i = i + 1) {
+    float grad = f_prime(x);
+    float curv = f_double_prime(x);
+
+    // Update step: move against the gradient, scaled by the inverse curvature
+    x = x - (grad / curv);
+
+    println(`Iteration ${i}: x = ${x}, f(x) = ${f(x)}`);
+}

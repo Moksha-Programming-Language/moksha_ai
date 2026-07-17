@@ -1,0 +1,19 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// A generic evaluation wrapper that computes the mean of K cross-validation scores
+public float compute_cv_mean_score(Vector fold_scores) {
+    float sum = 0.0;
+    for (int i = 0; i < fold_scores.size; i = i + 1) {
+        sum = sum + fold_scores.data[i];
+    }
+    return sum / cast<float>(fold_scores.size);
+}
+
+void main() {
+    // Simulated scores from 5 separate training loops (e.g., accuracy per fold)
+    Vector scores = new Vector(5);
+    scores.data = [0.85, 0.88, 0.82, 0.89, 0.86];
+
+    float mean_acc = compute_cv_mean_score(scores);
+    println(`Cross-Validation Mean Accuracy: ${mean_acc}`);
+}

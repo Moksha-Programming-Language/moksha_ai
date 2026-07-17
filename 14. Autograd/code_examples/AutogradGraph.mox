@@ -1,0 +1,96 @@
+// Op Codes: 0=Input, 1=Const, 2=Add, 3=Sub, 4=Mul, 5=Div, 6=Detach
+
+public ref class AutogradGraph {
+    public int[] op_types;
+    public float[] values;
+    public float[] grads;
+    public int[] in1;
+    public int[] in2;
+    public float[] requires_grad; // 1.0 = true, 0.0 = false
+    public int size;
+
+    constructor(int max_nodes) {
+        this.op_types = []; resize(this.op_types, max_nodes);
+        this.values = []; resize(this.values, max_nodes);
+        this.grads = []; resize(this.grads, max_nodes);
+        this.in1 = []; resize(this.in1, max_nodes);
+        this.in2 = []; resize(this.in2, max_nodes);
+        this.requires_grad = []; resize(this.requires_grad, max_nodes);
+        this.size = 0;
+    }
+
+    public int add_input(float val, bool req_grad) {
+        int id = this.size;
+        this.op_types[id] = 0; this.values[id] = val; this.grads[id] = 0.0;
+        this.in1[id] = -1; this.in2[id] = -1;
+        this.requires_grad[id] = req_grad ? 1.0 : 0.0;
+        this.size = this.size + 1;
+        return id;
+    }
+
+    public int add_const(float val) {
+        int id = this.size;
+        this.op_types[id] = 1; this.values[id] = val; this.grads[id] = 0.0;
+        this.in1[id] = -1; this.in2[id] = -1;
+        this.requires_grad[id] = 0.0; // Constants don't need gradients
+        this.size = this.size + 1;
+        return id;
+    }
+
+    public int add_op(int op, int i1, int i2) {
+        int id = this.size;
+        this.op_types[id] = op; this.grads[id] = 0.0;
+        this.in1[id] = i1; this.in2[id] = i2;
+
+        // Inherit requires_grad from parents (except for detach)
+        float req_grad = 0.0;
+        if (i1 != -1 && this.requires_grad[i1] == 1.0) req_grad = 1.0;
+        if (i2 != -1 && this.requires_grad[i2] == 1.0) req_grad = 1.0;
+        if (op == 6) req_grad = 0.0; // Detach stops gradient flow completely
+        this.requires_grad[id] = req_grad;
+
+        // Eager Forward Pass
+        if (op == 2) this.values[id] = this.values[i1] + this.values[i2];
+        else if (op == 3) this.values[id] = this.values[i1] - this.values[i2];
+        else if (op == 4) this.values[id] = this.values[i1] * this.values[i2];
+        else if (op == 5) this.values[id] = this.values[i1] / this.values[i2];
+        else if (op == 6) this.values[id] = this.values[i1]; // Detach
+
+        this.size = this.size + 1;
+        return id;
+    }
+
+    public void zero_grad() {
+        for(int i = 0; i < this.size; i = i + 1) this.grads[i] = 0.0;
+    }
+
+    // The core of Autograd: Reverse-Mode Traversal
+    public void backward(int target_id) {
+        this.grads[target_id] = 1.0; // dL/dL = 1.0
+
+        // Process nodes in reverse topological order
+        for (int i = target_id; i >= 0; i = i - 1) {
+            float g = this.grads[i];
+            if (g == 0.0) continue;
+
+            int op = this.op_types[i];
+            int i1 = this.in1[i];
+            int i2 = this.in2[i];
+
+            if (op == 2) { // Add
+                if (this.requires_grad[i1] == 1.0) this.grads[i1] = this.grads[i1] + g;
+                if (this.requires_grad[i2] == 1.0) this.grads[i2] = this.grads[i2] + g;
+            } else if (op == 3) { // Sub
+                if (this.requires_grad[i1] == 1.0) this.grads[i1] = this.grads[i1] + g;
+                if (this.requires_grad[i2] == 1.0) this.grads[i2] = this.grads[i2] - g;
+            } else if (op == 4) { // Mul
+                if (this.requires_grad[i1] == 1.0) this.grads[i1] = this.grads[i1] + (g * this.values[i2]);
+                if (this.requires_grad[i2] == 1.0) this.grads[i2] = this.grads[i2] + (g * this.values[i1]);
+            } else if (op == 5) { // Div
+                if (this.requires_grad[i1] == 1.0) this.grads[i1] = this.grads[i1] + (g / this.values[i2]);
+                if (this.requires_grad[i2] == 1.0) this.grads[i2] = this.grads[i2] - (g * this.values[i1] / (this.values[i2] * this.values[i2]));
+            }
+            // Op 6 (Detach) explicitly does nothing, stopping the gradient.
+        }
+    }
+}

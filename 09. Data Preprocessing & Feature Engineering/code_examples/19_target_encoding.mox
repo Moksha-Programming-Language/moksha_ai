@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Replaces a category with the expected mean of the target variable for that category.
+public float target_encode_value(Vector cats, Vector targets, float target_category) {
+    float sum = 0.0;
+    int count = 0;
+    for (int i = 0; i < cats.size; i = i + 1) {
+        if (cats.data[i] == target_category) {
+            sum = sum + targets.data[i];
+            count = count + 1;
+        }
+    }
+    if (count == 0) return 0.0;
+    return sum / cast<float>(count);
+}
+
+void main() {
+    Vector cats = new Vector(4); cats.data = [1.0, 1.0, 2.0, 2.0];
+    Vector targets = new Vector(4); targets.data = [10.0, 20.0, 100.0, 200.0];
+    println(`Target Encoding for cat 1.0: ${target_encode_value(cats, targets, 1.0)}`);
+}

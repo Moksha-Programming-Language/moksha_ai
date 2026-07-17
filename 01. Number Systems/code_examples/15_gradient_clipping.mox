@@ -1,0 +1,13 @@
+// AI Helper: Tests clamp() to prevent exploding gradients
+void test_clipping() {
+    float raw_gradient = 25.4;
+    float min_clip = -1.0;
+    float max_clip = 1.0;
+
+    float safe_gradient = clamp(raw_gradient, min_clip, max_clip);
+
+    println("Raw Grad: " + raw_gradient);
+    println("Clipped Grad: " + safe_gradient); // 1.0
+}
+
+test_clipping();

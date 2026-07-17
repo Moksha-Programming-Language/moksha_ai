@@ -1,0 +1,26 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Expands a 1D feature [x] into a polynomial matrix [1, x, x^2, ..., x^degree]
+public Matrix expand_polynomial_features(Matrix X, int degree) {
+    int m = X.rows;
+    Matrix X_poly = new Matrix(m, degree + 1);
+
+    for (int i = 0; i < m; i = i + 1) {
+        float x_val = X.get(i, 0);
+        float current_pow = 1.0;
+        for (int d = 0; d <= degree; d = d + 1) {
+            X_poly.set(i, d, current_pow);
+            current_pow = current_pow * x_val;
+        }
+    }
+    return X_poly;
+}
+
+void main() {
+    Matrix X = new Matrix(2, 1);
+    X.set(0, 0, 2.0);
+    X.set(1, 0, 3.0);
+
+    Matrix poly = expand_polynomial_features(X, 3); // up to x^3
+    println(`Row 0 Poly: [${poly.get(0,0)}, ${poly.get(0,1)}, ${poly.get(0,2)}, ${poly.get(0,3)}]`);
+}

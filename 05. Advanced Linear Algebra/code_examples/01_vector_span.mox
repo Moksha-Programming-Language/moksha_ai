@@ -1,0 +1,16 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Basis vectors
+Vector e1 = new Vector(2); e1.data[0] = 1.0; e1.data[1] = 0.0;
+Vector e2 = new Vector(2); e2.data[0] = 0.0; e2.data[1] = 1.0;
+
+// Exploring the span: Creating a new vector via linear combination
+float c1 = 3.5;
+float c2 = -2.0;
+
+Vector scaled_e1 = e1.multiply(c1);
+Vector scaled_e2 = e2.multiply(c2);
+
+Vector v = scaled_e1.add(scaled_e2);
+
+println(`Vector created from basis span: [${v.data[0]}, ${v.data[1]}]`);

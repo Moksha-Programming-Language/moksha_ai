@@ -1,0 +1,12 @@
+// Minimizes f(x) = x^2 (where the derivative is 2x).
+public float minimize_quadratic(float initial_x, float learning_rate, int iterations) {
+    float x = initial_x;
+    for (int i = 0; i < iterations; i = i + 1) {
+        float grad = 2.0 * x;
+        x = x - (learning_rate * grad);
+    }
+    return x;
+}
+
+// Start at 10.0, step 0.1, 100 iterations
+println(`Minimized x: ${minimize_quadratic(10.0, 0.1, 100)}`);

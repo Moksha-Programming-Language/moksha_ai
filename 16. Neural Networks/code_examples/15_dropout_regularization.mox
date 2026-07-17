@@ -1,0 +1,25 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Inverted Dropot: Drops elements with probability p, scales remainder by 1/(1-p)
+// (Since Moksha doesn't have a built-in RNG object in this demo space, we mock `random()` values)
+public void dropot_forward(Vector x, Vector rands, float p) {
+    float scale = 1.0 / (1.0 - p);
+    for (int i = 0; i < x.size; i = i + 1) {
+        if (rands.data[i] < p) {
+            x.data[i] = 0.0; // Dropped
+        } else {
+            x.data[i] = x.data[i] * scale; // Kept and scaled
+        }
+    }
+}
+
+void main() {
+    Vector x = new Vector(5); x.data = [1.0, 1.0, 1.0, 1.0, 1.0];
+    Vector rands = new Vector(5); rands.data = [0.1, 0.6, 0.8, 0.2, 0.9]; // Mock randoms [0,1]
+
+    float dropot_prob = 0.3; // 30% chance to drop
+    dropot_forward(x, rands, dropot_prob);
+
+    println(`Activations after Dropot (p=${dropot_prob}):`);
+    println(`[${x.data[0]}, ${x.data[1]}, ${x.data[2]}, ${x.data[3]}, ${x.data[4]}]`);
+}

@@ -1,0 +1,31 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float compute_precision(Vector conf_matrix) {
+    float tp = conf_matrix.data[0];
+    float fp = conf_matrix.data[1];
+    if (tp + fp == 0.0) return 0.0;
+    return tp / (tp + fp);
+}
+
+public float compute_recall(Vector conf_matrix) {
+    float tp = conf_matrix.data[0];
+    float fn = conf_matrix.data[2];
+    if (tp + fn == 0.0) return 0.0;
+    return tp / (tp + fn);
+}
+
+public float compute_f1(float precision, float recall) {
+    if (precision + recall == 0.0) return 0.0;
+    return 2.0 * ((precision * recall) / (precision + recall));
+}
+
+void main() {
+    Vector conf = new Vector(4);
+    conf.data = [10.0, 2.0, 3.0, 50.0]; // TP=10, FP=2, FN=3, TN=50
+
+    float p = compute_precision(conf);
+    float r = compute_recall(conf);
+    float f1 = compute_f1(p, r);
+
+    println(`Precision: ${p}, Recall: ${r}, F1: ${f1}`);
+}

@@ -1,0 +1,28 @@
+void fused_add_relu_kernel(float[] X, float[] Y, float[] Out, int N, int tid) {
+    if (tid < N) {
+        // 1 Global Read for X, 1 for Y
+        float sum = X[tid] + Y[tid]; // Register memory
+
+        // Fused Activation (No intermediate global writes!)
+        if (sum > 0.0) Out[tid] = sum;
+        else Out[tid] = 0.0;
+        // 1 Global Write
+    }
+}
+
+void main() {
+    println("--- Kernel Fusion Performance ---");
+    println("Unfused: Add() -> Write to VRAM -> Read from VRAM -> ReLU() -> Write to VRAM");
+    println("Fused:   Add() -> Register Math -> ReLU() -> Write to VRAM");
+
+    int N = 3;
+    float[] X = []; resize(X, N); X[0] = 1.0; X[1] = -5.0; X[2] = 2.0;
+    float[] Y = []; resize(Y, N); Y[0] = 1.0; Y[1] = 2.0;  Y[2] = -3.0;
+    float[] Out = []; resize(Out, N);
+
+    for(int t = 0; t < N; t = t + 1) {
+        fused_add_relu_kernel(X, Y, Out, N, t);
+    }
+
+    println("Fused Result: [" + Out[0] + ", " + Out[1] + ", " + Out[2] + "]");
+}

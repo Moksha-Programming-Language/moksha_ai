@@ -1,0 +1,20 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+int x = g.add_input(2.0, true);
+int c = g.add_const(5.0);
+
+// 1. Forward Pass Checkpoint
+int hidden = g.add_op(4, x, c);
+
+// Simulated checkpointing: Delete intermediate to save memory
+g.values[hidden] = 0.0;
+println(`Forward Pass Complete. Hidden state purged: ${g.values[hidden]}`);
+
+// 2. Backward Pass triggered
+// Recompute hidden state instantly before consuming it!
+g.values[hidden] = g.values[x] * g.values[c];
+println(`Recomputed hidden state: ${g.values[hidden]} just in time for backward pass!`);
+
+g.backward(hidden);
+println(`Gradient successful: ${g.grads[x]}`);

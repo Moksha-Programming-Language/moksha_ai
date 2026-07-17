@@ -1,0 +1,24 @@
+// Drops LR by a factor at specific epochs
+public float step_decay(float initial_lr, float drop_factor, int epoch, int drop_every) {
+    int drops = epoch / drop_every;
+    float lr = initial_lr;
+    for(int i=0; i<drops; i=i+1) lr = lr * drop_factor;
+    return lr;
+}
+
+// Smoothly decays LR to 0 over T_max epochs
+public float cosine_annealing(float initial_lr, int epoch, int T_max) {
+    float fraction = cast<float>(epoch) / cast<float>(T_max);
+    return initial_lr * 0.5 * (1.0 + cos(PI * fraction));
+}
+
+void main() {
+    println("Step Decay (Start 0.1, Drop 0.5 every 5 epochs):");
+    println(`Epoch 4: ${step_decay(0.1, 0.5, 4, 5)}`);
+    println(`Epoch 5: ${step_decay(0.1, 0.5, 5, 5)}`);
+
+    println("Cosine Annealing (Start 0.1, T_max 10):");
+    println(`Epoch 0: ${cosine_annealing(0.1, 0, 10)}`);
+    println(`Epoch 5: ${cosine_annealing(0.1, 5, 10)}`);
+    println(`Epoch 10: ${cosine_annealing(0.1, 10, 10)}`);
+}

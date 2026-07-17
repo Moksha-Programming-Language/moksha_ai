@@ -1,0 +1,41 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Suppose we have 3 data points in 2D space (e.g., height vs weight)
+Matrix X = new Matrix(3, 2);
+X.set(0,0, 2.5); X.set(0,1, 2.4);
+X.set(1,0, 0.5); X.set(1,1, 0.7);
+X.set(2,0, 2.2); X.set(2,1, 2.9);
+
+// 1. Mean-Center the data
+float mean0 = (X.get(0,0) + X.get(1,0) + X.get(2,0)) / 3.0;
+float mean1 = (X.get(0,1) + X.get(1,1) + X.get(2,1)) / 3.0;
+
+Matrix X_centered = new Matrix(3, 2);
+for (int i = 0; i < 3; i = i + 1) {
+    X_centered.set(i, 0, X.get(i, 0) - mean0);
+    X_centered.set(i, 1, X.get(i, 1) - mean1);
+}
+
+// 2. Define the first Principal Component (PC1)
+// In practice, we'd find this via SVD or eigendecomposition of the covariance matrix.
+// For this highly correlated data, PC1 points roughly at a 45-degree angle.
+Vector pc1 = new Vector(2);
+pc1.data[0] = 0.67787;
+pc1.data[1] = 0.73517;
+
+println("Projecting 2D data down to 1D Principal Component...");
+
+// 3. Project each 2D point onto the 1D PC1 axis (dot product)
+Vector projected_1D = new Vector(3);
+for (int i = 0; i < 3; i = i + 1) {
+    float x0 = X_centered.get(i, 0);
+    float x1 = X_centered.get(i, 1);
+
+    // Dot product of centered point and PC1
+    projected_1D.data[i] = (x0 * pc1.data[0]) + (x1 * pc1.data[1]);
+}
+
+for (int i = 0; i < 3; i = i + 1) {
+    println(`Point ${i} Original (2D): [${X.get(i,0)}, ${X.get(i,1)}] -> Compressed (1D): ${projected_1D.data[i]}`);
+}

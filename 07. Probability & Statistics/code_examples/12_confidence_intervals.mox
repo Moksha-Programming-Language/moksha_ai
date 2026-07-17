@@ -1,0 +1,18 @@
+// Calculating a 95% Confidence Interval for a sample mean.
+// Formula: CI = mean +/- (Z * (std_dev / sqrt(n)))
+// For 95% confidence, the critical Z-value is roughly 1.96.
+
+float sample_mean = 120.5;
+float sample_stddev = 15.0;
+float sample_size = 100.0;
+float z_critical = 1.96;
+
+float margin_of_error = z_critical * (sample_stddev / sqrt(sample_size));
+
+float lower_bound = sample_mean - margin_of_error;
+float upper_bound = sample_mean + margin_of_error;
+
+println(`Sample Mean: ${sample_mean}`);
+println(`Margin of Error: ${margin_of_error}`);
+println(`95% Confidence Interval: [${lower_bound}, ${upper_bound}]`);
+println(`We are 95% confident the true population mean falls within this range.`);

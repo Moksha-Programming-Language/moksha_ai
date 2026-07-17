@@ -1,0 +1,16 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Uses Median and Interquartile Range (IQR) to scale data without being affected by extreme outliers.
+public void robust_scale(Vector arr, float median, float iqr) {
+    if (iqr == 0.0) return;
+    for (int i = 0; i < arr.size; i = i + 1) {
+        arr.data[i] = (arr.data[i] - median) / iqr;
+    }
+}
+
+void main() {
+    Vector data = new Vector(3);
+    data.data = [10.0, 20.0, 1000.0];
+    robust_scale(data, 20.0, 10.0);
+    println(`Robust Scaled outlier: ${data.data[2]}`);
+}

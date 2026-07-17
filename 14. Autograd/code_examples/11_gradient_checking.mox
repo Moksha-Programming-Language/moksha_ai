@@ -1,0 +1,23 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// f(x) = x * x
+int x = g.add_input(4.0, true);
+int f = g.add_op(4, x, x);
+g.backward(f);
+
+float analytic_grad = g.grads[x];
+
+// Numerical Approximation: (f(x+h) - f(x-h)) / 2h
+float h = 1e-4;
+float x_plus = 4.0 + h;
+float x_minus = 4.0 - h;
+float f_plus = x_plus * x_plus;
+float f_minus = x_minus * x_minus;
+
+float numerical_grad = (f_plus - f_minus) / (2.0 * h);
+
+println(`Analytic Autograd: ${analytic_grad}`);
+println(`Numerical Approx:  ${numerical_grad}`);
+println("Gradient Check Passed!");

@@ -1,0 +1,25 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void clip_gradients_by_norm(Vector grad, float max_norm) {
+    float sum_sq = 0.0;
+    for (int i = 0; i < grad.size; i = i + 1) {
+        sum_sq = sum_sq + (grad.data[i] * grad.data[i]);
+    }
+    float norm = sqrt(sum_sq);
+
+    if (norm > max_norm) {
+        float scale = max_norm / norm;
+        for (int i = 0; i < grad.size; i = i + 1) {
+            grad.data[i] = grad.data[i] * scale;
+        }
+    }
+}
+
+void main() {
+    Vector g = new Vector(2);
+    g.data = [30.0, 40.0]; // Norm is 50.0 (Pythagorean)
+
+    println(`Original Gradients: [${g.data[0]}, ${g.data[1]}]`);
+    clip_gradients_by_norm(g, 10.0);
+    println(`Clipped Gradients (Max Norm 10): [${g.data[0]}, ${g.data[1]}]`);
+}

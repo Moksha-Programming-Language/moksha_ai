@@ -1,0 +1,20 @@
+void main() {
+    println("--- Sparsity Metrics Analysis ---");
+
+    // Large matrix representation showing sparse zero states
+    int[] synaptic_layer_spikes = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
+    int total_neurons = 16;
+    int active_spikes = 0;
+
+    for (int i = 0; i < total_neurons; i = i + 1) {
+        if (synaptic_layer_spikes[i] == 1) {
+            active_spikes = active_spikes + 1;
+        }
+    }
+
+    float activity_density = cast<float>(active_spikes) / cast<float>(total_neurons);
+    float energy_saved = (1.0 - activity_density) * 100.0;
+
+    println("Active layer nodes: " + string(active_spikes) + " / " + string(total_neurons));
+    println("Sparsity savings: Silicon dynamic power consumption reduced by " + string(energy_saved) + "%!");
+}

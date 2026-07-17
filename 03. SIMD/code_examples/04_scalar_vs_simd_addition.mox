@@ -1,0 +1,25 @@
+extern "llvm.x86.avx.loadu.ps.256" float[8] _mm256_loadu_ps(*float ptr);
+extern "llvm.x86.avx.add.ps.256" float[8] _mm256_add_ps(float[8] a, float[8] b);
+extern "llvm.x86.avx.storeu.ps.256" void _mm256_storeu_ps(*float ptr, float[8] val);
+
+unsafe {
+    float[8] a = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
+    float[8] b = [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0];
+
+    // --- 1. Scalar Addition (SISD) ---
+    // Requires 8 separate addition instructions and jumps
+    float[8] scalar_res = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    for (int i = 0; i < 8; i = i + 1) {
+        scalar_res[i] = a[i] + b[i];
+    }
+
+    // --- 2. SIMD Addition ---
+    // Requires 1 hardware addition instruction
+    float[8] simd_res = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    float[8] rA = _mm256_loadu_ps(&a[0]);
+    float[8] rB = _mm256_loadu_ps(&b[0]);
+    _mm256_storeu_ps(&simd_res[0], _mm256_add_ps(rA, rB));
+
+    println(`Scalar Output[0]: ${scalar_res[0]}`);
+    println(`SIMD Output[0]: ${simd_res[0]}`);
+}

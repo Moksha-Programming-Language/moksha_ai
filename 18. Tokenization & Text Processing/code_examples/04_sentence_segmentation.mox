@@ -1,0 +1,23 @@
+// Splits a document into sentences based on periods
+public int segment_sentences(char[] doc, int doc_len, int[] sentence_boundaries) {
+    int count = 0;
+    for (int i = 0; i < doc_len; i = i + 1) {
+        if (doc[i] == '.') {
+            sentence_boundaries[count] = i;
+            count = count + 1;
+        }
+    }
+    return count;
+}
+
+void main() {
+    // "Hi. Bye." is 8 chars + 1 = 9
+    char[9] doc = "Hi. Bye.";
+
+    int[] boundaries = []; resize(boundaries, 10);
+    int num_sentences = segment_sentences(doc, 8, boundaries);
+
+    println(`Found ${num_sentences} sentences.`);
+    println(`Sentence 1 ends at index ${boundaries[0]}`);
+    println(`Sentence 2 ends at index ${boundaries[1]}`);
+}

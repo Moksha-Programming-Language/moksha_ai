@@ -1,0 +1,12 @@
+// Tests built-in float-to-int conversion logic
+void test_rounding() {
+    float val = 3.7f32;
+    float neg_val = -3.7;
+
+    println("Floor 3.7: " + floor(val));       // 3.0
+    println("Ceil 3.7: " + ceil(val));         // 4.0
+    println("Round 3.7: " + round(val));       // 4.0
+    println("Truncate -3.7: " + trunc(neg_val)); // -3.0
+}
+
+test_rounding();

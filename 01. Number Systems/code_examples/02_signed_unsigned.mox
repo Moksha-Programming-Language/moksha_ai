@@ -1,0 +1,20 @@
+// Tests basic ABI types and sign extension
+void test_signed_unsigned() {
+    char quantized_weight = -120;
+    unsigned char pixel_val = 255;
+
+    short audio_sample = -32000;
+    unsigned short index = 65000;
+
+    int counter = -100000;
+    unsigned int ptr_offset = 4000000000;
+
+    println("Signed Char: " + int(quantized_weight));
+    println("Unsigned Char: " + pixel_val);
+    println("Signed Short: " + audio_sample);
+    println("Unsigned Short: " + index);
+    println("Signed Int: " + counter);
+    println("Unsigned Int: " + ptr_offset);
+}
+
+test_signed_unsigned();

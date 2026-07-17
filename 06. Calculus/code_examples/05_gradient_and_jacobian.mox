@@ -1,0 +1,25 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Function mapping R^2 -> R^2:
+// f1(x, y) = x^2 + y
+// f2(x, y) = 5x + sin(y)
+// The Jacobian is a 2x2 matrix containing the partial derivatives of all outputs to all inputs
+
+public Matrix compute_jacobian(float x, float y) {
+    Matrix J = new Matrix(2, 2);
+
+    // df1/dx = 2x, df1/dy = 1
+    J.set(0, 0, 2.0 * x);
+    J.set(0, 1, 1.0);
+
+    // df2/dx = 5, df2/dy = cos(y)
+    J.set(1, 0, 5.0);
+    J.set(1, 1, cos(y));
+
+    return J;
+}
+
+Matrix J = compute_jacobian(2.0, 0.0);
+println("Jacobian Matrix evaluated at (2, 0):");
+println(`[${J.get(0,0)}, ${J.get(0,1)}]`);
+println(`[${J.get(1,0)}, ${J.get(1,1)}]`);

@@ -1,0 +1,30 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float sigmoid(float x) { return 1.0 / (1.0 + exp(-x)); }
+public float tanh_val(float x) {
+    float e2x = exp(2.0 * x); return (e2x - 1.0) / (e2x + 1.0);
+}
+
+void main() {
+    println("--- Single-Value LSTM Cell Forward Pass ---");
+    // Using scalar values to demonstrate the math clearly
+    float x_t = 1.0;
+    float h_prev = 0.5;
+    float c_prev = 0.2;
+
+    // Gate Weights (Simplified w_x * x + u_h * h)
+    float f = sigmoid((0.1 * x_t) + (0.8 * h_prev)); // Forget Gate
+    float i = sigmoid((0.5 * x_t) + (0.2 * h_prev)); // Input Gate
+    float o = sigmoid((0.3 * x_t) + (0.4 * h_prev)); // Output Gate
+    float c_tilde = tanh_val((0.9 * x_t) + (0.1 * h_prev)); // Candidate Cell
+
+    // Cell State Update (Additions instead of Multiplications fix vanishing grads!)
+    float c_new = (f * c_prev) + (i * c_tilde);
+
+    // Hidden State Update
+    float h_new = o * tanh_val(c_new);
+
+    println(`Forget Gate (f): ${f}`);
+    println(`New Cell State (c_new): ${c_new}`);
+    println(`New Hidden State (h_new): ${h_new}`);
+}

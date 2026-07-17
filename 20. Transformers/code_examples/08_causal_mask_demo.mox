@@ -1,0 +1,23 @@
+void main() {
+    println("--- Causal (Lower Triangular) Mask ---");
+    int SEQ = 3;
+
+    float[] logits = [
+        1.0, 1.0, 1.0,
+        1.0, 1.0, 1.0,
+        1.0, 1.0, 1.0
+    ];
+
+    // Token 'i' can only look at token 'j' if j <= i
+    for (int i = 0; i < SEQ; i = i + 1) {
+        for (int j = 0; j < SEQ; j = j + 1) {
+            if (j > i) {
+                logits[(i*SEQ)+j] = -1000000000.0;
+            }
+        }
+    }
+
+    println("T1 sees: [" + string(logits[0]) + ", " + string(logits[1]) + ", " + string(logits[2]) + "]");
+    println("T2 sees: [" + string(logits[3]) + ", " + string(logits[4]) + ", " + string(logits[5]) + "]");
+    println("T3 sees: [" + string(logits[6]) + ", " + string(logits[7]) + ", " + string(logits[8]) + "]");
+}

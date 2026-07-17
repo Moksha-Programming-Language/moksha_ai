@@ -1,0 +1,35 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Doolittle Algorithm for LU Decomposition (No Pivoting)
+Matrix A = new Matrix(3, 3);
+A.set(0,0, 4.0); A.set(0,1, 3.0); A.set(0,2, 2.0);
+A.set(1,0, -2.0); A.set(1,1, 2.0); A.set(1,2, 3.0);
+A.set(2,0, 3.0); A.set(2,1, -5.0); A.set(2,2, 2.0);
+
+Matrix L = Matrix.identity(3);
+Matrix U = new Matrix(3, 3);
+int n = 3;
+
+for (int i = 0; i < n; i = i + 1) {
+    // Upper Triangular U
+    for (int k = i; k < n; k = k + 1) {
+        float sum = 0.0;
+        for (int j = 0; j < i; j = j + 1) {
+            sum = sum + (L.get(i, j) * U.get(j, k));
+        }
+        U.set(i, k, A.get(i, k) - sum);
+    }
+
+    // Lower Triangular L
+    for (int k = i + 1; k < n; k = k + 1) {
+        float sum = 0.0;
+        for (int j = 0; j < i; j = j + 1) {
+            sum = sum + (L.get(k, j) * U.get(j, i));
+        }
+        L.set(k, i, (A.get(k, i) - sum) / U.get(i, i));
+    }
+}
+
+println(`LU Decomposition Complete.`);
+println(`U[0,0] = ${U.get(0,0)}, U[2,2] = ${U.get(2,2)}`);
+println(`L[1,0] = ${L.get(1,0)}, L[2,1] = ${L.get(2,1)}`);

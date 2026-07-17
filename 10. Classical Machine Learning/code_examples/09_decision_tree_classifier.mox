@@ -1,0 +1,67 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Finds the optimal split for a single node (Decision Stump)
+public void find_best_split(Matrix X, Vector y, Vector result_params) {
+    float best_gini = 999.0;
+    float best_feature = -1.0;
+    float best_threshold = -1.0;
+    int m = X.rows;
+    int n = X.cols;
+
+    for (int j = 0; j < n; j = j + 1) {
+        for (int i = 0; i < m; i = i + 1) {
+            float threshold = X.get(i, j);
+
+            // Calculate Gini for this split
+            float left_c0 = 0.0; float left_c1 = 0.0;
+            float right_c0 = 0.0; float right_c1 = 0.0;
+
+            for (int k = 0; k < m; k = k + 1) {
+                if (X.get(k, j) <= threshold) {
+                    if (y.data[k] == 0.0) left_c0 = left_c0 + 1.0; else left_c1 = left_c1 + 1.0;
+                } else {
+                    if (y.data[k] == 0.0) right_c0 = right_c0 + 1.0; else right_c1 = right_c1 + 1.0;
+                }
+            }
+
+            float left_total = left_c0 + left_c1;
+            float right_total = right_c0 + right_c1;
+
+            float gini_left = 0.0;
+            if (left_total > 0.0) {
+                float p0 = left_c0 / left_total; float p1 = left_c1 / left_total;
+                gini_left = 1.0 - (p0 * p0) - (p1 * p1);
+            }
+
+            float gini_right = 0.0;
+            if (right_total > 0.0) {
+                float p0 = right_c0 / right_total; float p1 = right_c1 / right_total;
+                gini_right = 1.0 - (p0 * p0) - (p1 * p1);
+            }
+
+            float weight_left = left_total / cast<float>(m);
+            float weight_right = right_total / cast<float>(m);
+            float current_gini = (weight_left * gini_left) + (weight_right * gini_right);
+
+            if (current_gini < best_gini) {
+                best_gini = current_gini;
+                best_feature = cast<float>(j);
+                best_threshold = threshold;
+            }
+        }
+    }
+    result_params.data[0] = best_feature;
+    result_params.data[1] = best_threshold;
+    result_params.data[2] = best_gini;
+}
+
+void main() {
+    Matrix X = new Matrix(4, 1);
+    X.set(0,0, 1.0); X.set(1,0, 2.0); X.set(2,0, 8.0); X.set(3,0, 9.0);
+    Vector y = new Vector(4); y.data = [0.0, 0.0, 1.0, 1.0];
+
+    Vector res = new Vector(3);
+    find_best_split(X, y, res);
+    println(`Best Split -> Feature: ${res.data[0]}, Threshold: ${res.data[1]}, Gini: ${res.data[2]}`);
+}

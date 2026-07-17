@@ -1,0 +1,38 @@
+// 1. Array of Structs (AoS) - Bad for SIMD Cache Locality
+// Loading 'x' pulls 'y' and 'z' into the CPU cache, wasting memory bandwidth
+struct ParticleAoS {
+    float x;
+    float y;
+    float z;
+}
+
+ParticleAoS[100] aos_particles;
+
+// 2. Struct of Arrays (SoA) - Ideal for SIMD
+// 'x' values are stored sequentially. Can be bulk-loaded into AVX registers.
+struct ParticleSoA {
+    float[100] x;
+    float[100] y;
+    float[100] z;
+}
+
+ParticleSoA soa_particles = new ParticleSoA();
+
+// Initialize
+for(int i = 0; i < 100; i = i + 1) {
+    aos_particles[i].x = 1.0;
+    soa_particles.x[i] = 1.0;
+}
+
+// Processing X coordinates
+float sum_aos = 0.0;
+for(int i = 0; i < 100; i = i + 1) {
+    sum_aos = sum_aos + aos_particles[i].x; // Cache line polluted with Y/Z
+}
+
+float sum_soa = 0.0;
+for(int i = 0; i < 100; i = i + 1) {
+    sum_soa = sum_soa + soa_particles.x[i]; // Perfectly contiguous loads
+}
+
+println(`AoS Sum: ${sum_aos}, SoA Sum: ${sum_soa}`);

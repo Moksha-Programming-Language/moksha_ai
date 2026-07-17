@@ -1,0 +1,9 @@
+import { Matrix } from "Matrix"
+
+Matrix A = new Matrix(2, 2);
+A.set(0,0, 4.0); A.set(0,1, 6.0);
+A.set(1,0, 3.0); A.set(1,1, 8.0);
+
+// Det = (4*8) - (6*3) = 32 - 18 = 14
+float det = A.determinant2x2();
+println(`Determinant of A: ${det}`);

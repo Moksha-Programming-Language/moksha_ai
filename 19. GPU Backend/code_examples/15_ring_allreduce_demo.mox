@@ -1,0 +1,41 @@
+// GPU Node in the Ring
+async void run_gpu_node(int id, Channel<float> recv_ch, Channel<float> send_ch, Channel<int> done_ch) {
+    // 1. Scatter-Reduce Phase (Send my chunk to neighbor, receive chunk from previous)
+    await send_ch.send(10.0);
+    float incoming_reduce = await recv_ch.recv();
+    println("GPU " + string(id) + " reduced incoming chunk.");
+
+    await yield(); // Hardware sync
+
+    // 2. All-Gather Phase (Pass the fully summed chunk around)
+    await send_ch.send(incoming_reduce);
+    float final_gather = await recv_ch.recv();
+    println("GPU " + string(id) + " gathered final gradient.");
+
+    await done_ch.send(1);
+}
+
+async void main() {
+    println("--- Ring All-Reduce Gradient Synchronization ---");
+    println("Used by NCCL to efficiently sync gradients across many GPUs.\n");
+    println("Topology: GPU0 -> GPU1 -> GPU2 -> GPU3 -> GPU0 (Ring)\n");
+
+    // Channels act as PCIe/NVLink buses between GPUs
+    shared Channel<float> link_0_1 = new Channel<float>(1);
+    shared Channel<float> link_1_2 = new Channel<float>(1);
+    shared Channel<float> link_2_3 = new Channel<float>(1);
+    shared Channel<float> link_3_0 = new Channel<float>(1);
+
+    shared Channel<int> done = new Channel<int>(4);
+
+    // Spawn the 4 GPUs asynchronously
+    spawn(async () => { await run_gpu_node(0, link_3_0, link_0_1, done); });
+    spawn(async () => { await run_gpu_node(1, link_0_1, link_1_2, done); });
+    spawn(async () => { await run_gpu_node(2, link_1_2, link_2_3, done); });
+    spawn(async () => { await run_gpu_node(3, link_2_3, link_3_0, done); });
+
+    for(int i = 0; i < 4; i = i + 1) { await done.recv(); }
+
+    println("\nResult: Every GPU now has the exact same averaged gradient.");
+    println("Bandwidth is perfectly distributed. No single GPU becomes a bottleneck!");
+}

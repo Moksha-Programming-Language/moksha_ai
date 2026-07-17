@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Computes variance in a single pass over a stream without catastrophic cancellation.
+public float welford_variance(Vector data) {
+    float mean = 0.0;
+    float M2 = 0.0;
+
+    for (int i = 0; i < data.size; i = i + 1) {
+        float count = cast<float>(i + 1);
+        float delta = data.data[i] - mean;
+        mean = mean + (delta / count);
+        float delta2 = data.data[i] - mean;
+        M2 = M2 + (delta * delta2);
+    }
+
+    if (data.size < 2) return 0.0;
+    return M2 / cast<float>(data.size - 1);
+}
+
+Vector data = new Vector(3);
+data.data = [10.0, 20.0, 30.0];
+println(`Variance: ${welford_variance(data)}`);

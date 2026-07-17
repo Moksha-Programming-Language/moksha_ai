@@ -1,0 +1,17 @@
+// Calculates the standard deviation boundaries for initialization
+public float get_xavier_std(int fan_in, int fan_ot) {
+    return sqrt(2.0 / cast<float>(fan_in + fan_ot));
+}
+
+public float get_he_std(int fan_in) {
+    return sqrt(2.0 / cast<float>(fan_in));
+}
+
+void main() {
+    int fan_in = 512;
+    int fan_ot = 256;
+
+    println(`For a Dense(${fan_in}, ${fan_ot}) layer:`);
+    println(`Xavier (Glorot) StdDev (Best for Tanh): ${get_xavier_std(fan_in, fan_ot)}`);
+    println(`He (Kaiming) StdDev (Best for ReLU):    ${get_he_std(fan_in)}`);
+}

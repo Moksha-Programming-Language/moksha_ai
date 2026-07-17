@@ -1,0 +1,31 @@
+async void evaluate_network_layer_block(float[] inputs, float[] potentials, float threshold, int block_id, Channel<int> done) {
+    // Simulating 2 neurons being evaluated in this network layer block
+    for (int n = 0; n < 2; n = n + 1) {
+        int idx = (block_id * 2) + n;
+        potentials[idx] = (potentials[idx] * 0.9) + inputs[idx]; // Decay + Integrate
+
+        if (potentials[idx] >= threshold) {
+            println("Block " + string(block_id) + " | Neuron " + string(idx) + " generated a Layer Spike Event!");
+            potentials[idx] = -65.0; // Resting potential reset
+        }
+    }
+    await done.send(1);
+}
+
+async void main() {
+    println("--- Layered SNN Network Simulator Execution ---");
+
+    float[] inputs = [10.0, 20.0, 5.0, 16.0];
+    float[] potentials = [-65.0, -60.0, -63.0, -55.0];
+    float threshold = -50.0;
+
+    shared Channel<int> done_ch = new Channel<int>(2);
+
+    // Dispatch evaluation across separate async hardware blocks
+    spawn(async () => { await evaluate_network_layer_block(inputs, potentials, threshold, 0, done_ch); });
+    spawn(async () => { await evaluate_network_layer_block(inputs, potentials, threshold, 1, done_ch); });
+
+    await done_ch.recv();
+    await done_ch.recv();
+    println("Layer update cycle complete.");
+}

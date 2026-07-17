@@ -1,0 +1,14 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Demonstrates naive summation which is prone to accumulating rounding errors.
+public float naive_summation(Vector arr) {
+    float sum = 0.0;
+    for (int i = 0; i < arr.size; i = i + 1) {
+        sum = sum + arr.data[i];
+    }
+    return sum;
+}
+
+Vector v = new Vector(3);
+v.data[0] = 0.1; v.data[1] = 0.1; v.data[2] = 0.1;
+println(`Naive Summation: ${naive_summation(v)}`);

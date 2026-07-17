@@ -1,0 +1,19 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// A vector in our standard Cartesian (X,Y) basis
+Vector v_std = new Vector(2);
+v_std.data[0] = 5.0;
+v_std.data[1] = 5.0;
+
+// The transformation matrix defining our NEW basis
+Matrix B = new Matrix(2, 2);
+B.set(0, 0, 2.0); B.set(0, 1, 1.0);
+B.set(1, 0, 1.0); B.set(1, 1, 3.0);
+
+// To find the coordinates of `v_std` in the new basis `B`,
+// we multiply it by the inverse of B.  v_new = B^-1 * v_std
+Matrix B_inv = B.inverse2x2();
+Vector v_new = B_inv.multiply_vector(v_std);
+
+println(`Coordinates in new basis: [${v_new.data[0]}, ${v_new.data[1]}]`);

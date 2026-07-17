@@ -1,0 +1,9 @@
+import { Vector } from "Vector"
+
+Vector target = new Vector(2); target.data = [1.0, 1.0];
+Vector[] database = [new Vector(2), new Vector(2)];
+database[0].data = [1.0, 1.0];
+database[1].data = [5.0, 5.0];
+for (int i = 0; i < 2; i = i + 1) {
+    println(`Similarity to item ${i}: ${target.dot(database[i])}`);
+}

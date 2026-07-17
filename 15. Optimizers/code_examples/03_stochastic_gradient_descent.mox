@@ -1,0 +1,22 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// SGD computes the gradient and updates the weight for EVERY SINGLE data point.
+int dataset_size = 4;
+Vector x = new Vector(dataset_size); x.data = [1.0, 2.0, 3.0, 4.0];
+Vector y = new Vector(dataset_size); y.data = [2.0, 4.0, 6.0, 8.0]; // y = 2x
+
+float w = 0.0;
+float lr = 0.05;
+
+for (int epoch = 1; epoch <= 1; epoch = epoch + 1) {
+    for (int i = 0; i < dataset_size; i = i + 1) {
+        // 1. Compute for single item
+        float pred = w * x.data[i];
+        float error = pred - y.data[i];
+        float grad = 2.0 * error * x.data[i];
+
+        // 2. Take IMMEDIATE step
+        w = w - (lr * grad);
+        println(`Point ${i} | SGD Weight: ${w}`);
+    }
+}

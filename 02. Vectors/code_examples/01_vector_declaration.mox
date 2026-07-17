@@ -1,0 +1,9 @@
+import { Vector } from "Vector"
+
+Vector v = new Vector(3);
+v.data[0] = 1.0;
+v.data[1] = 2.0;
+v.data[2] = 3.0;
+
+println(`Vector: ${v.data[0]}, ${v.data[1]}, ${v.data[2]}`);
+println(`Size: ${v.size}`);

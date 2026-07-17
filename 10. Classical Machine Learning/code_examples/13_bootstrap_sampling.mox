@@ -1,0 +1,30 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+int global_seed = 999;
+int rand_int(int maxx) {
+    global_seed = ((1103515245 * global_seed) + 12345) & 2147483647;
+    return global_seed % maxx;
+}
+
+// Creates a bootstrap dataset (sampling with replacement)
+public void generate_bootstrap_sample(Matrix X_orig, Matrix X_boot) {
+    int m = X_orig.rows;
+    for (int i = 0; i < m; i = i + 1) {
+        int random_idx = rand_int(m);
+        for (int j = 0; j < X_orig.cols; j = j + 1) {
+            X_boot.set(i, j, X_orig.get(random_idx, j));
+        }
+    }
+}
+
+void main() {
+    Matrix X = new Matrix(5, 1);
+    X.set(0,0, 10.0); X.set(1,0, 20.0); X.set(2,0, 30.0); X.set(3,0, 40.0); X.set(4,0, 50.0);
+
+    Matrix boot = new Matrix(5, 1);
+    generate_bootstrap_sample(X, boot);
+
+    println("Bootstrap Sample (With Replacement):");
+    for(int i=0; i<5; i=i+1) println(boot.get(i,0));
+}

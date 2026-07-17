@@ -1,0 +1,68 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+float dist_sq(Matrix X, int row, Matrix C, int c_row) {
+    float sum = 0.0;
+    for (int i = 0; i < X.cols; i = i + 1) {
+        float diff = X.get(row, i) - C.get(c_row, i);
+        sum = sum + (diff * diff);
+    }
+    return sum;
+}
+
+// Single Lloyd's Algorithm Iteration
+public void kmeans_step(Matrix X, Matrix Centroids, Vector assignments) {
+    int m = X.rows;
+    int k = Centroids.rows;
+    int dims = X.cols;
+
+    // 1. Assign to nearest centroid
+    for (int i = 0; i < m; i = i + 1) {
+        float min_dist = 999999.0;
+        int best_k = 0;
+        for (int c = 0; c < k; c = c + 1) {
+            float d = dist_sq(X, i, Centroids, c);
+            if (d < min_dist) { min_dist = d; best_k = c; }
+        }
+        assignments.data[i] = cast<float>(best_k);
+    }
+
+    // 2. Update centroids
+    Vector counts = new Vector(k);
+    for(int i=0; i<k; i=i+1) { counts.data[i] = 0.0; }
+    for(int r=0; r<k; r=r+1) { for(int c=0; c<dims; c=c+1) Centroids.set(r, c, 0.0); }
+
+    for (int i = 0; i < m; i = i + 1) {
+        int c_idx = cast<int>(assignments.data[i]);
+        counts.data[c_idx] = counts.data[c_idx] + 1.0;
+        for (int d = 0; d < dims; d = d + 1) {
+            Centroids.set(c_idx, d, Centroids.get(c_idx, d) + X.get(i, d));
+        }
+    }
+
+    for (int c = 0; c < k; c = c + 1) {
+        if (counts.data[c] > 0.0) {
+            for (int d = 0; d < dims; d = d + 1) {
+                Centroids.set(c, d, Centroids.get(c, d) / counts.data[c]);
+            }
+        }
+    }
+}
+
+void main() {
+    Matrix X = new Matrix(4, 2);
+    X.set(0,0, 0.0); X.set(0,1, 0.0);
+    X.set(1,0, 1.0); X.set(1,1, 1.0);
+    X.set(2,0, 10.0); X.set(2,1, 10.0);
+    X.set(3,0, 11.0); X.set(3,1, 11.0);
+
+    Matrix C = new Matrix(2, 2);
+    C.set(0,0, 0.0); C.set(0,1, 0.0); // Init C0 at pt 0
+    C.set(1,0, 10.0); C.set(1,1, 10.0); // Init C1 at pt 2
+
+    Vector assignments = new Vector(4);
+    kmeans_step(X, C, assignments);
+
+    println(`Pt 1 assigned to cluster: ${assignments.data[1]}`);
+    println(`Pt 3 assigned to cluster: ${assignments.data[3]}`);
+}

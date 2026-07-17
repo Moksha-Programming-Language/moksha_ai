@@ -1,0 +1,17 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Principal Component Analysis: Projects data onto the eigenvector with highest variance.
+public float project_1d_pca(Vector data_point, Vector principal_component) {
+    // Conceptually: result = data_point DOT eigenvector
+    float projection = 0.0;
+    for (int i = 0; i < data_point.size; i = i + 1) {
+        projection = projection + (data_point.data[i] * principal_component.data[i]);
+    }
+    return projection;
+}
+
+void main() {
+    Vector pt = new Vector(2); pt.data = [2.0, 3.0];
+    Vector pc = new Vector(2); pc.data = [0.707, 0.707]; // Unit length eigenvector
+    println(`1D PCA Projection length: ${project_1d_pca(pt, pc)}`);
+}

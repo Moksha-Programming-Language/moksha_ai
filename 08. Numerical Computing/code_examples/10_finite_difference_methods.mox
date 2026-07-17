@@ -1,0 +1,10 @@
+// Approximates f'(x) using the central difference method for f(x) = x^3.
+float f_cubic(float x) {
+    return x * x * x;
+}
+
+public float central_difference(float x, float h) {
+    return (f_cubic(x + h) - f_cubic(x - h)) / (2.0 * h);
+}
+
+println(`Derivative of x^3 at x=2: ${central_difference(2.0, 1e-4)}`);

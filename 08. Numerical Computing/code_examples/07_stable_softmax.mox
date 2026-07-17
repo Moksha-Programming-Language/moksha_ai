@@ -1,0 +1,33 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Prevents overflow in exponentiation by shifting values relative to the maximum logit.
+public Vector stable_softmax(Vector logits) {
+    Vector probs = new Vector(logits.size);
+    if (logits.size == 0) return probs;
+
+    float max_logit = logits.data[0];
+    for (int i = 1; i < logits.size; i = i + 1) {
+        if (logits.data[i] > max_logit) {
+            max_logit = logits.data[i];
+        }
+    }
+
+    float sum_exp = 0.0;
+    for (int i = 0; i < logits.size; i = i + 1) {
+        probs.data[i] = exp(logits.data[i] - max_logit);
+        sum_exp = sum_exp + probs.data[i];
+    }
+
+    for (int i = 0; i < probs.size; i = i + 1) {
+        probs.data[i] = probs.data[i] / sum_exp;
+    }
+
+    return probs;
+}
+
+void main() {
+    Vector logits = new Vector(3);
+    logits.data[0] = 2.0; logits.data[1] = 1.0; logits.data[2] = 0.1;
+    Vector probs = stable_softmax(logits);
+    println(`Softmax: [${probs.data[0]}, ${probs.data[1]}, ${probs.data[2]}]`);
+}

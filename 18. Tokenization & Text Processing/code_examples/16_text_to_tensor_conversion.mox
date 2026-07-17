@@ -1,0 +1,24 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Once text is fully cleaned, tokenized, and padded, it crosses the bridge
+// from standard arrays into mathematical Tensors for the Neural Network.
+public Vector convert_tokens_to_tensor(int[] tokens, int seq_len) {
+    Vector v = new Vector(seq_len);
+    for (int i = 0; i < seq_len; i = i + 1) {
+        // Tensors operate on floats
+        v.data[i] = cast<float>(tokens[i]);
+    }
+    return v;
+}
+
+void main() {
+    // Array of final IDs coming out of the preprocessing pipeline
+    int[] pipeline_output = []; resize(pipeline_output, 5);
+    pipeline_output[0]=101; pipeline_output[1]=104; pipeline_output[2]=105; pipeline_output[3]=102; pipeline_output[4]=0;
+
+    // Bridge to Neural Network Layer
+    Vector text_tensor = convert_tokens_to_tensor(pipeline_output, 5);
+
+    println("Text successfully cast into mathematical domain!");
+    println(`Tensor values: [${text_tensor.data[0]}, ${text_tensor.data[1]}, ${text_tensor.data[2]}]`);
+}

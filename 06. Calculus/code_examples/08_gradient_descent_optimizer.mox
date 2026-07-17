@@ -1,0 +1,28 @@
+// Optimizing a simple convex function: L(w) = w^2 + 5
+// The minimum is clearly at w = 0.
+float compute_loss(float w) {
+    return (w * w) + 5.0;
+}
+
+float compute_gradient(float w) {
+    return 2.0 * w; // Derivative of w^2 + 5
+}
+
+float w = 10.0; // Initial random weight guess
+float learning_rate = 0.1;
+int epochs = 20;
+
+println(`Initial Weight: ${w}, Initial Loss: ${compute_loss(w)}`);
+
+for (int step = 1; step <= epochs; step = step + 1) {
+    // 1. Calculate gradient of the current loss
+    float grad = compute_gradient(w);
+
+    // 2. Update weight in the opposite direction of the gradient
+    w = w - (learning_rate * grad);
+
+    if (step % 5 == 0) {
+        println(`Epoch ${step}: Weight = ${w}, Loss = ${compute_loss(w)}`);
+    }
+}
+println(`Final optimized weight: ${w} (approaching 0.0)`);

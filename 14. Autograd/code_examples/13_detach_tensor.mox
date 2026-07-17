@@ -1,0 +1,17 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// z = detach(x) * y
+// Gradient should flow to y, but be STOPPED from reaching x.
+
+int x = g.add_input(2.0, true);
+int y = g.add_input(3.0, true);
+
+int detached_x = g.add_op(6, x, -1); // Op 6 is Detach
+int z = g.add_op(4, detached_x, y); // Mul
+
+g.backward(z);
+
+println(`Gradient dL/dy: ${g.grads[y]} (Flows normally)`);
+println(`Gradient dL/dx: ${g.grads[x]} (Stopped by Detach!)`); // Expected 0.0

@@ -1,0 +1,19 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// A single neuron: y = sum(w * x) + b
+public float perceptron_forward(Vector x, Vector w, float b) {
+    float sum = 0.0;
+    for (int i = 0; i < x.size; i = i + 1) {
+        sum = sum + (x.data[i] * w.data[i]);
+    }
+    return sum + b;
+}
+
+void main() {
+    Vector x = new Vector(3); x.data = [1.5, 2.0, -1.0];
+    Vector w = new Vector(3); w.data = [0.5, -0.2, 0.8];
+    float b = 0.1;
+
+    float ot = perceptron_forward(x, w, b);
+    println(`Perceptron otput: ${ot}`); // Expected: 1.5*0.5 + 2*-0.2 + -1*0.8 + 0.1 = -0.35
+}

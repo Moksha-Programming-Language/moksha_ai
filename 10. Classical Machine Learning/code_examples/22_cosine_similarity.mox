@@ -1,0 +1,18 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public float cosine_similarity(Vector a, Vector b) {
+    float dot_prod = a.dot(b);
+    float mag_a = a.magnitude();
+    float mag_b = b.magnitude();
+    if (mag_a == 0.0 || mag_b == 0.0) return 0.0;
+    return dot_prod / (mag_a * mag_b);
+}
+
+void main() {
+    Vector a = new Vector(2); a.data = [1.0, 0.0];
+    Vector b = new Vector(2); b.data = [0.0, 1.0]; // Orthogonal
+    Vector c = new Vector(2); c.data = [2.0, 0.0]; // Parallel
+
+    println(`Cosine Sim (Orthogonal): ${cosine_similarity(a, b)}`);
+    println(`Cosine Sim (Parallel): ${cosine_similarity(a, c)}`);
+}

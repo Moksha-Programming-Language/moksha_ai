@@ -1,0 +1,14 @@
+float grad_vanish = 1.0;
+float grad_explode = 1.0;
+
+float w_vanish = 0.5; // Weight < 1
+float w_explode = 1.5; // Weight > 1
+
+for (int t = 0; t < 20; t = t + 1) {
+    grad_vanish = grad_vanish * w_vanish;
+    grad_explode = grad_explode * w_explode;
+}
+
+println("After 20 Time Steps of BPTT:");
+println(`Vanishing Gradient (W=0.5): ${grad_vanish} (Approaches 0)`);
+println(`Exploding Gradient (W=1.5): ${grad_explode} (Grows to infinity)`);

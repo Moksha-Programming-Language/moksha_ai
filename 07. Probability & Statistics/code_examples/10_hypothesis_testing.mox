@@ -1,0 +1,30 @@
+// Demonstrating a One-Sample Z-Test
+// We test if a sample mean significantly differs from a known population mean.
+
+// Null Hypothesis (H0): sample_mean == population_mean
+// Alternative Hypothesis (H1): sample_mean != population_mean
+
+float population_mean = 50.0;
+float population_stddev = 5.0;
+
+float sample_mean = 52.5;
+float sample_size = 30.0;
+
+// The Z-score measures how many standard errors the sample mean is from the population mean.
+// Formula: Z = (x_bar - mu) / (sigma / sqrt(n))
+
+float standard_error = population_stddev / sqrt(sample_size);
+float z_score = (sample_mean - population_mean) / standard_error;
+
+println(`Population Mean: ${population_mean}, StdDev: ${population_stddev}`);
+println(`Sample Mean: ${sample_mean}, Sample Size: ${sample_size}`);
+println(`Standard Error: ${standard_error}`);
+println(`Calculated Z-Score: ${z_score}`);
+
+// In a standard normal distribution, a Z-score > 1.96 or < -1.96 indicates
+// statistical significance at the 95% confidence level (alpha = 0.05).
+if (z_score > 1.96 || z_score < -1.96) {
+    println("Result: Reject the Null Hypothesis (Statistically Significant).");
+} else {
+    println("Result: Fail to reject the Null Hypothesis.");
+}

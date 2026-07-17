@@ -1,0 +1,37 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Basic 2D Convolution (Stride=1, Padding=0)
+public Matrix conv2d(Matrix img, Matrix kernel) {
+    int ot_rows = img.rows - kernel.rows + 1;
+    int ot_cols = img.cols - kernel.cols + 1;
+    Matrix otput = new Matrix(ot_rows, ot_cols);
+
+    for (int i = 0; i < ot_rows; i = i + 1) {
+        for (int j = 0; j < ot_cols; j = j + 1) {
+            float sum = 0.0;
+            // Dot product between Kernel and Image Patch
+            for (int ki = 0; ki < kernel.rows; ki = ki + 1) {
+                for (int kj = 0; kj < kernel.cols; kj = kj + 1) {
+                    sum = sum + (img.get(i + ki, j + kj) * kernel.get(ki, kj));
+                }
+            }
+            otput.set(i, j, sum);
+        }
+    }
+    return otput;
+}
+
+void main() {
+    Matrix img = new Matrix(3, 3);
+    img.set(0,0, 1.0); img.set(0,1, 2.0); img.set(0,2, 3.0);
+    img.set(1,0, 4.0); img.set(1,1, 5.0); img.set(1,2, 6.0);
+    img.set(2,0, 7.0); img.set(2,1, 8.0); img.set(2,2, 9.0);
+
+    Matrix kernel = new Matrix(2, 2); // Edge detector
+    kernel.set(0,0,  1.0); kernel.set(0,1,  0.0);
+    kernel.set(1,0,  0.0); kernel.set(1,1, -1.0);
+
+    Matrix ot = conv2d(img, kernel);
+    println(`Conv ot [0,0]: ${ot.get(0,0)}`); // (1*1) + (5*-1) = -4
+    println(`Conv ot [1,1]: ${ot.get(1,1)}`); // (5*1) + (9*-1) = -4
+}

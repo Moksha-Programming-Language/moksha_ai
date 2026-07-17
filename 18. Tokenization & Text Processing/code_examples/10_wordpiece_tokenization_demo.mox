@@ -1,0 +1,25 @@
+// Simulating greedy longest-prefix matching for subwords
+public int wordpiece_tokenize(char[] word, int len, int[] out_tokens) {
+    // Simulated Dictionary:
+    // word: "unbelievable"
+    // "un" = 10, "##believ" = 11, "##able" = 12
+
+    if (len == 12 && word[0] == 'u' && word[1] == 'n') {
+        out_tokens[0] = 10;
+        out_tokens[1] = 11;
+        out_tokens[2] = 12;
+        return 3; // 3 subword tokens generated
+    }
+    out_tokens[0] = 1; // UNK
+    return 1;
+}
+
+void main() {
+    char[13] word = "unbelievable";
+    int[] tokens = []; resize(tokens, 10);
+
+    int num_tokens = wordpiece_tokenize(word, 12, tokens);
+
+    println(`Word split into ${num_tokens} WordPiece tokens.`);
+    println(`Tokens: [${tokens[0]}, ${tokens[1]}, ${tokens[2]}]`);
+}

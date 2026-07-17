@@ -1,0 +1,21 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Diagnoses the state of the model based on Train and Test MSE
+public void diagnose_fit(float train_error, float test_error, float acceptable_error) {
+    if (train_error > acceptable_error && test_error > acceptable_error) {
+        println("Diagnosis: Underfitting (High Bias). Model is too simple.");
+    } else if (train_error <= acceptable_error && test_error > acceptable_error) {
+        println("Diagnosis: Overfitting (High Variance). Model memorized training data.");
+    } else if (train_error <= acceptable_error && test_error <= acceptable_error) {
+        println("Diagnosis: Optimal Fit. Model generalizes well.");
+    } else {
+        println("Diagnosis: Unusual State. Test error is lower than Train error.");
+    }
+}
+
+void main() {
+    float acceptable_mse = 0.5;
+    println("Model A:"); diagnose_fit(2.5, 2.8, acceptable_mse);
+    println("Model B:"); diagnose_fit(0.1, 3.2, acceptable_mse);
+    println("Model C:"); diagnose_fit(0.2, 0.3, acceptable_mse);
+}

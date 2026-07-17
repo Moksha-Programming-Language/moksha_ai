@@ -1,0 +1,19 @@
+import { AutogradGraph } from "./AutogradGraph"
+
+AutogradGraph g = new AutogradGraph(100);
+
+// y = x * 2
+// z = y * 3
+// dz/dx = dz/dy * dy/dx = 3 * 2 = 6
+
+int x = g.add_input(5.0, true);
+int c2 = g.add_const(2.0);
+int c3 = g.add_const(3.0);
+
+int y = g.add_op(4, x, c2); // Mul
+int z = g.add_op(4, y, c3); // Mul
+
+g.backward(z);
+
+println(`Result z: ${g.values[z]}`);
+println(`Chain Rule Gradient dz/dx: ${g.grads[x]}`); // Expected 6

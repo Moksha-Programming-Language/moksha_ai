@@ -1,0 +1,30 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Adds 'p' zeros around the border of the matrix
+public Matrix apply_padding(Matrix img, int p) {
+    int n_rows = img.rows + (2 * p);
+    int n_cols = img.cols + (2 * p);
+    Matrix padded = new Matrix(n_rows, n_cols);
+
+    // Matrix initializes to 0.0, just copy the inner image
+    for (int i = 0; i < img.rows; i = i + 1) {
+        for (int j = 0; j < img.cols; j = j + 1) {
+            padded.set(i + p, j + p, img.get(i, j));
+        }
+    }
+    return padded;
+}
+
+void main() {
+    Matrix img = new Matrix(2, 2);
+    img.set(0,0, 1.0); img.set(0,1, 1.0);
+    img.set(1,0, 1.0); img.set(1,1, 1.0);
+
+    int padding = 1;
+    Matrix padded_img = apply_padding(img, padding);
+
+    println(`Original Size: ${img.rows}x${img.cols}`);
+    println(`Padded Size (P=1): ${padded_img.rows}x${padded_img.cols}`);
+    println(`Top-Left padded pixel: ${padded_img.get(0, 0)} (Expected 0)`);
+    println(`Inner pixel: ${padded_img.get(1, 1)} (Expected 1)`);
+}

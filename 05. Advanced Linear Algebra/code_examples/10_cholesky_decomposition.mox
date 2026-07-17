@@ -1,0 +1,31 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// Cholesky factors a Symmetric Positive-Definite Matrix A into L * L^T
+// It is 2x faster than LU decomposition and uses half the memory.
+Matrix A = new Matrix(3, 3);
+A.set(0,0, 4.0); A.set(0,1, 12.0); A.set(0,2, -16.0);
+A.set(1,0, 12.0); A.set(1,1, 37.0); A.set(1,2, -43.0);
+A.set(2,0, -16.0); A.set(2,1, -43.0); A.set(2,2, 98.0);
+
+Matrix L = new Matrix(3, 3);
+int n = 3;
+
+for (int i = 0; i < n; i = i + 1) {
+    for (int j = 0; j <= i; j = j + 1) {
+        float sum = 0.0;
+        for (int k = 0; k < j; k = k + 1) {
+            sum = sum + (L.get(i, k) * L.get(j, k));
+        }
+
+        if (i == j) {
+            L.set(i, j, sqrt(A.get(i, i) - sum));
+        } else {
+            L.set(i, j, (A.get(i, j) - sum) / L.get(j, j));
+        }
+    }
+}
+
+println("Cholesky Lower Matrix L:");
+println(`[${L.get(0,0)}, 0.0, 0.0]`);
+println(`[${L.get(1,0)}, ${L.get(1,1)}, 0.0]`);
+println(`[${L.get(2,0)}, ${L.get(2,1)}, ${L.get(2,2)}]`);

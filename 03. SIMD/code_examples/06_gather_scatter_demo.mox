@@ -1,0 +1,27 @@
+// Large pool of sparse data
+float[10] memory_pool = [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0];
+
+// Non-contiguous memory indices
+int[4] indices = [1, 4, 7, 9];
+
+// 1. GATHER: Loading sparse memory into a dense working set
+float[4] dense_working_set;
+for (int i = 0; i < 4; i = i + 1) {
+    dense_working_set[i] = memory_pool[indices[i]];
+}
+
+println(`Gathered Data: [${dense_working_set[0]}, ${dense_working_set[1]}, ${dense_working_set[2]}, ${dense_working_set[3]}]`);
+
+// 2. COMPUTE: Perform dense computation (e.g., vectorized SIMD add)
+for (int i = 0; i < 4; i = i + 1) {
+    dense_working_set[i] = dense_working_set[i] + 5.0;
+}
+
+// 3. SCATTER: Writing dense registers back out to sparse memory addresses
+for (int i = 0; i < 4; i = i + 1) {
+    memory_pool[indices[i]] = dense_working_set[i];
+}
+
+println("Scattered Data updated.");
+println(`memory_pool[1]: ${memory_pool[1]} (was 10.0)`);
+println(`memory_pool[4]: ${memory_pool[4]} (was 40.0)`);

@@ -1,0 +1,23 @@
+// Explicit FFI to LLVM AVX (256-bit) intrinsics
+extern "llvm.x86.avx.loadu.ps.256" float[8] _mm256_loadu_ps(*float ptr);
+extern "llvm.x86.avx.add.ps.256" float[8] _mm256_add_ps(float[8] a, float[8] b);
+extern "llvm.x86.avx.storeu.ps.256" void _mm256_storeu_ps(*float ptr, float[8] val);
+
+unsafe {
+    float[8] vecA = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+    float[8] vecB = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0];
+    float[8] vecOut = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+
+    // 1. Load 8 floats simultaneously (256 bits) into hardware registers
+    float[8] regA = _mm256_loadu_ps(&vecA[0]);
+    float[8] regB = _mm256_loadu_ps(&vecB[0]);
+
+    // 2. Perform a single hardware addition on all 8 lanes
+    float[8] regRes = _mm256_add_ps(regA, regB);
+
+    // 3. Store the 8 floats back to memory
+    _mm256_storeu_ps(&vecOut[0], regRes);
+
+    println(`SIMD Intrinsic Add Result[0]: ${vecOut[0]}`);
+    println(`SIMD Intrinsic Add Result[7]: ${vecOut[7]}`);
+}

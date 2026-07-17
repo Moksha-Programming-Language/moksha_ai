@@ -1,0 +1,25 @@
+extern "llvm.x86.avx.loadu.ps.256" float[8] _mm256_loadu_ps(*float ptr);
+extern "llvm.x86.avx.mul.ps.256" float[8] _mm256_mul_ps(float[8] a, float[8] b);
+extern "llvm.x86.avx.storeu.ps.256" void _mm256_storeu_ps(*float ptr, float[8] val);
+
+float[8] a = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+float[8] b = [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0];
+// Extract the wide register back to accessible stack memory
+float[8] temp = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+
+unsafe {
+    // 1. SIMD Vector Multiplication (Parallel math)
+    float[8] rA = _mm256_loadu_ps(&a[0]);
+    float[8] rB = _mm256_loadu_ps(&b[0]);
+    float[8] rMul = _mm256_mul_ps(rA, rB);
+
+    _mm256_storeu_ps(&temp[0], rMul);
+}
+
+// 2. Horizontal sum reduction (Scalar math summing the array together)
+float dot_result = 0.0;
+for (int i = 0; i < 8; i = i + 1) {
+    dot_result = dot_result + temp[i];
+}
+
+println(`SIMD Dot Product Result: ${dot_result}`);

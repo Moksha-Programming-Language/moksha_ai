@@ -1,0 +1,17 @@
+import { Vector } from "Vector"
+
+// Initialize v1
+Vector v1 = new Vector(3);
+v1.data[0] = 1.0; v1.data[1] = 2.0; v1.data[2] = 3.0;
+
+// Initialize v2
+Vector v2 = new Vector(3);
+v2.data[0] = 10.0; v2.data[1] = 20.0; v2.data[2] = 30.0;
+
+// Test the member method
+Vector sum = v1.add(v2);
+println(`Sum result: ${sum.data[0]}, ${sum.data[1]}, ${sum.data[2]}`);
+
+if (sum.data[0] == 11.0) {
+    println("PASS: Member method add() working.");
+}

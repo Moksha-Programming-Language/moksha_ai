@@ -1,0 +1,16 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+Vector u = new Vector(3);
+u.data[0] = 3.0; u.data[1] = 4.0; u.data[2] = 0.0;
+
+Vector v = new Vector(3);
+v.data[0] = 1.0; v.data[1] = 0.0; v.data[2] = 0.0;
+
+// Calculate Projection of U onto V: proj_v(u) = ((u dot v) / (v dot v)) * v
+float dot_uv = u.dot(v);
+float dot_vv = v.dot(v);
+float scalar = dot_uv / dot_vv;
+
+Vector proj = v.multiply(scalar);
+
+println(`Projection of u onto v: [${proj.data[0]}, ${proj.data[1]}, ${proj.data[2]}]`);

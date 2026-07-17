@@ -1,0 +1,85 @@
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+// SGD for Collaborative Filtering: R ≈ P * Q^T
+public void matrix_factorization_step(Matrix R, Matrix P, Matrix Q, float lr) {
+    for (int i = 0; i < R.rows; i = i + 1) {
+        for (int j = 0; j < R.cols; j = j + 1) {
+            float r_ij = R.get(i, j);
+            if (r_ij > 0.0) { // Only train on known ratings
+                // Dot product of P[i] and Q[j]
+                float p_dot_q = 0.0;
+                for (int k = 0; k < P.cols; k = k + 1) {
+                    p_dot_q = p_dot_q + (P.get(i, k) * Q.get(j, k));
+                }
+
+                float err = r_ij - p_dot_q;
+
+                // Update Latent Features
+                for (int k = 0; k < P.cols; k = k + 1) {
+                    float p_ik = P.get(i, k);
+                    float q_jk = Q.get(j, k);
+                    P.set(i, k, p_ik + (lr * err * q_jk));
+                    Q.set(j, k, q_jk + (lr * err * p_ik));
+                }
+            }
+        }
+    }
+}
+
+// Helper to calculate the predicted rating for a specific user and item
+public float predict_rating(Matrix P, Matrix Q, int user_idx, int item_idx) {
+    float prediction = 0.0;
+    for (int k = 0; k < P.cols; k = k + 1) {
+        prediction = prediction + (P.get(user_idx, k) * Q.get(item_idx, k));
+    }
+    return prediction;
+}
+
+void main() {
+    int num_users = 3;
+    int num_items = 3;
+    int latent_features = 2; // K = 2 hidden factors
+
+    Matrix R = new Matrix(num_users, num_items);
+
+    // User 0 likes Item 0 and 1, unrated Item 2
+    R.set(0, 0, 5.0); R.set(0, 1, 4.0); R.set(0, 2, 0.0);
+    // User 1 likes Item 0, dislikes Item 2, unrated Item 1
+    R.set(1, 0, 4.0); R.set(1, 1, 0.0); R.set(1, 2, 1.0);
+    // User 2 dislikes Item 0 and 1, unrated Item 2
+    R.set(2, 0, 1.0); R.set(2, 1, 1.0); R.set(2, 2, 0.0);
+
+    Matrix P = new Matrix(num_users, latent_features);
+    Matrix Q = new Matrix(num_items, latent_features);
+
+    // Initialize P and Q with small constant values (In production, use random values)
+    for (int i = 0; i < num_users; i = i + 1) {
+        for (int k = 0; k < latent_features; k = k + 1) {
+            P.set(i, k, 0.5);
+        }
+    }
+    for (int i = 0; i < num_items; i = i + 1) {
+        for (int k = 0; k < latent_features; k = k + 1) {
+            Q.set(i, k, 0.5);
+        }
+    }
+
+    // Training Loop (SGD)
+    int epochs = 1000;
+    float learning_rate = 0.01;
+
+    for (int epoch = 0; epoch < epochs; epoch = epoch + 1) {
+        matrix_factorization_step(R, P, Q, learning_rate);
+    }
+
+    // 1. Verify a known rating (Should converge close to 5.0)
+    float true_r00 = R.get(0, 0);
+    float pred_r00 = predict_rating(P, Q, 0, 0);
+    println(`Known Rating (User 0, Item 0) -> Actual: ${true_r00}, Predicted: ${pred_r00}`);
+
+    // 2. Predict an UNKNOWN rating (Recommendation Engine Action!)
+    // User 0 likes Item 0 & 1. User 1 likes Item 0. User 1 dislikes Item 2.
+    // Therefore, the model should predict a low score for User 0 on Item 2.
+    float unseen_pred = predict_rating(P, Q, 0, 2);
+    println(`Unseen Rating Prediction (User 0, Item 2) -> Predicted: ${unseen_pred}`);
+}

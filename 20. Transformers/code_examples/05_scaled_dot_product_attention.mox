@@ -1,0 +1,49 @@
+void main() {
+    println("--- Scaled Dot-Product Attention ---");
+    int SEQ = 2; int DIM = 2;
+
+    float[] Q = [1.0, 0.0,   0.0, 1.0]; // Token 1, Token 2
+    float[] K = [1.0, 0.5,   0.0, 1.0];
+    float[] V = [10.0, 20.0, 30.0, 40.0];
+
+    float[] scores = [0.0, 0.0, 0.0, 0.0];
+    float scale = 1.0 / sqrt(cast<float>(DIM));
+
+    // 1. Q * K^T (Raw Logits)
+    for (int i = 0; i < SEQ; i = i + 1) {
+        for (int j = 0; j < SEQ; j = j + 1) {
+            float dot = 0.0;
+            for (int d = 0; d < DIM; d = d + 1) {
+                dot = dot + (Q[(i*DIM)+d] * K[(j*DIM)+d]);
+            }
+            scores[(i*SEQ)+j] = dot * scale;
+        }
+    }
+
+    // 2. Softmax (Row-wise)
+    for (int i = 0; i < SEQ; i = i + 1) {
+        float max_val = scores[(i*SEQ)];
+        float sum_exp = 0.0;
+        for(int j = 0; j < SEQ; j = j + 1) {
+            scores[(i*SEQ)+j] = exp(scores[(i*SEQ)+j] - max_val);
+            sum_exp = sum_exp + scores[(i*SEQ)+j];
+        }
+        for(int j = 0; j < SEQ; j = j + 1) {
+            scores[(i*SEQ)+j] = scores[(i*SEQ)+j] / sum_exp;
+        }
+    }
+
+    // 3. Multiply by V
+    float[] output = [0.0, 0.0, 0.0, 0.0];
+    for (int i = 0; i < SEQ; i = i + 1) {
+        for (int d = 0; d < DIM; d = d + 1) {
+            float acc = 0.0;
+            for (int j = 0; j < SEQ; j = j + 1) {
+                acc = acc + (scores[(i*SEQ)+j] * V[(j*DIM)+d]);
+            }
+            output[(i*DIM)+d] = acc;
+        }
+    }
+
+    println("Attention Output T1: [" + string(output[0]) + ", " + string(output[1]) + "]");
+}

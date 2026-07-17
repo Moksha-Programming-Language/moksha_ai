@@ -1,0 +1,65 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+
+public float euclidean_dist(Matrix X, int row_idx, Vector point) {
+    float dist_sq = 0.0;
+    for (int i = 0; i < point.size; i = i + 1) {
+        float diff = X.get(row_idx, i) - point.data[i];
+        dist_sq = dist_sq + (diff * diff);
+    }
+    return sqrt(dist_sq);
+}
+
+// Predicts the class for a single point using K-Nearest Neighbors
+public float knn_predict(Matrix X_train, Vector y_train, Vector query_point, int k) {
+    int m = X_train.rows;
+    Vector distances = new Vector(m);
+    Vector labels = new Vector(m);
+
+    for (int i = 0; i < m; i = i + 1) {
+        distances.data[i] = euclidean_dist(X_train, i, query_point);
+        labels.data[i] = y_train.data[i];
+    }
+
+    // Selection Sort based on distances
+    for (int i = 0; i < m - 1; i = i + 1) {
+        for (int j = i + 1; j < m; j = j + 1) {
+            if (distances.data[j] < distances.data[i]) {
+                // Swap distances
+                float temp_d = distances.data[i];
+                distances.data[i] = distances.data[j];
+                distances.data[j] = temp_d;
+                // Swap labels
+                float temp_l = labels.data[i];
+                labels.data[i] = labels.data[j];
+                labels.data[j] = temp_l;
+            }
+        }
+    }
+
+    // Majority Vote for top K
+    float sum_votes = 0.0;
+    for (int i = 0; i < k; i = i + 1) {
+        sum_votes = sum_votes + labels.data[i];
+    }
+    float avg = sum_votes / cast<float>(k);
+    if (avg >= 0.5) return 1.0;
+    return 0.0;
+}
+
+void main() {
+    Matrix X_train = new Matrix(4, 2);
+    X_train.set(0,0, 1.0); X_train.set(0,1, 1.0);
+    X_train.set(1,0, 2.0); X_train.set(1,1, 2.0);
+    X_train.set(2,0, 9.0); X_train.set(2,1, 9.0);
+    X_train.set(3,0, 8.0); X_train.set(3,1, 8.0);
+
+    Vector y_train = new Vector(4);
+    y_train.data[0] = 0.0; y_train.data[1] = 0.0; y_train.data[2] = 1.0; y_train.data[3] = 1.0;
+
+    Vector query = new Vector(2);
+    query.data[0] = 1.5; query.data[1] = 1.5; // Should be class 0
+
+    float prediction = knn_predict(X_train, y_train, query, 3);
+    println(`KNN Prediction: ${prediction}`);
+}

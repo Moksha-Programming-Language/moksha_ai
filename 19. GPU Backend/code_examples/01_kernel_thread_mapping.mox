@@ -1,0 +1,26 @@
+async void block_kernel(int blockIdx, int blockDim, Channel<int> sync_ch) {
+    // In a real GPU, threads run in parallel. We simulate them in a loop here,
+    // but the block itself runs asynchronously alongside other blocks!
+    for (int threadIdx = 0; threadIdx < blockDim; threadIdx = threadIdx + 1) {
+        int global_tid = (blockIdx * blockDim) + threadIdx;
+        println("Block: " + string(blockIdx) + ", Thread: " + string(threadIdx) + " -> Global ID: " + string(global_tid));
+    }
+    await sync_ch.send(1); // Signal block completion
+}
+
+async void main() {
+    int blockDim = 4; // 4 threads per block
+    int gridDim = 2;  // 2 blocks in the grid
+
+    println("Simulating Concurrent GPU Grid Launch <<<2, 4>>>:");
+    shared Channel<int> sync = new Channel<int>(2);
+
+    // Spawn GPU Blocks to run concurrently
+    spawn(async () => { await block_kernel(0, blockDim, sync); });
+    spawn(async () => { await block_kernel(1, blockDim, sync); });
+
+    // Wait for all blocks to finish (simulating DeviceSynchronize)
+    await sync.recv();
+    await sync.recv();
+    println("GPU Execution Complete.");
+}

@@ -1,0 +1,28 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void flag_zscore_outliers(Vector arr, Vector flags, float threshold) {
+    float sum = 0.0;
+    for (int i = 0; i < arr.size; i = i + 1) sum = sum + arr.data[i];
+    float mean = sum / cast<float>(arr.size);
+
+    float var_sum = 0.0;
+    for (int i = 0; i < arr.size; i = i + 1) {
+        float diff = arr.data[i] - mean;
+        var_sum = var_sum + (diff * diff);
+    }
+    float std_dev = sqrt(var_sum / cast<float>(arr.size));
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        float z = (arr.data[i] - mean) / std_dev;
+        if (z < 0.0) z = -z;
+        flags.data[i] = (z > threshold) ? 1.0 : 0.0;
+    }
+}
+
+void main() {
+    Vector data = new Vector(5);
+    data.data = [10.0, 12.0, 11.0, 100.0, 10.5];
+    Vector flags = new Vector(5);
+    flag_zscore_outliers(data, flags, 2.0); // Z > 2.0
+    println(`Outlier flag at index 3: ${flags.data[3]}`);
+}

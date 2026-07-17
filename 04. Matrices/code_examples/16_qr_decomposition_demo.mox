@@ -1,0 +1,53 @@
+import { Matrix } from "Matrix"
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+// Define a 2x2 Matrix A
+Matrix A = new Matrix(2, 2);
+A.set(0, 0, 1.0); A.set(0, 1, 1.0);
+A.set(1, 0, 0.0); A.set(1, 1, 1.0);
+
+println("Decomposing Matrix A using Gram-Schmidt process...");
+
+// Extract columns of A into Vectors
+Vector a1 = new Vector(2);
+a1.data[0] = A.get(0, 0); a1.data[1] = A.get(1, 0);
+
+Vector a2 = new Vector(2);
+a2.data[0] = A.get(0, 1); a2.data[1] = A.get(1, 1);
+
+// Step 1: Compute e1 (First column of Q)
+Vector e1 = a1.normalize();
+
+// Step 2: Compute R[0,0] and R[0,1]
+float r00 = e1.dot(a1);
+float r01 = e1.dot(a2);
+
+// Step 3: Compute u2 (Remove projection of a2 onto e1)
+Vector proj_a2_e1 = e1.multiply(r01);
+Vector u2 = new Vector(2);
+u2.data[0] = a2.data[0] - proj_a2_e1.data[0];
+u2.data[1] = a2.data[1] - proj_a2_e1.data[1];
+
+// Step 4: Compute e2 (Second column of Q)
+Vector e2 = u2.normalize();
+
+// Step 5: Compute R[1,1]
+float r11 = e2.dot(a2);
+
+// Construct Q Matrix (Orthogonal)
+Matrix Q = new Matrix(2, 2);
+Q.set(0, 0, e1.data[0]); Q.set(0, 1, e2.data[0]);
+Q.set(1, 0, e1.data[1]); Q.set(1, 1, e2.data[1]);
+
+// Construct R Matrix (Upper Triangular)
+Matrix R = new Matrix(2, 2);
+R.set(0, 0, r00); R.set(0, 1, r01);
+R.set(1, 0, 0.0); R.set(1, 1, r11);
+
+println("Q Matrix (Orthogonal Basis):");
+println(`[${Q.get(0,0)}, ${Q.get(0,1)}]`);
+println(`[${Q.get(1,0)}, ${Q.get(1,1)}]`);
+
+println("R Matrix (Upper Triangular):");
+println(`[${R.get(0,0)}, ${R.get(0,1)}]`);
+println(`[${R.get(1,0)}, ${R.get(1,1)}]`);

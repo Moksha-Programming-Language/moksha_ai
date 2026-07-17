@@ -1,0 +1,32 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+int global_seed = 42;
+int rand_int(int maxx) {
+    global_seed = ((1103515245 * global_seed) + 12345) & 2147483647;
+    return global_seed % maxx;
+}
+
+// Selects a subset of features (usually sqrt(n_features)) for a Random Forest split
+public void get_random_features(int total_features, int subset_size, Vector selected_indices) {
+    // Reservoir sampling / Random shuffling logic
+    Vector all = new Vector(total_features);
+    for (int i = 0; i < total_features; i = i + 1) all.data[i] = cast<float>(i);
+
+    // Fisher-Yates shuffle
+    for (int i = total_features - 1; i > 0; i = i - 1) {
+        int j = rand_int(i + 1);
+        float temp = all.data[i];
+        all.data[i] = all.data[j];
+        all.data[j] = temp;
+    }
+
+    for (int i = 0; i < subset_size; i = i + 1) {
+        selected_indices.data[i] = all.data[i];
+    }
+}
+
+void main() {
+    Vector subset = new Vector(3);
+    get_random_features(10, 3, subset);
+    println(`Selected Features: ${subset.data[0]}, ${subset.data[1]}, ${subset.data[2]}`);
+}

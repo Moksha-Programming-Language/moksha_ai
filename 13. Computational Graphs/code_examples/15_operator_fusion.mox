@@ -1,0 +1,27 @@
+import { CompGraph } from "./CompGraph"
+
+// Fuses an Add node followed immediately by a ReLU into a single AddReLU kernel
+public void optimize_fusion(CompGraph g) {
+    for (int i = 0; i < g.size; i = i + 1) {
+        if (g.op_types[i] == 6) { // ReLU
+            int src = g.in1[i];
+            if (src != -1 && g.op_types[src] == 2) { // src is Add
+                g.op_types[src] = 8; // Change Add to AddReLU
+                g.op_types[i] = 7; // Change ReLU to Identity(src)
+                g.in1[i] = src;
+            }
+        }
+    }
+}
+
+void main() {
+    CompGraph g = new CompGraph(100);
+    int x = g.add_input(1.0);
+    int y = g.add_input(-2.0);
+    int add = g.add_op(2, x, y);
+    int relu = g.add_op(6, add, -1);
+
+    optimize_fusion(g);
+    println(`After Fusion, Add Node is OpType ${g.op_types[add]} (AddReLU)`);
+    println(`ReLU Node is OpType ${g.op_types[relu]} (Identity)`);
+}

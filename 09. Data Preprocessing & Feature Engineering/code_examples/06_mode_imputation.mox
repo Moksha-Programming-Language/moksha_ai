@@ -1,0 +1,29 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void impute_mode(Vector arr) {
+    float mode = 0.0;
+    int max_count = 0;
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        if (arr.data[i] == -999.0) continue;
+        int count = 0;
+        for (int j = 0; j < arr.size; j = j + 1) {
+            if (arr.data[j] == arr.data[i]) count = count + 1;
+        }
+        if (count > max_count) {
+            max_count = count;
+            mode = arr.data[i];
+        }
+    }
+
+    for (int i = 0; i < arr.size; i = i + 1) {
+        if (arr.data[i] == -999.0) arr.data[i] = mode;
+    }
+}
+
+void main() {
+    Vector data = new Vector(5);
+    data.data = [1.0, 2.0, 2.0, -999.0, 3.0];
+    impute_mode(data);
+    println(`Imputed mode: ${data.data[3]}`);
+}

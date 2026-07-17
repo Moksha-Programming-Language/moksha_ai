@@ -1,0 +1,27 @@
+void main() {
+    println("--- Non-von Neumann Crossbar Architecture Simulation ---");
+
+    // In-memory computing bypasses separate data bus traffic completely
+    int[] pre_synaptic_lines = [1, 0, 1];
+    float[] crossbar_conductance_synapses = [
+        0.8, -0.2,
+        0.4,  0.9,
+        0.1,  0.5
+    ];
+
+    float[] post_synaptic_accumulation = [0.0, 0.0];
+
+    // Inststant physical row accumulation via parallel electrical currents
+    for (int col = 0; col < 2; col = col + 1) {
+        float current_sum = 0.0;
+        for (int row = 0; row < 3; row = row + 1) {
+            if (pre_synaptic_lines[row] == 1) {
+                current_sum = current_sum + crossbar_conductance_synapses[(row * 2) + col];
+            }
+        }
+        post_synaptic_accumulation[col] = current_sum;
+    }
+
+    println("Post-synaptic crossbar line 0 current: " + string(post_synaptic_accumulation[0]));
+    println("Post-synaptic crossbar line 1 current: " + string(post_synaptic_accumulation[1]));
+}

@@ -1,0 +1,24 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+
+public void adagrad_step(Vector w, Vector grad, Vector sum_sq, float lr) {
+    float eps = 1e-8;
+    for (int i = 0; i < w.size; i = i + 1) {
+        float g = grad.data[i];
+        sum_sq.data[i] = sum_sq.data[i] + (g * g); // Accumulate squares
+
+        float adapted_lr = lr / (sqrt(sum_sq.data[i]) + eps);
+        w.data[i] = w.data[i] - (adapted_lr * g);
+    }
+}
+
+void main() {
+    Vector w = new Vector(1); w.data[0] = 10.0;
+    Vector g = new Vector(1);
+    Vector sum_sq = new Vector(1); sum_sq.data[0] = 0.0;
+
+    for (int step = 1; step <= 3; step = step + 1) {
+        g.data[0] = 2.0 * w.data[0];
+        adagrad_step(w, g, sum_sq, 5.0); // AdaGrad needs higher initial LRs
+        println(`Step ${step} | AdaGrad Weight: ${w.data[0]}`);
+    }
+}

@@ -1,0 +1,29 @@
+public ref class Synapse {
+    public float weight;
+    public float trace_pre;
+    public float tau_trace;
+
+    constructor(float initial_w) {
+        this.weight = initial_w;
+        this.trace_pre = 0.0;
+        this.tau_trace = 15.0; // Decay footprint constant
+    }
+
+    public void decay_trace(float delta_t) {
+        this.trace_pre = this.trace_pre * exp(-delta_t / this.tau_trace);
+    }
+
+    public void register_pre_spike() {
+        this.trace_pre = this.trace_pre + 1.0; // Increment trace on event
+    }
+}
+
+void main() {
+    println("--- Dynamic Synaptic Trace Simulation ---");
+    Synapse syn = new Synapse(0.4);
+    syn.register_pre_spike();
+    println("Spike hit! Pre-synaptic trace boosted to: " + string(syn.trace_pre));
+
+    syn.decay_trace(10.0);
+    println("Trace decayed after 10ms interval down to: " + string(syn.trace_pre));
+}

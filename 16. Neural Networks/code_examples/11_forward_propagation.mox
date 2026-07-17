@@ -1,0 +1,42 @@
+import { Vector } from "../../02. Vectors/code_examples/Vector"
+import { Matrix } from "../../04. Matrices/code_examples/Matrix"
+import { dense_forward } from "./02_dense_layer"
+import { relu } from "./03_relu_activation"
+import { softmax } from "./08_softmax_activation"
+
+// We simulate a 2-Layer Neural Network Forward Pass manually
+// X -> Dense1 -> ReLU -> Dense2 -> Softmax
+void main() {
+    // Input (e.g., 2 features)
+    Vector X = new Vector(2); X.data = [0.5, -0.2];
+
+    // Layer 1
+    Matrix W1 = new Matrix(3, 2); // 3 Hidden Neurons
+    W1.set(0,0, 0.8); W1.set(0,1, 0.2);
+    W1.set(1,0, -0.5); W1.set(1,1, 0.9);
+    W1.set(2,0, 0.1); W1.set(2,1, 0.1);
+    Vector B1 = new Vector(3); B1.data = [0.1, 0.0, -0.1];
+
+    // Layer 2
+    Matrix W2 = new Matrix(2, 3); // 2 otput Classes
+    W2.set(0,0, 1.2); W2.set(0,1, -0.4); W2.set(0,2, 0.5);
+    W2.set(1,0, -0.8); W2.set(1,1, 1.5); W2.set(1,2, -0.2);
+    Vector B2 = new Vector(2); B2.data = [0.0, 0.0];
+
+    // --- FORWARD PASS ---
+    // 1. Z1 = W1*X + B1
+    Vector Z1 = dense_forward(X, W1, B1);
+
+    // 2. A1 = ReLU(Z1)
+    Vector A1 = new Vector(3);
+    relu(Z1, A1);
+
+    // 3. Z2 = W2*A1 + B2 (Logits)
+    Vector Z2 = dense_forward(A1, W2, B2);
+
+    // 4. otput = Softmax(Z2)
+    Vector ot = new Vector(2);
+    softmax(Z2, ot);
+
+    println(`Network Prediction Probabilities: [${ot.data[0]}, ${ot.data[1]}]`);
+}
